@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dream Draft V31.3 · Premium Cricket Series</title>
+<title>Dream Draft V31.4 · Premium Polish</title>
 <style>
 :root{
   color-scheme: light;
@@ -2720,6 +2720,102 @@ body.mobile-dark #cricket-final .result-section > h4{color:#FFFFFF!important}
 @media(max-width:520px){#dd-home{padding:10px;margin:10px auto}#dd-home .dd-home-hero{padding:19px}#dd-home .dd-brand small{font-size:8px}#simulation-stage .dd-complete-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#simulation-stage .dd-complete-actions .dd-results-btn{grid-column:auto}#simulation-stage .dd-complete-actions button{min-height:54px;font-size:10px;padding:7px 4px}#simulation-stage .dd-three-actions button{font-size:10px;padding:8px 3px;min-height:44px}#simulation-stage .dd-venue-art img{height:77px}#simulation-stage .dd-venue-info{padding:8px}#simulation-stage .dd-record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#simulation-stage .dd-premium-summary .dd-summary-tabs button{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#dd-home .dd-home-actions button,#simulation-stage .dd-venue-card{transition:none!important}}
 
+
+/* Match Details only: compact one-line partnerships; preserve original FOW renderer. */
+.dd-partnerships{display:flex!important;flex-direction:column!important;gap:0!important;}
+.dd-partnerships .dd-partnership-line{display:flex;align-items:center;gap:6px;padding:5px 0!important;border:0!important;border-bottom:1px solid rgba(90,103,133,.26)!important;border-radius:0!important;background:transparent!important;min-width:0;line-height:1.25;font-size:10px;}
+.dd-partnerships .dd-partnership-line:last-child{border-bottom:0!important;}
+.dd-partnership-index{flex:0 0 15px;color:var(--dd-ink-muted,#53617c);font-size:9px;}
+.dd-partnership-pair{min-width:0;flex:1;overflow-wrap:anywhere;color:inherit;}
+.dd-partnership-runs{flex:0 0 auto;color:#80500f;font-weight:800;white-space:nowrap;font-size:10px;}
+body.mobile-dark .dd-partnership-runs{color:#f2ce7b;}
+
+
+/* V31.4 approved UI polish. Do not alter Auction End confirmation or original FOW renderer. */
+.hero-shell.glass{
+ background:linear-gradient(114deg,rgba(247,220,163,.92) 0%,rgba(237,216,229,.9) 52%,rgba(205,170,242,.88) 100%);
+ border:1px solid rgba(255,255,255,.8);border-radius:24px;
+ box-shadow:inset 0 1px rgba(255,255,255,.86),0 18px 35px rgba(41,48,92,.14);
+ backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%);
+}
+.hero .eyebrow{color:#8053a2;letter-spacing:.145em}
+.hero .title .shine{background:linear-gradient(100deg,#61408e 0%,#8355b2 39%,#956574 70%,#9b701d 100%)!important;text-shadow:none!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+.hero .top-actions button,#dd-home-button{border-radius:999px!important;}
+body.mobile-dark .hero-shell.glass{background:linear-gradient(113deg,#162C49 0%,#2A3E61 52%,#454375 100%)!important;border-color:#7386ae88!important;box-shadow:inset 0 1px #bac5dc2a,0 18px 45px #0005!important}
+body.mobile-dark .hero .eyebrow{color:#DBC4ED!important}
+body.mobile-dark .hero .title .shine{background:linear-gradient(100deg,#d5afea 0%,#d5a6db 41%,#d5b483 69%,#f2d391 100%)!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+/* Readable buttons for all three format choices in both themes. */
+#simulation-stage .dd-series-form .dd-pills button{color:#263650!important;background:#BCC1D9!important;border:1px solid #F3F1FAAA!important}
+#simulation-stage .dd-series-form .dd-pills button.chosen{background-image:none!important;color:#FFF!important;background:#207D61!important;border-color:#71BE9F!important}
+body.mobile-dark #simulation-stage .dd-series-form .dd-pills button{color:#F2F4FB!important;background:#344B68!important;border-color:#647B9A!important}
+body.mobile-dark #simulation-stage .dd-series-form .dd-pills button.chosen{background:#207D61!important;color:#FFF!important;border-color:#85D7B9!important}
+/* Deeper consistent slate-lavender, no alternating backgrounds. */
+#simulation-stage .dd-premium-summary,#simulation-stage .dd-completed{background:#DFDCEB!important}
+#simulation-stage .dd-series-hero,#simulation-stage .dd-champion{background:linear-gradient(145deg,#ADB3CE,#B0B6D1)!important}
+#simulation-stage .dd-score-shell,#simulation-stage .dd-match-card,#simulation-stage .dd-record,#simulation-stage .dd-summary-body,#simulation-stage .dd-scorecard-data{background:#BFC0D7!important}
+#simulation-stage .dd-premium-summary .dd-summary-tabs{background:#BFC0D7!important}
+#simulation-stage .dd-premium-summary .dd-summary-tabs button.chosen{background-image:none!important;background:#207D61!important;color:#FFF!important;border-color:#79C6A7!important}
+#simulation-stage .dd-premium-summary .dd-summary-tabs button:not(.chosen){background:transparent!important;color:#263650!important}
+#simulation-stage .dd-match-card,#simulation-stage .dd-record{border:1px solid #E9E5F6AA!important;box-shadow:inset 0 1px #ffffff7a,0 6px 20px #3342641a!important}
+#simulation-stage .dd-record-grid{grid-template-columns:repeat(1,minmax(0,1fr));gap:8px}
+#simulation-stage .dd-record{min-height:0;flex-direction:row;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px}
+#simulation-stage .dd-record strong{text-align:right;color:#80500F!important;max-width:65%}
+/* Completion buttons: 1 full-width emerald, 2 equal-width capsules below. */
+#simulation-stage .dd-champion{padding:20px 14px!important;gap:9px!important;border-radius:20px!important}#simulation-stage .dd-champion-caption{margin:0 0 6px;color:#53617C;font-size:11px;text-align:center}#simulation-stage .dd-champion .dd-score-shell{width:100%;max-width:100%;background:#BFC0D7!important}body.mobile-dark #simulation-stage .dd-champion-caption{color:#B5C6D9}body.mobile-dark #simulation-stage .dd-champion .dd-score-shell{background:#20344D!important}#simulation-stage .dd-complete-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+#simulation-stage .dd-complete-actions .dd-results-btn{grid-column:1/-1;background:linear-gradient(135deg,#207D61,#248C6B)!important;color:#fff!important}
+#simulation-stage .dd-complete-actions button{border-radius:999px!important;min-width:0!important;min-height:45px!important;overflow-wrap:normal!important;white-space:nowrap!important;text-align:center!important}
+#simulation-stage .dd-complete-actions .dd-outline-btn{background:#C4C8DD!important;color:#263650!important;border-color:#EEF0F8!important}
+#simulation-stage .dd-three-actions button,#simulation-stage .dd-outline-btn,#dd-home-button{border-radius:999px!important}
+#simulation-stage .dd-scorecard-link{display:inline-flex!important;align-items:center;justify-content:center;align-self:flex-end;min-width:max-content;max-width:100%;border-radius:999px!important;white-space:nowrap!important;padding:8px 13px!important;border:1px solid #6C9F94!important;background:#B7D4CC!important;color:#155E49!important}
+#simulation-stage .dd-summary-back,#simulation-stage .dd-scorecard-back{display:flex;align-items:center;justify-content:center;min-width:105px;width:max-content;max-width:100%;margin:18px auto 6px!important;padding:9px 22px!important;border-radius:999px!important;background:#DBC5CE!important;border:1px solid #B98A9F!important;color:#803F54!important;box-shadow:inset 0 1px #ffffff9c,0 6px 14px #573d4b1a!important}
+#simulation-stage .dd-roles-ready{padding:4px 11px!important;line-height:1.15!important;border-radius:999px!important;width:max-content;max-width:100%;margin:9px auto!important}
+#simulation-stage .sim-toss-choice button{border-radius:12px!important;background:linear-gradient(160deg,#C7C9DF,#D9D7E9)!important;border:1px solid #F4F1FC!important;box-shadow:inset 0 1px #ffffffbd,0 5px 17px #25385b1a!important}
+#simulation-stage .sim-toss-choice button.active{background:linear-gradient(145deg,#207D61,#309777)!important;color:#FFF!important;border-color:#80D5B1!important}
+/* Mobile scorecard: fixed columns with no sideways overflow. */
+#simulation-stage .dd-summary-tabs button.chosen{background-image:none!important;background-color:#207D61!important;color:#FFFFFF!important;box-shadow:inset 0 1px #ffffff45!important}#simulation-stage .dd-summary-tabs button:not(.chosen){background-image:none!important;background-color:#BFC0D7!important;color:#263650!important}body.mobile-dark #simulation-stage .dd-summary-tabs button:not(.chosen){background-color:#29405B!important;color:#EDF2FA!important}#simulation-stage .dd-scorecard-data{max-width:100%;min-width:0;overflow:visible!important}
+#simulation-stage .dd-data-table{width:100%;table-layout:fixed!important;font-size:clamp(9px,2.35vw,11px)!important;border-collapse:collapse!important}
+#simulation-stage .dd-data-table th,#simulation-stage .dd-data-table td{min-width:0!important;max-width:none!important;overflow-wrap:anywhere!important;white-space:normal!important;padding:7px 2px!important;color:#263650!important}
+#simulation-stage .dd-data-table th:first-child,#simulation-stage .dd-data-table td:first-child{width:39%!important;text-align:left!important;font-weight:600;line-height:1.25!important}
+#simulation-stage .dd-data-table tr:first-child{background:#ADB3CE}
+#simulation-stage .dd-data-table tr:not(:first-child){background:#BFC0D7}
+#simulation-stage .dd-data-table th{text-transform:none!important;font-size:10px}
+#simulation-stage .dd-scorecard-data h3{color:#263650!important}
+#simulation-stage .dd-scorecard-data .dd-partnerships{display:block!important;min-height:0!important;margin:0!important}
+#simulation-stage .dd-partnerships .dd-partnership-line{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:5px!important;border:0!important;border-radius:0!important;padding:3px 0!important;min-height:0!important;font-size:10px!important;background:transparent!important;border-bottom:1px solid #9DA6C0!important}
+#simulation-stage .dd-partnerships .dd-partnership-index{width:13px;flex:none;color:#596681}
+#simulation-stage .dd-partnerships .dd-partnership-pair{flex:1;min-width:0;overflow-wrap:anywhere}
+#simulation-stage .dd-partnerships .dd-partnership-runs{white-space:nowrap;font-size:10px;color:#80500F!important;text-align:right}
+#simulation-stage .dd-locked-xi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:100%;margin:4px 0}
+#simulation-stage .dd-locked-team{min-width:0;font-size:11px;color:#263650}
+#simulation-stage .dd-locked-team>strong{color:#80500F;display:block;margin-bottom:6px}
+#simulation-stage .dd-xi-line{overflow-wrap:anywhere;padding:2px 0;border-bottom:1px solid #a9afc625}
+#simulation-stage .dd-toss-detail{font-size:12px;line-height:1.5;color:#263650}
+/* The original FOW layout is intentionally not touched. */
+body.mobile-dark #simulation-stage .dd-premium-summary,body.mobile-dark #simulation-stage .dd-completed{background:#09172A!important}
+body.mobile-dark #simulation-stage .dd-series-hero,body.mobile-dark #simulation-stage .dd-champion{background:linear-gradient(145deg,#1B3049,#20344D)!important;border-color:#6C819D55!important}
+body.mobile-dark #simulation-stage .dd-score-shell,body.mobile-dark #simulation-stage .dd-match-card,body.mobile-dark #simulation-stage .dd-record,body.mobile-dark #simulation-stage .dd-summary-body,body.mobile-dark #simulation-stage .dd-scorecard-data{background:#20344D!important;border-color:#6C819D55!important}
+body.mobile-dark #simulation-stage .dd-record strong{color:#F2CE7B!important}
+body.mobile-dark #simulation-stage .dd-premium-summary .dd-summary-tabs{background:#20344D!important;border-color:#63789566!important}
+body.mobile-dark #simulation-stage .dd-premium-summary .dd-summary-tabs button:not(.chosen){color:#E9F0FB!important}
+body.mobile-dark #simulation-stage .dd-complete-actions .dd-outline-btn{background:#29435E!important;color:#EDF2FA!important;border-color:#607993!important}
+body.mobile-dark #simulation-stage .dd-summary-back,body.mobile-dark #simulation-stage .dd-scorecard-back{background:#463544!important;color:#F2C8D3!important;border-color:#956D7B!important}
+body.mobile-dark #simulation-stage .dd-scorecard-link{background:#265D54!important;color:#DDF9E9!important;border-color:#509A7E!important}
+body.mobile-dark #simulation-stage .dd-roles-ready{background:#254E45!important;color:#C5F5DD!important}
+body.mobile-dark #simulation-stage .sim-toss-choice button{background:linear-gradient(145deg,#29415B,#3B5371)!important;color:#F2F5FA!important;border-color:#728AA5!important}
+body.mobile-dark #simulation-stage .sim-toss-choice button.active{background:linear-gradient(145deg,#207D61,#309777)!important;color:white!important}
+body.mobile-dark #simulation-stage .dd-data-table th,body.mobile-dark #simulation-stage .dd-data-table td,body.mobile-dark #simulation-stage .dd-scorecard-data h3,body.mobile-dark #simulation-stage .dd-locked-team,body.mobile-dark #simulation-stage .dd-toss-detail{color:#EDF2FA!important}
+body.mobile-dark #simulation-stage .dd-data-table tr:first-child{background:#304763}
+body.mobile-dark #simulation-stage .dd-data-table tr:not(:first-child){background:#20344D}
+body.mobile-dark #simulation-stage .dd-partnerships .dd-partnership-line{border-bottom-color:#536981!important}
+body.mobile-dark #simulation-stage .dd-partnerships .dd-partnership-index{color:#B3C4D8}
+body.mobile-dark #simulation-stage .dd-partnerships .dd-partnership-runs,body.mobile-dark #simulation-stage .dd-locked-team>strong{color:#F2CE7B!important}
+/* Keep delete/reset dialog Cancel button unchanged; apply subtle red tint to other custom Cancels. */
+.audit-search-row[hidden]{display:none!important}.dialog .dialog-actions :is(#export-cancel,#edit-cancel,#delete-cancel,#new-cancel,#cricket-edit-cancel,#cricket-delete-cancel){--action-tone:159,74,92!important;background:linear-gradient(130deg,rgba(159,74,92,.22),rgba(235,167,185,.23))!important;border-color:rgba(169,85,110,.55)!important;color:#7D3249!important;border-radius:999px!important}
+body.mobile-dark .dialog .dialog-actions :is(#export-cancel,#edit-cancel,#delete-cancel,#new-cancel,#cricket-edit-cancel,#cricket-delete-cancel){background:linear-gradient(130deg,#573D4A,#684251)!important;color:#F3D2DC!important;border-color:#956B7C!important}
+/* Only the four previously approved Final Results headings become white in dark mode. */
+body.mobile-dark #cricket-final :is(h2,h3,h4).dd-v314-heading-white{color:#FFFFFF!important}
+@media(max-width:460px){#simulation-stage .dd-data-table{font-size:9px!important}#simulation-stage .dd-data-table th:first-child,#simulation-stage .dd-data-table td:first-child{width:40%!important}#simulation-stage .dd-complete-actions button{font-size:11px!important;padding:10px 5px!important}}
+
 </style>
 </head>
 <body>
@@ -2767,8 +2863,8 @@ body.mobile-dark #cricket-final .result-section > h4{color:#FFFFFF!important}
   <section class="hero">
     <div class="hero-shell glass">
       <div>
-        <div class="eyebrow">✦ Dream draft · auction desk</div>
-        <h1 class="title">Build your <span class="shine">dream teams</span>.</h1>
+        <div class="eyebrow">Dream Draft · The Virtual Experience</div>
+        <h1 class="title">Build your <span class="shine">dream teams.</span></h1>
         <p class="subtitle">Two teams. One dream draft. Buy your stars, track winning bids, and build your team.</p>
       </div>
       <div class="top-actions"><button id="dd-home-button" class="dd-home-link" type="button">⌂ Home</button><button id="new-auction" class="new-auction" type="button">＋ New Auction</button><button id="mobile-theme-toggle" class="mobile-theme-switch" type="button" aria-pressed="false" aria-label="Enable mobile dark mode">☾ Dark</button></div>
@@ -3309,7 +3405,7 @@ function showAudit(){
   showDialog('Edit / Delete History',`<p class="dialog-copy">Read-only record for this auction. Reset or Delete Auction will remove it.</p><div class="audit-search-row"><label class="audit-search-wrap"><span class="search-symbol" aria-hidden="true">⌕</span><input id="audit-search" type="search" aria-label="Search player name or exact transaction number" placeholder="Search player name or #..." autocomplete="off"></label></div><div class="audit-scroll" id="audit-list"></div><div class="dialog-actions"><button id="audit-close">Close</button></div>`,()=>{});
   $('audit-close').onclick=closeDialog;
   const target=$('audit-list'),search=$('audit-search');
-  const records=[...state.audit].reverse();
+  const records=[...state.audit].reverse();if(!records.length)search.closest('.audit-search-row').hidden=true;
   function updateResults(){
     const query=search.value.trim(),numberQuery=query.replace(/^#\s*/, '');
     const byNumber=/^\d+$/.test(numberQuery);
@@ -3387,9 +3483,7 @@ async function importAll(file){
     store.activeId=restored.id;
     state=restored;
   }else{
-    if(!confirm('This older backup contains '+incoming.auctions.length+' auctions. Replace ALL existing auctions with its contents?'))return;
-    store=incoming;
-    state=store.auctions.find(a=>a.id===store.activeId)||store.auctions[0];
+    const restored=incoming.auctions.map(a=>({...a,id:uid()}));     store.auctions.push(...restored);     state=restored[0]||state;store.activeId=state.id;
   }
   hoveredTeam=null;manageOn=false;save();clearEntry();render();syncHover();
 }
@@ -3422,7 +3516,7 @@ $('auction-form').addEventListener('submit',e=>{
   state.entries.push({id:uid(),number:state.nextNumber++,player:p,teamAtSigning:niceName(state,p),purchase:name.slice(0,80),cents,time:Date.now(),editedAt:null,deletedAt:null});
   save();clearEntry();render();$('purchase').focus();
 });
-$('undo').onclick=()=>{if(manageOn)return;if(isAdvanced())return cricketUndo();const last=[...state.entries].reverse().find(e=>!e.deletedAt);if(!last)return;if(!confirm('Undo the last signing of '+last.purchase+'? This action will appear in edit/delete history.'))return;record('Deleted',{...last},null);last.deletedAt=Date.now();save();render();};
+$('undo').onclick=()=>{if(manageOn)return;if(isAdvanced())return cricketUndo();const last=[...state.entries].reverse().find(e=>!e.deletedAt);if(!last)return;record('Deleted',{...last},null);last.deletedAt=Date.now();save();render();};
 $('new-auction').onclick=()=>{if(!manageOn)startNewAuction();};
 $('manage-toggle').onclick=()=>{manageOn=!manageOn;render();syncEditLock();};
 $('audit-btn').onclick=()=>{if(!manageOn)showAudit();};
@@ -3960,7 +4054,7 @@ function crEndAuction(){
 }
 function crUndoCompletion(){
   if(!isAdvanced()||!cr().complete||manageOn||cr().simulation?.toss?.winner||cr().series?.locked)return;
-  if(!confirm('Temporarily undo auction completion? Final results and remaining-purse bonuses will disappear until you complete it again. Purchases and history will be preserved.'))return;
+  
   cr().complete=false;cr().completedAt=null;
   if(cr().simulation)cr().simulation.view=false;
   // The final resolved lot remains resolved; the operator may complete again.
@@ -4270,7 +4364,7 @@ function simChooseToss(value){
 function simConfirmToss(){
  const s=simData();if(!simActive()||simAnimating||!s.toss.winner||s.toss.decision||!['bat','bowl'].includes(s.toss.draft))return;
  const winner=niceName(state,s.toss.winner),action=s.toss.draft==='bat'?'BAT FIRST':'BOWL FIRST';
- if(!confirm(winner+' has chosen to '+action+'. This decision will be permanently locked. Confirm?'))return;
+ 
  if(!simActive()||s.toss.decision)return;
  s.toss.decision=s.toss.draft;s.toss.confirmedAt=Date.now();ddSeries().locked=true;ddCurrent().venueProfile=ddCurrent().venueProfile||ddVenueProfile(DD_VENUES.find(v=>v[0]===ddCurrent().venue?.split('|')[0]&&v[1]===ddCurrent().venue?.split('|')[1])||DD_VENUES[0],ddSeries().format);if(!simPersist())return;simRender();
 }
@@ -4547,7 +4641,7 @@ function ddRenderVenues(root){
  select.value=ddCountry;select.onchange=()=>{ddCountry=select.value;simRender();};top.append(label,select);root.append(top);
  const grid=simEl('div','dd-venue-grid');
  for(const v of DD_VENUES.filter(v=>ddCountry==='Others'?!countries.slice(0,7).includes(v[0]):v[0]===ddCountry)){
-  const key=v[0]+'|'+v[1],chosen=m.venue===key,profile=ddVenueProfile(v,d.format);const card=simEl('button','dd-venue-card'+(chosen?' chosen':''));card.type='button';card.disabled=!!simData().toss.winner&&!!m.venue;
+  const key=v[0]+'|'+v[1],chosen=m.venue===key,profile=ddVenueProfile(v,d.format);const card=simEl('button','dd-venue-card'+(chosen?' chosen':''));card.type='button';card.disabled=!!simData().toss.decision;
   card.setAttribute('aria-pressed',String(chosen));
   const art=simEl('div','dd-venue-art');const img=simEl('img');img.alt='Cricket stadium illustration';img.src=ddVenueArt(v[1]);img.loading='lazy';art.append(img);
   if(chosen)art.append(simEl('span','dd-venue-check','✓ Selected'));
@@ -4555,12 +4649,12 @@ function ddRenderVenues(root){
   const av=simEl('div','dd-venue-averages');profile.values.forEach((value,i)=>{
    const tile=simEl('div','dd-average-tile');tile.append(simEl('small','',profile.labels[i]),simEl('strong','',Number.isFinite(value)?String(value):'—'));av.append(tile);
   });content.append(av);card.append(art,content);
-  card.onclick=()=>{if(simData().toss.winner&&m.venue)return;m.venue=key;m.venueProfile=JSON.parse(JSON.stringify(profile));ddPersistAndRender();};grid.append(card);
+  card.onclick=()=>{if(simData().toss.decision)return;m.venue=key;m.venueProfile=JSON.parse(JSON.stringify(profile));ddPersistAndRender();};grid.append(card);
  }
  root.append(grid);
- if(m.venue){const parts=m.venue.split('|');const box=simEl('div','dd-selected-venue');const content=simEl('div');content.append(simEl('small','','SELECTED VENUE'),simEl('strong','',parts[1]));box.append(content);if(!simData().toss.winner){const change=ddMiniButton('Change',()=>{const curr=DD_VENUES.find(v=>v[0]===parts[0]&&v[1]===parts[1]);ddCountry=curr&&countries.slice(0,7).includes(curr[0])?curr[0]:'Others';simRender();},'dd-change-btn');box.append(change);}root.append(box);}
- root.append(simEl('p','dd-data-note',d.format==='T10'?'T10 values are projections (T20 × 0.575) when historical T20 data is available.':'Averages are sourced from documented match records. A dash means insufficient reliable data.'));
- const sources=simEl('p','dd-data-source');sources.append(document.createTextNode('Cricket data: '));const link=simEl('a','','Cricsheet / CricketWise');link.href='https://cricketwise.org/data-sources/';link.target='_blank';link.rel='noopener noreferrer';sources.append(link);root.append(sources);
+ if(m.venue){const parts=m.venue.split('|');const box=simEl('div','dd-selected-venue');const content=simEl('div');content.append(simEl('small','','SELECTED VENUE'),simEl('strong','',parts[1]));box.append(content);if(!simData().toss.decision){const change=ddMiniButton('Change',()=>{const curr=DD_VENUES.find(v=>v[0]===parts[0]&&v[1]===parts[1]);ddCountry=curr&&countries.slice(0,7).includes(curr[0])?curr[0]:'Others';simRender();},'dd-change-btn');box.append(change);}root.append(box);}
+ 
+ 
  simNav(root,!!m.venue,'Next — Playing XI →');
 }
 function ddBattingTeam(){const t=simData().toss;return t.decision==='bat'?t.winner:t.winner==='a'?'b':'a';}
@@ -4613,9 +4707,11 @@ function ddScoreHero(d,completed){
 }
 function ddRenderCompleted(root){
  const d=ddSeries(),wins=ddSeriesWins(d);const wrap=simEl('div','dd-completed');
- wrap.append(ddScoreHero(d,true));
- const champion=wins.a===wins.b?'Series Drawn':niceName(state,wins.a>wins.b?'a':'b');
- const cup=simEl('div','dd-champion');cup.append(simEl('div','dd-big-trophy','🏆'),simEl('small','','SERIES '+(wins.a===wins.b?'RESULT':'CHAMPION')),simEl('h2','',champion));wrap.append(cup);
+ const champion=wins.a===wins.b?'Series Drawn':niceName(state,wins.a>wins.b?'a':'b')+' — Champions';
+ const cup=simEl('div','dd-champion');
+ cup.append(simEl('div','dd-big-trophy','🏆'),simEl('small','','SERIES COMPLETED'),simEl('h2','',champion),simEl('p','dd-champion-caption',state.title+' · '+d.format));
+ const seriesScore=ddScoreHero(d,true).querySelector('.dd-score-shell');if(seriesScore)cup.append(seriesScore);
+ wrap.append(cup);
  const actions=simEl('div','dd-complete-actions');actions.append(ddMiniButton('▥ View Series Results',()=>{simData().page='series-summary';ddPersistAndRender();},'dd-results-btn'),ddMiniButton('⌂ Home',ddGoHome,'dd-outline-btn'),ddMiniButton('⚒ Auction End',()=>{simData().view=false;store.home=false;simPersist();render();},'dd-outline-btn'));wrap.append(actions);
  const thanks=simEl('div','dd-thanks');thanks.append(simEl('strong','','Thank you for playing Dream Draft!'),simEl('span','','An initiative of Chiranjib Mohapatra Foundation'),simEl('small','','In partnership with Warlord & Gamelord Co.'));wrap.append(thanks);
  if(d.synthetic)wrap.append(simEl('p','dd-data-note','DEV SAMPLE DATA — illustrative results only, not genuine simulated cricket.'));root.append(wrap);
@@ -4643,8 +4739,7 @@ function ddRenderSummary(root){
  }
  holder.append(box);
  if(d.synthetic)holder.append(simEl('p','dd-data-note','DEV SAMPLE STATISTICS — illustrative records, not calculated from genuine live matches.'));
- holder.append(ddMiniButton(d.complete?'← Series Completed':'← Back to Match',()=>{simData().page=d.complete?'series-completed':(simData().returnPage||'ready');ddPersistAndRender();},'dd-outline-btn dd-summary-back'));
- root.append(holder);
+ root.append(holder);const back=ddMiniButton('← Back',()=>{simData().page=d.complete?'series-completed':(simData().returnPage||'ready');ddPersistAndRender();},'dd-outline-btn dd-summary-back');root.append(back);
 }
 function ddDemoInnings(team,players,allOut,format,idx){
  const total=allOut?158:162, wickets=allOut?10:6;
@@ -4716,7 +4811,7 @@ function ddFowSvg(fow,legal,format){
 
 function ddRenderScorecard(root){
  const d=ddSeries(),m=d.matches[d.viewMatch||0];
- root.append(ddMiniButton('← Series '+(ddSeries().complete?'Results':'Progress'),()=>{simData().page='series-summary';ddPersistAndRender();},'dd-outline-btn'));
+ const scorecardBack=ddMiniButton('← Back',()=>{simData().page='series-summary';ddPersistAndRender();},'dd-outline-btn dd-scorecard-back');
  const h=simEl('div','dd-summary-top');h.append(simEl('h2','dd-gold-title','Match '+(d.viewMatch+1)+' Scorecard'),simEl('span','dd-pill','Read-only'));root.append(h);
  root.append(simEl('div','dd-summary-champion',(m?.result||'Match result unavailable')+' · '+(m?.venue?.split('|')[1]||'Venue')+' · '+(DD_VENUES.find(v=>v[0]===m?.venue?.split('|')[0]&&v[1]===m?.venue?.split('|')[1])?.[2]||''))); 
  const innings=simEl('div','dd-summary-tabs');for(const i of [0,1,...(d.format==='TEST'?[2,3]:[])])innings.append(ddMiniButton('Innings '+(i+1),()=>{ddInnings=i;simRender();},'dd-small-button'+(ddInnings===i?' chosen':'')));root.append(innings);
@@ -4739,7 +4834,7 @@ function ddRenderScorecard(root){
    const wickets=inn.wickets===10?[3,2,2,2,1]:[2,2,1,1,0];
    const overs=t10?(inn.wickets===10?['2.0','2.0','2.0','2.0','1.4']:['2.0','2.0','2.0','2.0','1.1']):inn.wickets===10?['4.0','4.0','4.0','4.0','3.4']:['4.0','4.0','4.0','4.0','2.5'];
    const rows=bowlers.map((name,i)=>{const [full,rem]=overs[i].split('.').map(Number);const lb=full*6+rem;return[name,overs[i],0,amounts[i],wickets[i],(amounts[i]*6/lb).toFixed(2),wickets[i]?(amounts[i]/wickets[i]).toFixed(2):'—'];});
-   body.append(ddScoreTable(['Bowler','O','M','R','W','Econ','Avg'],rows));
+   body.append(ddScoreTable(['Bowler','O','M','R','W','Econ'],rows.map(r=>r.slice(0,6))));
   }else{
    body.append(simEl('h3','','Fall of Wickets'));
    const rod=simEl('div','dd-fow-preview');rod.append(ddFowSvg(inn.fow,inn.legal,d.format));body.append(rod);
@@ -4747,16 +4842,35 @@ function ddRenderScorecard(root){
    const extras=simEl('div','dd-stat-chips');for(const [key,value] of Object.entries(inn.extras)){const chip=simEl('span','',key+' '+value);extras.append(chip);}body.append(extras);
    body.append(simEl('h3','','Partnerships'));
    const partnership=simEl('div','dd-partnerships');let last=0;
-   inn.fow.slice(0,Math.min(10,inn.fow.length)).forEach((w,i)=>{const current=Number(w.score.split('–')[1]);partnership.append(simEl('div','',(m.demoPlayers?.[inn.team]?.[i]||'Batter')+' & partner · '+(current-last)+' runs'));last=current;});body.append(partnership);
-   body.append(simEl('h3','','Match Information'));
-   body.append(simEl('p','','Venue: '+(m.venue?.split('|')[1]||'—')+' · Format: '+d.format));
-   body.append(simEl('p','','Toss, captain, wicketkeeper and Playing XI are retained with each match.'));
-   body.append(simEl('h3','','Player of the Match'));
-   body.append(simEl('p','','— (automatic selection will be calculated by the Live Feed engine)'));
+   inn.fow.slice(0,Math.min(10,inn.fow.length)).forEach((w,i)=>{
+     const current=Number(w.score.split('–')[1]);
+     const line=simEl('div','dd-partnership-line');
+     line.append(simEl('span','dd-partnership-index',String(i+1)+'.'));
+     line.append(simEl('span','dd-partnership-pair',(m.demoPlayers?.[inn.team]?.[i]||'Batter')+' & partner'));
+     line.append(simEl('strong','dd-partnership-runs',String(current-last)+' runs · '+(Number.isFinite(w.ball)?String(Math.max(0,w.ball-(i?inn.fow[i-1].ball:0))):'—')+' balls')); 
+     partnership.append(line);last=current;
+   });body.append(partnership);
+   body.append(simEl('h3','','Playing XI & Team Roles'));
+   const snap=m.simulation||{},teams=snap.teams||{},names=m.demoPlayers||{};
+   const rosters=simEl('div','dd-locked-xi');
+   for(const team of ['a','b']){
+     const col=simEl('div','dd-locked-team');col.append(simEl('strong','',niceName(state,team)));
+     const ids=teams[team]?.ids||[];const squad=simSquad(team);
+     const selected=ids.map(id=>squad.find(p=>p.id===id)).filter(Boolean);
+     const fallback=names[team]||[];
+     if(selected.length){selected.forEach((p,i)=>{const chips=[p.id===teams[team]?.captain?'C':'',p.id===teams[team]?.wicketkeeper?'WK':'',p.country!=='India'?'OS':''].filter(Boolean);col.append(simEl('div','dd-xi-line',(i+1)+'. '+p.name+(chips.length?' ('+chips.join(' · ')+')':'')));});}
+     else if(fallback.length){fallback.forEach((name,i)=>col.append(simEl('div','dd-xi-line',(i+1)+'. '+name)));}
+     else col.append(simEl('div','dd-xi-line','XI unavailable in this sample'));
+     rosters.append(col);
+   }
+   body.append(rosters);
+   body.append(simEl('h3','','Toss'));
+   const ts=snap.toss||{};
+   body.append(simEl('p','dd-toss-detail',ts.winner?niceName(state,ts.winner)+' won the toss and chose to '+(ts.decision==='bowl'?'bowl':'bat')+' first.':'Toss details unavailable.'));
   }
  }
  body.append(simEl('p','dd-data-note','DEV SAMPLE SCORECARD — illustrative figures only; this is not a simulated cricket match.'));
- root.append(body);
+ root.append(body);root.append(scorecardBack);
 }
 function ddDevComplete(){
  if(!ddDevEnabled||!simActive()||simData().page!=='ready')return;
@@ -4791,7 +4905,7 @@ function ddDevSkip(){
 }
 function ddDevUndo(){
  if(!ddDevEnabled||!ddCheckpoint)return;
- if(!confirm('Restore the previous DEV-only checkpoint for this auction?'))return;
+ 
  state.cricket=JSON.parse(ddCheckpoint);ddCheckpoint=null;save();render();
 }
 function ddDevBar(root){
@@ -4955,7 +5069,7 @@ function cricketDeleteSigning(id){
 
 function cricketUndo(){
   const last=[...state.entries].reverse().find(e=>!e.deletedAt);if(!last)return;
-  if(!confirm('Undo '+last.purchase+'? This will be recorded in the edit/delete history.'))return;
+  
   record('Deleted',{...last},null);last.deletedAt=Date.now();
   const ev=cr().appearances.find(a=>a.entryId===last.id);
   if(ev&&ev.round===cr().round&&ev.cursor===cr().cursor&&cr().resolution==='sold'){
@@ -4980,7 +5094,7 @@ for(const team of ['a','b'])$('sign-'+team).addEventListener('click',()=>{if(isA
 $('cricket-copy-prompt').onclick=async()=>{try{await navigator.clipboard.writeText(CRICKET_PROMPT);$('cricket-copy-prompt').textContent='✓ Copied ChatGPT Prompt';}catch{const box=make('textarea');box.value=CRICKET_PROMPT;document.body.append(box);box.select();document.execCommand('copy');box.remove();$('cricket-copy-prompt').textContent='✓ Copied ChatGPT Prompt';}};
 $('cricket-upload').onchange=async e=>{const file=e.target.files[0];if(!file||!isAdvanced()||cr().started)return;try{cr().pool=crParseCSV(await file.text());save();crPoolTable();crValidateUI();}catch(err){$('cricket-validation').prepend(make('div','','CSV upload failed: '+err.message));}e.target.value='';};
 $('cricket-add-player').onclick=()=>{if(!isAdvanced()||cr().started||manageOn)return;cr().pool.push({id:uid(),name:'',age:0,country:'India',role:'BAT',type:''});save();$('cricket-search').value='';$('cricket-role-filter').value='';crPoolTable();crValidateUI();$('cricket-pool-rows tr').last()?.scrollIntoView({block:'nearest'});};
-$('cricket-restore').onclick=()=>{if(!isAdvanced()||cr().started)return;if(!confirm('Restore the original 48-player list? Your current edits will be replaced.'))return;cr().pool=defaultPool();save();crPoolTable();crValidateUI();};
+$('cricket-restore').onclick=()=>{if(!isAdvanced()||cr().started)return;cr().pool=defaultPool();save();crPoolTable();crValidateUI();};
 $('cricket-search').oninput=crPoolTable;$('cricket-role-filter').onchange=crPoolTable;
 $('cricket-setup-budget').addEventListener('change',()=>{if(!isAdvanced()||cr().started)return;const input=$('cricket-setup-budget'),value=Number(input.value),units=Math.round(value*100);if(/^\d+$/.test(input.value.trim())&&Number.isSafeInteger(value)&&value>=11&&Number.isSafeInteger(units)&&units<=100000000){state.budget=units;save();}else{input.value=String(state.budget/100);$('cricket-validation').prepend(make('div','','Invalid purse. Enter a whole-number amount of at least ₹11 Cr.'));}crValidateUI();});
 $('cricket-start').onclick=cricketStart;
@@ -5012,6 +5126,13 @@ render();syncHover();ddHomeApply();
    try{localStorage.setItem('dream-draft-mobile-dark',active?'1':'0');}catch(e){}
  });
 })();
+</script>
+<script>
+/* V31.4: target only the requested four Final Results headings; no layout mutations. */
+function ddV314WhiteHeadings(){const root=document.getElementById('cricket-final');if(!root)return;const wanted=new Set(['Auction Overview','Players Sold by Role','Spending Analysis','Auction Records']);root.querySelectorAll('h2,h3,h4').forEach(el=>{if(wanted.has(el.textContent.trim()))el.classList.add('dd-v314-heading-white');});}
+const ddV314Observer=new MutationObserver(()=>ddV314WhiteHeadings());
+const ddV314Final=document.getElementById('cricket-final');if(ddV314Final)ddV314Observer.observe(ddV314Final,{childList:true,subtree:true});
+ddV314WhiteHeadings();
 </script>
 </body>
 </html>
