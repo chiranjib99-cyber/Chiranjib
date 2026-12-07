@@ -3288,6 +3288,40 @@ body.mobile-dark #simulation-stage .dd-live-select .athlix-confirm-choice.athlix
 #simulation-stage .dd-live-dual>.athlix-dismissed>strong,#simulation-stage .dd-live-dual>.athlix-dismissed>span,#simulation-stage .dd-live-dual>.athlix-dismissed>.athlix-dismissal{color:#b32659!important}
 body.mobile-dark #simulation-stage .dd-live-dual>.athlix-dismissed>strong,body.mobile-dark #simulation-stage .dd-live-dual>.athlix-dismissed>span,body.mobile-dark #simulation-stage .dd-live-dual>.athlix-dismissed>.athlix-dismissal{color:#ff91aa!important}
 #simulation-stage .dd-live-dual .athlix-dismissal{font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+/* V31.23 commentary, striker, and export button refinements */
+#simulation-stage .dd-live-comment{padding:8px 10px!important;gap:0!important;border-radius:18px!important;background:rgba(255,255,255,.10)!important;border:1px solid var(--lf-border)!important;transition:border-color .2s ease, box-shadow .2s ease!important;}
+body.mobile-dark #simulation-stage .dd-live-comment{background:rgba(255,255,255,.04)!important;}
+#simulation-stage .dd-live-comment.athlix-comment-accent{border-color:var(--ath-comment-accent)!important;}
+#simulation-stage .dd-live-comment.athlix-comment-animate{animation:athlixCommentFlash .85s ease-out;}
+@keyframes athlixCommentFlash{0%{box-shadow:inset 0 1px rgba(255,255,255,.12),0 0 0 0 transparent}30%{box-shadow:inset 0 1px rgba(255,255,255,.12),0 0 18px 2px var(--ath-comment-shadow)}100%{box-shadow:inset 0 1px rgba(255,255,255,.12),0 0 0 0 transparent}}
+#simulation-stage .dd-live-comment .athlix-latest-premium{margin:0!important;font-size:12px!important;line-height:1.42!important;font-weight:400!important;color:#8C6612!important;}
+body.mobile-dark #simulation-stage .dd-live-comment .athlix-latest-premium{color:#EFC050!important;}
+#simulation-stage .dd-live-comment .athlix-comm-players{font-size:12px!important;font-weight:700!important;color:inherit!important;}
+#simulation-stage .dd-live-comment .athlix-comm-keyword{font-size:16px!important;font-weight:800!important;line-height:1.1!important;color:inherit!important;}
+#simulation-stage .dd-live-comment .athlix-victory-full{color:#35D07F!important;font-weight:700!important;}
+#simulation-stage .dd-live-comment.athlix-comment-four{--ath-comment-accent:#58BFFF;--ath-comment-shadow:rgba(88,191,255,.42)}
+#simulation-stage .dd-live-comment.athlix-comment-six{--ath-comment-accent:#FF914D;--ath-comment-shadow:rgba(255,145,77,.42)}
+#simulation-stage .dd-live-comment.athlix-comment-wicket{--ath-comment-accent:#F43F5E;--ath-comment-shadow:rgba(244,63,94,.42)}
+#simulation-stage .dd-live-comment.athlix-comment-extra{--ath-comment-accent:#C9A5FF;--ath-comment-shadow:rgba(201,165,255,.42)}
+#simulation-stage .dd-live-comment.athlix-comment-freehit{--ath-comment-accent:#F8DF83;--ath-comment-shadow:rgba(248,223,131,.44)}
+#simulation-stage .dd-live-comment.athlix-comment-dot{--ath-comment-accent:#BCC8D8;--ath-comment-shadow:rgba(188,200,216,.36)}
+#simulation-stage .dd-live-comment.athlix-comment-batting{--ath-comment-accent:#28B85C;--ath-comment-shadow:rgba(40,184,92,.42)}
+#simulation-stage .dd-live-comment.athlix-comment-bowling{--ath-comment-accent:#00C896;--ath-comment-shadow:rgba(0,200,150,.42)}
+#simulation-stage .dd-live-comment.athlix-comment-partnership{--ath-comment-accent:#A3E635;--ath-comment-shadow:rgba(163,230,53,.42)}
+#simulation-stage .dd-live-comment.athlix-comment-victory{--ath-comment-accent:#35D07F;--ath-comment-shadow:rgba(53,208,127,.42)}
+#simulation-stage .dd-live-comment .athlix-comm-kind-four{color:#58BFFF!important}
+#simulation-stage .dd-live-comment .athlix-comm-kind-six{color:#FF914D!important}
+#simulation-stage .dd-live-comment .athlix-comm-kind-wicket{color:#F43F5E!important}
+#simulation-stage .dd-live-comment .athlix-comm-kind-extra{color:#C9A5FF!important}
+#simulation-stage .dd-live-comment .athlix-comm-kind-freehit{color:#F8DF83!important}
+#simulation-stage .dd-live-comment .athlix-comm-kind-dot{color:#BCC8D8!important}
+#simulation-stage .dd-live-comment .athlix-comm-kind-batting{color:#28B85C!important}
+#simulation-stage .dd-live-comment .athlix-comm-kind-bowling{color:#00C896!important}
+#simulation-stage .dd-live-comment .athlix-comm-kind-partnership{color:#A3E635!important}
+body.mobile-dark #simulation-stage .dd-live-dual>.athlix-striker>strong,body.mobile-dark #simulation-stage .dd-live-dual>.athlix-striker>span{color:#35D07F!important;text-shadow:0 0 8px rgba(53,208,127,.40),0 0 16px rgba(53,208,127,.18)!important}
+body.mobile-dark #simulation-stage .athlix-export-lavender,body.mobile-dark #simulation-stage .athlix-match-pdf-actions .athlix-export-lavender{background:rgba(201,165,255,.10)!important;color:#DEC5FF!important;border:1px solid rgba(201,165,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+@media(max-width:430px){#simulation-stage .dd-live-comment .athlix-latest-premium{font-size:12px!important;line-height:1.4!important}#simulation-stage .dd-live-comment .athlix-comm-keyword{font-size:15px!important}}
+
 @media(max-width:760px){
  #simulation-stage .athlix-innings-summary .athlix-summary-section{min-width:0;max-width:100%}
  #simulation-stage .athlix-innings-summary .athlix-summary-section .dd-data-table{min-width:0!important;max-width:100%!important;width:100%!important;table-layout:fixed!important}
@@ -5096,8 +5130,69 @@ function ddOutcome(inn){
  let roll=ddRand();for(const [type,weight] of entries){roll-=weight;if(roll<0)return type;}return 'dot';
 }
 function ddCommentary(inn,batterName,bowlerName,type,runs,dismissal){
- const prefix=bowlerName+' to '+batterName+' — ';
- const choices={dot:['No run. A good-length ball is defended quietly into the off side.','Dot ball! Tight line, and the batter cannot find a gap.','No run. Played softly towards point, where the fielder is ready.'],one:['A single, neatly tucked through square leg.','One run. Pushed into the covers as the batters rotate strike.','Quick single to mid-off.'],two:['Two runs! Clipped wide of deep midwicket and both batters race back.','A sharp brace, driven into the deep and fielded cleanly.'],three:['Three runs! A long chase in the outfield saves a boundary.'],four:['FOUR! Punched crisply through the covers and away to the rope.','FOUR! A fine timing through midwicket beats the fielders.','FOUR! The ball skims past point and races away.'],six:['SIX! Launched high and long over deep midwicket.','SIX! A clean strike sends the ball into the stands.','SIX! Beautifully struck over long-on.'],wide:['Wide ball. The bowler loses the line; an extra is added.'],noball:['No-ball! The front foot oversteps; one extra run and another delivery follows.'],bye:['A bye sneaks through as the batters scramble a single.'],legbye:['Off the pads, the batters steal a leg-bye.'],wicket:[dismissal+'. A breakthrough for the bowling side!']};return prefix+ddPick(choices[type]||choices.dot);
+ const prefix=bowlerName+' to '+batterName+', ';
+ const wicketType=/^b\s/i.test(dismissal||'')?'bowled':/^lbw\s/i.test(dismissal||'')?'lbw':/^st\s/i.test(dismissal||'')?'stumped':/^run out/i.test(dismissal||'')?'runout':'caught';
+ const banks={
+  dot:{keyword:'DOT BALL!',open:[
+   'Good length, defended calmly into the pitch.',
+   'Tight line outside off and there is no room to free the arms.',
+   'Back of a length, and the batter can only pat it towards the ring.',
+   'Shaping in on middle, smothered safely from the crease.',
+   'A skiddy delivery on off stump is watched carefully and blocked.'
+  ],close:['No run comes from it.','The field closes in quickly.','The pressure stays on.','Nothing available for the batters.','A tidy stop completes the dot ball.']},
+  one:{keyword:'ONE RUN.',open:['Worked neatly through square leg.','Pushed gently into the covers.','Guided with soft hands towards point.','Clipped off the pads into the leg side.','A measured nudge finds the gap.'],close:['They jog through comfortably.','The strike rotates.','It is a simple single.','Only one is available.','The throw comes in to keep it to one.']},
+  two:{keyword:'TWO RUNS!',open:['Placed nicely into the deep on the off side.','Whipped through midwicket with good timing.','Driven firmly beyond the inner ring.','Worked behind square into open grass.','Turned away cleverly into the gap.'],close:['Sharp running brings them back for the second.','The pair complete a comfortable brace.','Good awareness helps them collect two.','The return arrives after the second run is completed.','That is excellent running between the wickets.']},
+  three:{keyword:'THREE RUNS!',open:['Beautiful placement sends the ball into the wide outfield.','Driven into the biggest gap of the ground.','Timed sweetly through cover and the chase is on.','Worked beyond deep square and there is plenty of running to do.','A lovely stroke finds acres of space.'],close:['They sprint back for the third.','Excellent running turns it into three.','The fielder saves the boundary but cannot stop the third run.','Three are completed with ease.','That is full value for the placement.']},
+  four:{keyword:'FOUR!',open:['Pitched up and beautifully driven down the ground.','Punched crisply through the covers.','A hint of width and it is carved past point.','Whipped gloriously through midwicket.','The batter leans into a superb cover drive.'],close:['That races away to the rope.','No one is cutting that off.','The outfield does the rest.','The fielders can only watch it reach the boundary.','A boundary with timing and control.']},
+  six:{keyword:'SIX!',open:['A magnificent strike sends it soaring into the stands.','Picked up cleanly and launched over long-on.','The batter clears the front leg and swings through the line.','A towering hit sails deep over midwicket.','That has been smashed high and handsome.'],close:['Maximum for the batting side.','That is right out of the middle.','The crowd absolutely love that.','There is no doubt about the distance on that one.','What a clean blow.']},
+  wide:{keyword:'WIDE!',open:['The bowler strays beyond the tramline.','Sliding down the leg side and out of reach.','That is well outside off stump.','The line disappears and the umpire stretches the arms.','Too wide to be called a legal delivery.'],close:['An extra is added.','The fielding side gift away a run.','It will have to be bowled again.','That is a free run to the batting side.','The over continues with an extra ball.']},
+  noball:{keyword:'NO BALL!',open:['The front foot has overstepped the crease.','A costly infringement from the bowler.','That is not a legal delivery from the bowling side.','The umpire calls it immediately.','The bowler has landed beyond the popping crease.'],close:['One extra and a free hit will follow.','A free hit comes next.','That mistake hands momentum to the batting side.','Another delivery must be bowled.','Pressure grows on the bowler.']},
+  bye:{keyword:'BYE!',open:['The ball beats the batter and runs away behind.','Through the gate and past the keeper for a moment.','No bat involved as it slips away into space.','The keeper cannot gather cleanly.','It evades everyone and trickles behind square.'],close:['The batters steal a run.','They pinch a bye.','The team adds an extra without bat on ball.','A quick single is completed.','That goes into the extras column.']},
+  legbye:{keyword:'LEG BYE!',open:['It brushes the pad and rolls into the leg side.','Off the pads and away from the keeper.','Deflected from the batter onto the on side.','The ball ricochets from the leg guard into space.','A pad deflection opens up a quick run.'],close:['They steal a leg-bye.','One is added to the extras.','The pair cross comfortably.','That is a useful leg-bye.','The umpire signals leg-byes.']},
+  bowled:{keyword:'BOWLED!',open:['An absolute beauty crashes into the stumps.','The batter is beaten completely and the timber is disturbed.','That sneaks through the gate and rattles the furniture.','A peach of a delivery sends the stumps cartwheeling.','Too good for the batter, and the stumps are shattered.'],close:['A huge breakthrough for the bowling side.','The fielders erupt in celebration.','The batter has to walk back.','That changes the mood instantly.','A superb piece of bowling.']},
+  caught:{keyword:'CAUGHT!',open:['The stroke goes aerial and the fielder makes no mistake.','It is taken cleanly in the deep.','A simple chance is accepted safely by the catcher.','The batter picks out the fielder perfectly.','The ball hangs in the air and the catch is completed.'],close:['A valuable wicket falls.','That is exactly what the fielding side wanted.','The batter departs after finding the fielder.','The bowling side celebrate another breakthrough.','A safe pair of hands does the job.']},
+  lbw:{keyword:'LBW!',open:['Struck in front and the appeal is immediate.','Pinned on the pads and the umpire raises the finger.','That jags back sharply into the front pad.','The batter misses completely and is trapped in line.','There is no doubt in the appeal from the bowler.'],close:['The decision goes in favour of the bowling side.','A crucial wicket has been claimed.','The batter cannot review their way out of that.','It is a plumb decision.','That is a big moment in the over.']},
+  runout:{keyword:'RUN OUT!',open:['A sharp piece of fielding catches the batter short.','There is a direct hit and the batter is stranded.','Confusion in the middle leads to a desperate scramble.','The throw is flat and accurate at the striker\'s end.','A risky run ends in disaster for the batting side.'],close:['The fielding side celebrate a smart run out.','That is a wicket thrown away.','A mix-up has cost the batter dearly.','The pressure tells between the wickets.','That changes the complexion of the innings.']},
+  stumped:{keyword:'STUMPED!',open:['The batter is dragged out of the crease and beaten by the turn.','Quick glovework removes the bails in a flash.','The keeper does the rest after the batter misses the ball.','A clever change of pace lures the batter forward.','The wicketkeeper is lightning fast with the gloves.'],close:['The batter has no chance of getting back.','That is a very tidy piece of wicketkeeping.','The fielding side grab an important wicket.','The bowler and keeper combine beautifully.','Another wicket goes down.']}
+ };
+ const family=type==='wicket'?wicketType:type;
+ const bank=banks[family]||banks.dot;
+ return prefix+bank.keyword+' '+ddPick(bank.open)+' '+ddPick(bank.close);
+}
+
+function athlixLatestCommentKind(comment,eventType){
+ const text=String(comment||'');
+ const type=String(eventType||'').toUpperCase();
+ if(/^VICTORY!/i.test(text)||type==='MATCH WON')return 'victory';
+ if(/(?:50|100|200)-RUN PARTNERSHIP!/i.test(text))return 'partnership';
+ if(/(?:HALF-CENTURY|HALF CENTURY|CENTURY|DOUBLE CENTURY|TRIPLE CENTURY|150 RUNS)!/i.test(text))return 'batting';
+ if(/(?:THREE-WICKET HAUL|FIVE-WICKET HAUL|TEN-WICKET HAUL|HAT-TRICK|MAIDEN OVER)!/i.test(text))return 'bowling';
+ if(/\bFOUR!/i.test(text)||type==='FOUR')return 'four';
+ if(/\bSIX!/i.test(text)||type==='SIX')return 'six';
+ if(/\bDOT BALL!/i.test(text))return 'dot';
+ if(/\bFREE HIT!/i.test(text)||type==='FREE HIT')return 'freehit';
+ if(/\b(?:WIDE|NO BALL|BYE|LEG BYE)!/i.test(text)||type==='NO BALL')return 'extra';
+ if(/\b(?:BOWLED|CAUGHT|LBW|RUN OUT|STUMPED|WICKET)!/i.test(text)||['WICKET','HAT-TRICK','RUN OUT'].includes(type))return 'wicket';
+ return 'normal';
+}
+function athlixLatestCommentClasses(kind){
+ return kind&&kind!=='normal'?' athlix-comment-accent athlix-comment-'+kind+' athlix-comment-animate':'';
+}
+function athlixAppendKeywordText(parent,text,kind){
+ const t=String(text||'');
+ const keyword=t.match(/^([A-Z0-9][A-Z0-9\- ]*[!?\.])\s*(.*)$/);
+ if(keyword){parent.append(ddText('strong','athlix-comm-keyword athlix-comm-kind-'+kind,keyword[1]));if(keyword[2])parent.append(document.createTextNode(' '+keyword[2]));}
+ else parent.append(document.createTextNode(t));
+}
+function athlixBuildLatestComment(container,comment,lastEvent){
+ const text=String(comment||'The match is ready.');
+ const kind=athlixLatestCommentKind(text,lastEvent?.type||'');
+ container.className='dd-live-comment'+athlixLatestCommentClasses(kind);
+ const p=ddText('p','athlix-latest-premium');
+ if(kind==='victory'){p.classList.add('athlix-victory-full');p.textContent=text;container.append(p);return;}
+ const paired=text.match(/^([^,]+ to [^,]+),\s+(.+)$/);
+ if(paired){p.append(ddText('strong','athlix-comm-players',paired[1]+','));p.append(document.createTextNode(' '));athlixAppendKeywordText(p,paired[2],kind);}else athlixAppendKeywordText(p,text,kind);
+ container.append(p);
 }
 
 /* ATHLIX V31.8 — delivery-specific commentary: 1,320 distinct two-part
@@ -5164,7 +5259,7 @@ function ddFinishMatch(){
  else {const margin=Math.abs(scores.a-scores.b);m.result=niceName(state,winner)+' won by '+margin+' runs';}
  m.demoInnings=l.innings.map((x)=>({...x,overs:ddOvers(x.legal),fow:x.fow.map(f=>({ball:f.ball,score:f.score,over:f.over,name:f.name})),bat:x.bat.map(b=>({...b,runs:b.entered?b.runs:null,balls:b.entered?b.balls:null})),extras:x.extras}));
  const ratings=new Map();for(const innings of l.innings){for(const b of innings.bat){if(!b.entered)continue;let r=ratings.get(b.name)||{name:b.name,value:0,runs:0,balls:0,wickets:0};r.runs+=b.runs;r.balls+=b.balls;r.value+=b.runs;ratings.set(b.name,r);}for(const b of innings.bowl){let r=ratings.get(b.name)||{name:b.name,value:0,runs:0,balls:0,wickets:0};r.wickets+=b.wickets;r.value+=b.wickets*24;ratings.set(b.name,r);}}const rated=[...ratings.values()].sort((a,b)=>b.value-a.value);m.potm=rated[0]?{name:rated[0].name,figures:rated[0].runs+' runs · '+rated[0].wickets+' wickets'}:null;m.clutch=rated[1]?.name||rated[0]?.name||null;
- m.liveResultAt=Date.now();l.lastEvent={type:winner?'MATCH WON':'MATCH DRAWN',headline:winner?'MATCH WON!':m.result,detail:m.result};l.lastComment=m.result+'. The final scorecards are now locked.';
+ m.liveResultAt=Date.now();l.lastEvent={type:winner?'MATCH WON':'MATCH DRAWN',headline:winner?'MATCH WON!':m.result,detail:m.result};l.lastComment=winner?'VICTORY! '+m.result+'.':(m.result+'. The final scorecards are now locked.');
  // Match results are persisted by ddLiveCommit. No PDF download prompt/overlay at completion.
  if(simData().page==='live-feed')simData().page='match-completed';
 }
@@ -5174,7 +5269,7 @@ function ddBall(){
  const batter=ddActiveBat(inn,inn.striker),brow=ddBowlRow(inn,inn.bowler);if(!batter||!brow)return false;
  if(inn.overLegal===0&&inn.legal>0)l.history=[];
  let event=ddOutcome(inn);const bowlerName=brow.name,batterName=batter.name,previous=batter.runs;const wasFreeHit=!!inn.freeHit;if(wasFreeHit&&event==='wicket'&&ddRand()<.90)event='dot';
- const legal=!['wide','noball'].includes(event);let runs=0,extraRuns=0,wicket=false,dismissal='',dismissed=null;
+ const legal=!['wide','noball'].includes(event);let runs=0,extraRuns=0,wicket=false,dismissal='',dismissed=null;const partnerBefore=inn.partnerRuns||0;let partnershipMilestone=0;
  if(legal){inn.legal++;inn.overLegal++;brow.legal++;batter.balls++;inn.partnerBalls++;if(wasFreeHit)inn.freeHit=false;}
  brow.balls++;
  if(event==='wide'){extraRuns=1;inn.extras.Wides++;}
@@ -5198,7 +5293,7 @@ function ddBall(){
   if(method!=='run out'){brow.wickets++;brow.streak=(brow.streak||0)+1;}else brow.streak=0;
   inn.fow.push({ball:inn.legal,score:inn.wickets+'–'+inn.total,over:ddOvers(inn.legal),name:dismissed.name});
  }
- batter.runs+=runs;inn.total+=runs+extraRuns;inn.overRuns+=runs+extraRuns;inn.partnerRuns+=runs+extraRuns;
+ batter.runs+=runs;inn.total+=runs+extraRuns;inn.overRuns+=runs+extraRuns;inn.partnerRuns+=runs+extraRuns;partnershipMilestone=!wicket?(partnerBefore<200&&inn.partnerRuns>=200?200:partnerBefore<100&&inn.partnerRuns>=100?100:partnerBefore<50&&inn.partnerRuns>=50?50:0):0;
  if(event!=='bye'&&event!=='legbye')brow.runs+=runs+extraRuns;
  if(event==='bye'||event==='legbye')inn.overConceded+=0;else inn.overConceded+=runs+extraRuns;
  if(legal&&!wicket)brow.streak=0;
@@ -5212,7 +5307,13 @@ function ddBall(){
  else if(event==='noball'){type='NO BALL';headline='NO BALL!';detail='1 extra · Free Hit next';}
  else if(event==='six'||event==='four'){type=event==='six'?'SIX':'FOUR';headline=type+'!';detail=batter.name+' '+batter.runs+' ('+batter.balls+')';}
  if((runs%2===1)||(['bye','legbye'].includes(event)&&extraRuns%2===1)){[inn.striker,inn.nonStriker]=[inn.nonStriker,inn.striker];}
- const number=ddOvers(inn.legal),comment=ddCommentary(inn,batterName,bowlerName,event,runs,dismissal),detailData=athlixDetailedBall(inn,batterName,bowlerName,event,runs,dismissal);
+ const number=ddOvers(inn.legal);let comment=ddCommentary(inn,batterName,bowlerName,event,runs,dismissal);const detailData=athlixDetailedBall(inn,batterName,bowlerName,event,runs,dismissal);
+ if(type==='HALF CENTURY')comment='HALF-CENTURY! '+batter.name+' reaches a brilliant fifty from '+batter.balls+' deliveries.';
+ else if(type==='CENTURY')comment='CENTURY! A magnificent hundred for '+batter.name+' from '+batter.balls+' balls.';
+ else if(type==='DOUBLE CENTURY')comment='DOUBLE CENTURY! A monumental innings from '+batter.name+' continues.';
+ else if(type==='HAT-TRICK')comment='HAT-TRICK! '+brow.name+' takes three wickets in three consecutive deliveries.';
+ else if(type==='FIVE-WICKET HAUL')comment='FIVE-WICKET HAUL! A sensational bowling performance from '+brow.name+'.';
+ if(partnershipMilestone){const p1=ddActiveBat(inn,inn.striker)?.name||batter.name,p2=ddActiveBat(inn,inn.nonStriker)?.name||'partner';comment=partnershipMilestone+'-RUN PARTNERSHIP! '+p1+' and '+p2+' build an excellent stand together.';}
  const detailed=bowlerName+' to '+batterName+' — '+detailData.body;
  l.history.push({seq:l.sequence,innings:l.active+1,over:number,event:type,ball:display,comment,detailed,detailBody:detailData.body,detailScene:detailData.scene,detailFamily:detailData.family,detailKey:detailData.key,batterName,bowlerName,at:Date.now()});
  if(['FOUR','SIX','WICKET','CENTURY','DOUBLE CENTURY','HALF CENTURY','HAT-TRICK','FIVE-WICKET HAUL','NO BALL'].includes(type)){(l.highlights||(l.highlights=[])).push({innings:l.active+1,over:number,event:type,comment});}
@@ -5241,7 +5342,8 @@ function ddBall(){
    (inn.insightOvers||(inn.insightOvers=[])).push({over:Math.floor(inn.legal/6),runs:inn.overRuns,wickets:inn.overWickets});inn.insightOvers=inn.insightOvers.slice(-10);
    inn.lastOver=inn.overEvents.slice();inn.lastOverRuns=inn.overRuns;inn.lastOverWickets=inn.overWickets;inn.overEvents=[];inn.overLegal=0;inn.overRuns=0;inn.overConceded=0;inn.overWickets=0;
    l.lastEvent={type:'OVER COMPLETE',headline:Math.floor(inn.legal/6)+' OVERS COMPLETED',detail:inn.lastOverRuns+' runs · '+inn.lastOverWickets+' wickets'};
-   if(d.format!=='TEST'&&l.innings.length===2){const remaining=Math.max(0,l.innings[0].total+1-inn.total),balls=Math.max(0,(d.format==='T10'?60:120)-inn.legal);l.lastComment=Math.floor(inn.legal/6)+' overs completed. '+inn.lastOverRuns+' runs and '+inn.lastOverWickets+' wickets this over. Need '+remaining+' runs from '+balls+' balls.';}else l.lastComment=Math.floor(inn.legal/6)+' overs completed. '+inn.lastOverRuns+' runs and '+inn.lastOverWickets+' wickets this over.';
+   if(inn.lastOverRuns===0)l.lastComment='MAIDEN OVER! '+brow.name+' completes an outstanding maiden over.';
+   else if(d.format!=='TEST'&&l.innings.length===2){const remaining=Math.max(0,l.innings[0].total+1-inn.total),balls=Math.max(0,(d.format==='T10'?60:120)-inn.legal);l.lastComment=Math.floor(inn.legal/6)+' overs completed. '+inn.lastOverRuns+' runs and '+inn.lastOverWickets+' wickets this over. Need '+remaining+' runs from '+balls+' balls.';}else l.lastComment=Math.floor(inn.legal/6)+' overs completed. '+inn.lastOverRuns+' runs and '+inn.lastOverWickets+' wickets this over.';
    l.pending='bowler';l.phase='selection';
    const checkpoint=d.format==='T10'?2:d.format==='T20'?4:10;
    const checkpointReached=l.mode==='auto'&&Math.floor(inn.legal/6)>=(l.autoStopOver??(Math.floor(inn.legal/6)+checkpoint));
