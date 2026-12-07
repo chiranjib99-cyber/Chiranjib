@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATHLIX V31.17 · OWN YOUR GAME</title>
+<title>ATHLIX V31.19 · OWN YOUR GAME</title>
 <style>
 :root{
   color-scheme: light;
@@ -3262,6 +3262,35 @@ body.mobile-dark #simulation-stage .athlix-series-grand::before{background:radia
 body.mobile-dark #simulation-stage .athlix-series-grand .athlix-grand-kicker{color:#EAD29D!important}
 body.mobile-dark #simulation-stage .athlix-series-grand .athlix-grand-name{color:#F2CE7B!important;text-shadow:none}
 
+
+/* V31.19: approved live controls, dismissal display and mobile innings tables. */
+body.mobile-dark #simulation-stage .dd-live-modes{border-color:#d8b66b!important}
+body.mobile-dark #simulation-stage .dd-live-modes button.chosen,
+body.mobile-dark #simulation-stage :is(.athlix-live-top,.athlix-summary-actions) .dd-live-next:not(:disabled){
+ background:linear-gradient(180deg,rgba(35,87,71,.65),rgba(16,45,44,.45))!important;
+ color:#51e99d!important;border-color:#38d990!important;
+ box-shadow:inset 0 0 0 1px #38d990,inset 0 2px 2px #83efb73b,0 4px 12px #0c432d25!important;
+}
+body.mobile-dark #simulation-stage .athlix-select-grid .dd-live-choice.chosen{
+ background:#124535!important;border-color:#43df94!important;color:#69f0ac!important;
+ box-shadow:inset 0 1px #9bf5c43b,0 4px 12px #0b3e2d30!important;
+}
+body.mobile-dark #simulation-stage .athlix-select-grid .dd-live-choice.chosen :is(strong,small,span){color:#69f0ac!important}
+body.mobile-dark #simulation-stage .dd-live-select .athlix-confirm-choice.athlix-replacement-confirm:not(:disabled){
+ background:linear-gradient(180deg,rgba(35,87,71,.65),rgba(16,45,44,.45))!important;
+ color:#51e99d!important;border-color:#d8b66b!important;
+ box-shadow:inset 0 1px 2px #f8dc923b,0 4px 12px #0c432d25!important;
+}
+#simulation-stage .dd-live-dual>.athlix-dismissed>strong,#simulation-stage .dd-live-dual>.athlix-dismissed>span,#simulation-stage .dd-live-dual>.athlix-dismissed>.athlix-dismissal{color:#b32659!important}
+body.mobile-dark #simulation-stage .dd-live-dual>.athlix-dismissed>strong,body.mobile-dark #simulation-stage .dd-live-dual>.athlix-dismissed>span,body.mobile-dark #simulation-stage .dd-live-dual>.athlix-dismissed>.athlix-dismissal{color:#ff91aa!important}
+#simulation-stage .dd-live-dual .athlix-dismissal{font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+@media(max-width:760px){
+ #simulation-stage .athlix-innings-summary .athlix-summary-section{min-width:0;max-width:100%}
+ #simulation-stage .athlix-innings-summary .athlix-summary-section .dd-data-table{min-width:0!important;max-width:100%!important;width:100%!important;table-layout:fixed!important}
+ #simulation-stage .athlix-innings-summary .athlix-summary-section .dd-data-table :is(th,td){font-size:clamp(9px,2.1vw,12px)!important;padding:7px 2px!important;text-align:right;letter-spacing:normal;overflow-wrap:anywhere!important}
+ #simulation-stage .athlix-innings-summary .athlix-summary-section .dd-data-table :is(th,td):first-child{width:36%!important;text-align:left!important}
+}
+
 </style>
 </head>
 <body>
@@ -4998,7 +5027,10 @@ function ddSetOpeners(a,b,bowler){const l=ddLive(),inn=ddInn();if(l.pending!=='o
 }
 function ddFillBatter(id){const l=ddLive(),inn=ddInn();if(l.pending!=='batter')return false;
  const batter=ddNextBatterCandidates(inn).find(p=>p.id===id);if(!batter)return false;
- batter.entered=true;inn[l.pendingSlot||'striker']=id;l.pending=inn.bowler?null:'bowler';l.pendingSlot=null;l.phase=l.pending?'selection':'live';l.lastEvent={type:'LIVE'};l.lastComment=batter.name+' comes in to bat.';return ddLiveCommit();
+ batter.entered=true;inn[l.pendingSlot||'striker']=id;l.pending=inn.bowler?null:'bowler';l.pendingSlot=null;inn.pendingBatter=false;delete l.wicketDisplay;l.phase=l.pending?'selection':'live';
+ if(l.pending==='bowler'&&l.deferredOver){const over=l.deferredOver;delete l.deferredOver;l.lastEvent=over.event;l.lastComment=over.comment;if(over.checkpoint&&l.mode==='auto'){l.mode='manual';l.paused=true;ddLiveStop();}}
+ else {l.lastEvent={type:'LIVE'};l.lastComment=batter.name+' comes in to bat.';}
+ return ddLiveCommit();
 }
 function ddFillBowler(id){const l=ddLive(),inn=ddInn();if(l.pending!=='bowler'||!ddEligibleBowlers(inn).some(p=>p.id===id))return false;
  inn.bowler=id;l.pending=null;l.phase='live';l.lastEvent={type:'LIVE'};l.lastComment=ddLive().rosters[ddOther(inn.team)].find(p=>p.id===id).name+' begins the next over.';return ddLiveCommit();
@@ -5012,7 +5044,7 @@ function ddAutoChoose(){const l=ddLive(),inn=ddInn();
  if(l.pending==='opening'){
   const bats=ddNextBatterCandidates(inn),bowler=ddEligibleBowlers(inn);return bats.length>=2&&bowler.length?ddSetOpeners(bats[0].id,bats[1].id,ddPick(bowler).id):false;
  }
- if(l.pending==='batter'){const b=ddAutoNextBatter(inn);return b?ddFillBatter(b.id):false;}
+ if(l.pending==='batter')return false; // Replacement batters always require user confirmation.
  if(l.pending==='bowler'){const b=ddEligibleBowlers(inn);if(!b.length)return false;const used=[...b].sort((x,y)=>(inn.bowl.find(z=>z.id===x.id)?.legal||0)-(inn.bowl.find(z=>z.id===y.id)?.legal||0));return ddFillBowler(ddPick(used.slice(0,Math.min(3,used.length))).id);}
  return true;
 }
@@ -5127,7 +5159,7 @@ function ddBall(){
   dismissal=method==='b'?'b '+bowlerName:method==='lbw'?'lbw b '+bowlerName:method==='st'?'st '+keeper+' b '+bowlerName:method==='run out'?'run out ('+fielder+')':'c '+fielder+' b '+bowlerName;
   dismissed=method==='run out'&&ddRand()<.2?ddActiveBat(inn,inn.nonStriker):batter;
   if(method==='run out'){const attempt=ddRand();runs=attempt<.38?1:attempt<.46?2:0;}
-  dismissed.out=true;dismissed.dismissal=dismissal;dismissed.caughtBy=method==='c'?fielder:null;
+  l.wicketDisplay={innings:l.active,striker:inn.striker,nonStriker:inn.nonStriker};dismissed.out=true;dismissed.dismissal=dismissal;dismissed.caughtBy=method==='c'?fielder:null;
   if(method!=='run out'){brow.wickets++;brow.streak=(brow.streak||0)+1;}else brow.streak=0;
   inn.fow.push({ball:inn.legal,score:inn.wickets+'–'+inn.total,over:ddOvers(inn.legal),name:dismissed.name});
  }
@@ -5149,7 +5181,7 @@ function ddBall(){
  const detailed=bowlerName+' to '+batterName+' — '+detailData.body;
  l.history.push({seq:l.sequence,innings:l.active+1,over:number,event:type,ball:display,comment,detailed,detailBody:detailData.body,detailScene:detailData.scene,detailFamily:detailData.family,detailKey:detailData.key,batterName,bowlerName,at:Date.now()});
  if(['FOUR','SIX','WICKET','CENTURY','DOUBLE CENTURY','HALF CENTURY','HAT-TRICK','FIVE-WICKET HAUL','NO BALL'].includes(type)){(l.highlights||(l.highlights=[])).push({innings:l.active+1,over:number,event:type,comment});}
- l.lastEvent={type,headline,detail};l.lastComment=comment;
+ l.lastEvent={type,headline,detail};l.lastComment=comment;const deliveryEvent=l.lastEvent;
  if(wicket){
   inn.fow[inn.fow.length-1].score=inn.wickets+'–'+inn.total;
   ddFinishPartnership(inn);
@@ -5176,11 +5208,13 @@ function ddBall(){
    if(d.format!=='TEST'&&l.innings.length===2){const remaining=Math.max(0,l.innings[0].total+1-inn.total),balls=Math.max(0,(d.format==='T10'?60:120)-inn.legal);l.lastComment=Math.floor(inn.legal/6)+' overs completed. '+inn.lastOverRuns+' runs and '+inn.lastOverWickets+' wickets this over. Need '+remaining+' runs from '+balls+' balls.';}else l.lastComment=Math.floor(inn.legal/6)+' overs completed. '+inn.lastOverRuns+' runs and '+inn.lastOverWickets+' wickets this over.';
    l.pending='bowler';l.phase='selection';
    const checkpoint=d.format==='T10'?2:d.format==='T20'?4:10;
-   if(l.mode==='auto'&&Math.floor(inn.legal/6)>=(l.autoStopOver??(Math.floor(inn.legal/6)+checkpoint))){l.mode='manual';l.paused=true;ddLiveStop();}
+   const checkpointReached=l.mode==='auto'&&Math.floor(inn.legal/6)>=(l.autoStopOver??(Math.floor(inn.legal/6)+checkpoint));
+   if(wicket){l.deferredOver={event:l.lastEvent,comment:l.lastComment,checkpoint:checkpointReached};l.lastEvent=deliveryEvent;l.lastComment=comment;}
+   else if(checkpointReached){l.mode='manual';l.paused=true;ddLiveStop();}
   }
   if(wicket&&inn.wickets<10){
    // Wicket at over-end: both replacement batter and next bowler may be required.
-   inn.pendingBatter=true;l.pending='batter';l.pendingSlot=inn.striker===dismissed.id?'striker':'nonStriker';l.phase='selection';
+   ddLiveStop();inn.pendingBatter=true;l.pending='batter';l.pendingSlot=inn.striker===dismissed.id?'striker':'nonStriker';l.phase='selection';
   }
  }
  return ddLiveCommit();
@@ -5190,6 +5224,7 @@ function ddAutoTick(){
  ddLiveTimer=null;
  if(!simActive()||simData().page!=='live-feed')return;
  const l=ddLive();if(l.mode!=='auto'||l.paused||l.completed||l.phase==='break')return;
+ if(l.pending==='batter')return;
  if(l.pending){if(!ddAutoChoose()){l.mode='manual';l.paused=true;ddLiveCommit();}return;}
  if(l.phase==='live')ddBall();
 }
@@ -5197,6 +5232,7 @@ function ddScheduleAuto(){
  ddLiveStop();
  if(!simActive()||simData().page!=='live-feed')return;
  const l=ddLive();if(l.mode!=='auto'||l.paused||l.completed||l.phase==='break')return;
+ if(l.pending==='batter')return;
  ddLiveTimer=setTimeout(ddAutoTick,3500);
 }
 function ddSetMode(mode){
@@ -5257,7 +5293,7 @@ function ddRenderLive(root){
  if(major){const ev=ddText('div','dd-live-event '+(cfg.className||''));ev.style.setProperty('--ath-event',cfg.accent||'var(--lf-gold)');ev.append(athlixLiveIcon(eventType,cfg.accent),ddText('div','dd-live-event-title',l.lastEvent.headline||(eventType==='OVER COMPLETE'?Math.floor(inn.legal/6)+' OVERS COMPLETED':eventType+'!')),ddText('div','dd-live-event-detail',l.lastEvent.detail||''));glass.append(ev);}
  if(!major||!['OVER COMPLETE'].includes(eventType)){const line=ddText('div','dd-live-scoreline'+(major?' major':''));line.append(ddText('strong','',inn.total+'/'+inn.wickets),ddText('span','',ddOvers(inn.legal)+(format==='TEST'?' overs':' / '+(format==='T10'?10:20)+' overs')));glass.append(line);}else{const line=ddText('div','dd-live-scoreline major');line.append(ddText('strong','',inn.total+'/'+inn.wickets),ddText('span','',ddOvers(inn.legal)+' / '+(format==='T10'?10:20)+' overs'));glass.append(line);}
  const chase=athlixChase(inn,l,format);let insight=chase||'CRR '+(inn.legal?(inn.total*6/inn.legal).toFixed(2):'0.00')+' · Partnership '+inn.partnerRuns+' ('+inn.partnerBalls+')';if(inn.freeHit)insight='FREE HIT · '+insight;glass.append(ddText('span','dd-live-insight',insight));top.append(glass);
- const bats=ddText('div','dd-live-dual');for(const [side,id] of [['STRIKER',inn.striker],['NON-STRIKER',inn.nonStriker]]){const b=ddActiveBat(inn,id),div=ddText('div',side==='NON-STRIKER'?'right':'athlix-striker');div.append(ddText('small','',side),ddText('strong','',b?.name||'Awaiting batter'),ddText('span','',b?b.runs+' ('+b.balls+')':'—'));bats.append(div);}top.append(bats);
+ const bats=ddText('div','dd-live-dual'),wicketDisplay=l.pending==='batter'&&l.wicketDisplay?.innings===l.active?l.wicketDisplay:inn;for(const [side,id] of [['STRIKER',wicketDisplay.striker],['NON-STRIKER',wicketDisplay.nonStriker]]){const b=ddActiveBat(inn,id),div=ddText('div',side==='NON-STRIKER'?'right':'athlix-striker');div.append(ddText('small','',side),ddText('strong','',b?.name||'Awaiting batter'),ddText('span','',b?b.runs+' ('+b.balls+')':'—'));if(b?.out){div.classList.add('athlix-dismissed');if(b.dismissal)div.append(ddText('small','athlix-dismissal',b.dismissal));}bats.append(div);}top.append(bats);
  const curr=inn.bowl.find(b=>b.id===inn.bowler)||inn.bowl.at(-1);const bowlerrow=ddText('div','dd-live-dual dd-live-bowler'),left=ddText('div','');left.append(ddText('small','','CURRENT BOWLER'),ddText('strong','',curr?.name||'Awaiting selection'),ddText('span','',curr?ddOvers(curr.legal)+'–'+curr.runs+'–'+curr.wickets:'—'));bowlerrow.append(left);
  const right=ddText('div','right'),overComplete=eventType==='OVER COMPLETE';right.append(ddText('small','',overComplete||inn.overEvents.length===0?'LAST OVER':'THIS OVER'));if(overComplete)right.append(athlixOverBalls(inn.lastOver));else right.append(ddText('strong','',(inn.overEvents.length?inn.overEvents:inn.lastOver).join(' · ')||'—'));bowlerrow.append(right);top.append(bowlerrow);
  const comm=ddText('div','dd-live-comment');
@@ -5285,9 +5321,9 @@ function ddRenderLive(root){
  if(l.active>0){const prev=ddText('div','athlix-prev-card');prev.hidden=true;const old=l.innings[l.active-1];prev.append(ddText('h3','',niceName(state,old.team)+' · Previous Innings · '+old.total+'/'+old.wickets+' ('+ddOvers(old.legal)+')'),ddText('h3','','Batting'),athlixBatterTable(old),ddText('h3','','Bowling'),athlixBowlerTable(old));top.append(prev);}
  wrap.append(top);
  
- if(l.pending&&l.mode==='manual'){const selection=ddText('div','dd-live-select');selection.append(ddText('strong','',l.pending==='opening'?'Select Opening Players':l.pending==='batter'?'Select Next Batter':'Select Next Bowler'));
+ if(l.pending&&(l.mode==='manual'||l.pending==='batter')){const selection=ddText('div','dd-live-select');selection.append(ddText('strong','',l.pending==='opening'?'Select Opening Players':l.pending==='batter'?'Select Next Batter':'Select Next Bowler'));
   if(l.pending==='opening'){const candidates=ddNextBatterCandidates(inn),bowlers=ddEligibleBowlers(inn),selects=[];for(const [label,ps] of [['Striker',candidates],['Non-striker',candidates],['Opening Bowler',bowlers]]){const item=ddText('label','',label),sel=ddText('select','');ps.forEach(p=>{const op=ddText('option','',p.name);op.value=p.id;sel.append(op);});item.append(sel);selection.append(item);selects.push(sel);}selection.append(ddButton('Confirm Opening Players',()=>{if(!ddSetOpeners(selects[0].value,selects[1].value,selects[2].value))alert('Choose different opening batters and an eligible bowler.');},'athlix-confirm-choice'));}
-  else {const candidates=l.pending==='batter'?ddNextBatterCandidates(inn):ddEligibleBowlers(inn);const grid=ddText('div','athlix-select-grid');let chosen=null;const confirm=ddButton(l.pending==='batter'?'Confirm Batter':'Confirm Bowler',()=>{if(!chosen)return;return l.pending==='batter'?ddFillBatter(chosen):ddFillBowler(chosen);},'athlix-confirm-choice');confirm.disabled=true;
+  else {const candidates=l.pending==='batter'?ddNextBatterCandidates(inn):ddEligibleBowlers(inn);const grid=ddText('div','athlix-select-grid');let chosen=null;const confirm=ddButton(l.pending==='batter'?'Confirm Batter':'Confirm Bowler',()=>{if(!chosen)return;return l.pending==='batter'?ddFillBatter(chosen):ddFillBowler(chosen);},'athlix-confirm-choice athlix-replacement-confirm');confirm.disabled=true;
    candidates.forEach(p=>{const btn=ddButton('',()=>{},'dd-live-choice');btn.type='button';const head=ddText('strong','',p.name);btn.append(head);
    if(l.pending==='batter'){const meta=ddText('div','athlix-batter-meta'),hand=athlixBatHand(p.name),avg=athlixSeriesAverage(p.name);if(hand)meta.append(ddText('small','',hand));if(d.current>0&&avg!==null)meta.append(ddText('span','',avg));btn.append(meta);}else{const bs=inn.bowl.find(b=>b.id===p.id),used=bs?.legal||0,max=format==='T10'?2:format==='T20'?4:null;btn.append(ddText('small','',ddOvers(used)+'–'+(bs?.runs||0)+'–'+(bs?.wickets||0)));if(max!==null)btn.append(ddText('span','',Math.max(0,max-Math.floor(used/6))+' '+(max-Math.floor(used/6)===1?'over':'overs')+' left'));}
    btn.onclick=()=>{chosen=p.id;grid.querySelectorAll('button').forEach(x=>x.classList.remove('chosen'));btn.classList.add('chosen');confirm.disabled=false;};grid.append(btn);});selection.append(grid,confirm);}
@@ -5340,7 +5376,7 @@ function ddRenderInningsSummary(root){
  actions.append(ddButton('← Back to Live Feed',()=>{simData().page='live-feed';ddPersistAndRender();},'dd-live-secondary'));
  actions.append(ddButton('Start Next Innings',()=>{
   if(l.phase!=='break'||!Number.isInteger(l.nextInningsIndex))return;
-  l.active=l.nextInningsIndex;delete l.nextInningsIndex;
+  l.active=l.nextInningsIndex;delete l.nextInningsIndex;delete l.wicketDisplay;delete l.deferredOver;
   l.history=[];l.pending='opening';l.phase='pick-opening';l.mode='manual';l.paused=true;
   l.lastEvent={type:'LIVE',headline:'OPENING BATTERS',detail:'Select batters and opening bowler'};
   l.lastComment=niceName(state,following.team)+' begin innings '+(l.active+1)+'. Select opening players to start.';
