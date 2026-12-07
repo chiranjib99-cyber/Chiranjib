@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATHLIX V31.22 · OWN YOUR GAME</title>
+<title>ATHLIX V31.24 · OWN YOUR GAME</title>
 <style>
 :root{
   color-scheme: light;
@@ -3318,7 +3318,7 @@ body.mobile-dark #simulation-stage .dd-live-comment .athlix-latest-premium{color
 #simulation-stage .dd-live-comment .athlix-comm-kind-batting{color:#28B85C!important}
 #simulation-stage .dd-live-comment .athlix-comm-kind-bowling{color:#00C896!important}
 #simulation-stage .dd-live-comment .athlix-comm-kind-partnership{color:#A3E635!important}
-body.mobile-dark #simulation-stage .dd-live-dual>.athlix-striker>strong,body.mobile-dark #simulation-stage .dd-live-dual>.athlix-striker>span{color:#35D07F!important;text-shadow:0 0 8px rgba(53,208,127,.40),0 0 16px rgba(53,208,127,.18)!important}
+body.mobile-dark #simulation-stage .dd-live-dual>.athlix-striker>strong,body.mobile-dark #simulation-stage .dd-live-dual>.athlix-striker>span{color:#35D07F!important;text-shadow:none!important}
 body.mobile-dark #simulation-stage .athlix-export-lavender,body.mobile-dark #simulation-stage .athlix-match-pdf-actions .athlix-export-lavender{background:rgba(201,165,255,.10)!important;color:#DEC5FF!important;border:1px solid rgba(201,165,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
 @media(max-width:430px){#simulation-stage .dd-live-comment .athlix-latest-premium{font-size:12px!important;line-height:1.4!important}#simulation-stage .dd-live-comment .athlix-comm-keyword{font-size:15px!important}}
 
@@ -3329,6 +3329,38 @@ body.mobile-dark #simulation-stage .athlix-export-lavender,body.mobile-dark #sim
  #simulation-stage .athlix-innings-summary .athlix-summary-section .dd-data-table :is(th,td):first-child{width:36%!important;text-align:left!important}
 }
 
+
+/* V31.24 — live event glass and commentary. No asset dependencies. */
+#simulation-stage .dd-live.event-century{--lf-bg:linear-gradient(165deg,#B0AACD,#ADC6B4);--lf-inner:rgba(255,255,255,.047)}
+body.mobile-dark #simulation-stage .dd-live.event-century{--lf-bg:linear-gradient(110deg,#454034,#2B2C3B);--lf-inner:rgba(255,255,255,.025)}
+body:not(.mobile-dark) #simulation-stage .dd-live.event-century .dd-live-event-symbol svg{stroke:#A16A0B!important}
+#simulation-stage .dd-live.ath24-full-tint :is(.dd-live-table-wrap,.dd-live-details,.dd-live-score,.athlix-prev-card){background:rgba(255,255,255,.04)!important}
+body.mobile-dark #simulation-stage .dd-live.ath24-full-tint :is(.dd-live-table-wrap,.dd-live-details,.dd-live-score,.athlix-prev-card){background:rgba(255,255,255,.025)!important}
+#simulation-stage .dd-live.ath24-full-tint .dd-data-table,#simulation-stage .dd-live.ath24-full-tint .dd-data-table tr,body.mobile-dark #simulation-stage .dd-live.ath24-full-tint .dd-data-table tr{background:transparent!important}
+#simulation-stage .dd-live.ath24-full-tint .dd-data-table th{background:rgba(0,0,0,.045)!important}
+#simulation-stage .dd-live.ath24-full-tint .dd-data-table td{background:rgba(255,255,255,.025)!important}
+#simulation-stage .dd-live.ath24-full-tint .dd-data-table tr:nth-child(2n) td{background:rgba(0,0,0,.022)!important}
+body.mobile-dark #simulation-stage .dd-live.ath24-full-tint .dd-data-table th{background:rgba(255,255,255,.055)!important}
+body.mobile-dark #simulation-stage .dd-live.ath24-full-tint .dd-data-table td{background:rgba(255,255,255,.025)!important}
+body.mobile-dark #simulation-stage .dd-live.ath24-full-tint .dd-data-table tr:nth-child(2n) td{background:rgba(255,255,255,.045)!important}
+#simulation-stage .dd-live.ath24-full-tint .athlix-details-commentary{background:linear-gradient(110deg,#FFFFFF12,#00000006)!important}
+body.mobile-dark #simulation-stage .dd-live.ath24-full-tint .athlix-details-commentary{background:linear-gradient(110deg,#FFFFFF09,#B8B0E008)!important}
+#simulation-stage .dd-live-comment{padding:6px 10px!important;border-radius:16px!important;border-color:#B38A31!important}
+body.mobile-dark #simulation-stage .dd-live-comment{border-color:#EFC050!important}
+#simulation-stage .dd-live-comment.athlix-comment-accent,body.mobile-dark #simulation-stage .dd-live-comment.athlix-comment-accent{border-color:var(--ath-comment-accent)!important}
+#simulation-stage .dd-live-comment .athlix-latest-premium{font-size:12px!important;line-height:17px!important;font-weight:400!important}
+#simulation-stage .dd-live-comment .athlix-comm-keyword{font-size:16px!important;font-weight:800!important}
+#simulation-stage .dd-live-comment .athlix-victory-full,body.mobile-dark #simulation-stage .dd-live-comment .athlix-latest-premium.athlix-victory-full{color:#35D07F!important}
+body:not(.mobile-dark) #simulation-stage .dd-live-comment .athlix-victory-full{color:#176B42!important}
+body.mobile-dark #simulation-stage .dd-live-dual>.athlix-striker:not(.athlix-dismissed)>:is(strong,span){color:#35D07F!important;text-shadow:none!important;animation:none!important}
+body.mobile-dark #simulation-stage .dd-live-dual>.athlix-dismissed>:is(strong,span,.athlix-dismissal){color:#FF91AA!important;text-shadow:none!important;animation:none!important}
+#simulation-stage .dd-live-dual>.athlix-striker>:is(strong,span){text-shadow:none!important;animation:none!important}
+body.mobile-dark #simulation-stage :is(.athlix-match-pdf-actions,.athlix-series-pdf-actions) .athlix-export-lavender{background:rgba(184,155,228,.08)!important;color:#DEC5FF!important;border:1px solid #B89BE4!important;box-shadow:inset 0 1px 0 #FFFFFF24!important}
+#simulation-stage .ath24-milestone{font-size:12px!important;font-weight:800!important;line-height:1.35!important}
+#simulation-stage .ath24-milestone-batting{color:#176B42!important}#simulation-stage .ath24-milestone-bowling{color:#086D53!important}#simulation-stage .ath24-milestone-partnership{color:#466B15!important}#simulation-stage .ath24-milestone-freehit{color:#80500F!important}#simulation-stage .ath24-milestone-victory{color:#176B42!important}
+body.mobile-dark #simulation-stage .ath24-milestone-batting{color:#28B85C!important}body.mobile-dark #simulation-stage .ath24-milestone-bowling{color:#00C896!important}body.mobile-dark #simulation-stage .ath24-milestone-partnership{color:#A3E635!important}body.mobile-dark #simulation-stage .ath24-milestone-freehit{color:#F8DF83!important}body.mobile-dark #simulation-stage .ath24-milestone-victory{color:#35D07F!important}
+body:not(.mobile-dark) #simulation-stage .dd-live-comment .athlix-comm-kind-four{color:#16618F!important}body:not(.mobile-dark) #simulation-stage .dd-live-comment .athlix-comm-kind-six{color:#A84609!important}body:not(.mobile-dark) #simulation-stage .dd-live-comment .athlix-comm-kind-wicket{color:#A82248!important}body:not(.mobile-dark) #simulation-stage .dd-live-comment .athlix-comm-kind-extra{color:#7041A0!important}body:not(.mobile-dark) #simulation-stage .dd-live-comment .athlix-comm-kind-dot{color:#53677C!important}body:not(.mobile-dark) #simulation-stage .dd-live-comment .athlix-comm-kind-freehit{color:#80500F!important}body:not(.mobile-dark) #simulation-stage .dd-live-comment .athlix-comm-kind-batting{color:#176B42!important}body:not(.mobile-dark) #simulation-stage .dd-live-comment .athlix-comm-kind-bowling{color:#086D53!important}body:not(.mobile-dark) #simulation-stage .dd-live-comment .athlix-comm-kind-partnership{color:#466B15!important}
+@media(prefers-reduced-motion:reduce){#simulation-stage .dd-live-comment.athlix-comment-animate{animation:none!important}}
 </style>
 <style id="athlix-v3120">
 body.mobile-dark #simulation-stage .athlix-prev-score{border-color:#d8b66b!important}
@@ -3402,7 +3434,7 @@ body #dd-home .dd-home-footer{display:flex!important;flex-direction:column!impor
    <h2 class="ath3120-label">THE ATHLIX EXPERIENCE</h2><div class="ath3120-features"><article><i>⚒</i><strong>Live Auction</strong><p>Strategic bidding, budget management and squad building.</p></article><article><i>XI</i><strong>Dream Playing XI</strong><p>Select your lineup, captain and wicketkeeper.</p></article><article><i>⌁</i><strong>Live Simulation</strong><p>Ball-by-ball action, live commentary and tactical decisions.</p></article><article><i>♛</i><strong>Series &amp; Awards</strong><p>Multi-match series, individual records and championship honours.</p></article></div>
    <h2 class="ath3120-label">CHOOSE YOUR CHALLENGE</h2><div class="ath3120-formats"><div><strong>T10</strong><small>Fast-paced action</small></div><div><strong>T20</strong><small>High intensity</small></div><div><strong>TEST</strong><small>Ultimate strategy</small></div></div>
    <h2 class="ath3120-label">YOUR ROAD TO GLORY</h2><div class="ath3120-road"><div><b>⚒</b>Auction</div><span>›</span><div><b>♟</b>Squad</div><span>›</span><div><b>XI</b>Playing XI</div><span>›</span><div><b>◉</b>Match</div><span>›</span><div><b>♛</b>Champion</div></div>
-   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V31.22</small></footer>
+   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V31.24</small></footer>
   </section>
   <section class="hero">
     <div class="hero-shell glass">
@@ -5129,7 +5161,7 @@ function ddOutcome(inn){
  const entries=[['wide',wide],['noball',noBall],['bye',byes],['legbye',legbyes],['wicket',wicket],['six',six],['four',four],['three',.01*scoring],['two',(fmt==='TEST'?.045:fmt==='T10'?.073:.08)*scoring],['one',(fmt==='TEST'?.255:fmt==='T10'?.295:.32)*scoring]];
  let roll=ddRand();for(const [type,weight] of entries){roll-=weight;if(roll<0)return type;}return 'dot';
 }
-function ddCommentary(inn,batterName,bowlerName,type,runs,dismissal){
+function ddCommentary(inn,batterName,bowlerName,type,runs,dismissal,dismissedName){
  const prefix=bowlerName+' to '+batterName+', ';
  const wicketType=/^b\s/i.test(dismissal||'')?'bowled':/^lbw\s/i.test(dismissal||'')?'lbw':/^st\s/i.test(dismissal||'')?'stumped':/^run out/i.test(dismissal||'')?'runout':'caught';
  const banks={
@@ -5157,42 +5189,76 @@ function ddCommentary(inn,batterName,bowlerName,type,runs,dismissal){
  };
  const family=type==='wicket'?wicketType:type;
  const bank=banks[family]||banks.dot;
- return prefix+bank.keyword+' '+ddPick(bank.open)+' '+ddPick(bank.close);
+ const counts={dot:15,one:10,two:10,three:5,four:20,six:20,wide:8,noball:8,bye:5,legbye:5,bowled:10,caught:10,lbw:10,runout:10,stumped:10};
+ const n=Math.floor(ddRand()*counts[family]);
+ const lead=bank.open[n%5],tail=bank.close[(Math.floor(n/5)+n%5)%5];
+ if(family==='runout')return prefix+bank.keyword+' '+(dismissedName||batterName)+' is short of the crease.'+(runs?' '+runs+' '+(runs===1?'run':'runs')+' completed.':'')+' '+(n<5?tail:['The wicket is confirmed.','The fielding side claim the breakthrough.','The innings loses another batter.','The run-out is complete.','A wicket falls in the running.'][n%5]);
+ if(family==='noball')return prefix+bank.keyword+' '+(n<5?lead:['An illegal delivery.','The umpire signals no ball.','The delivery must be bowled again.'][n-5])+(runs?' '+runs+' off the bat, plus the extra.':' One extra.')+' Free hit next.';
+ return prefix+bank.keyword+' '+lead+(counts[family]>5?' '+tail:'');
 }
 
+const ATH24_ACHIEVEMENTS={
+ 'HALF-CENTURY':['batting',15,'A fine fifty','A well-earned half-century','Fifty on the board','A valuable fifty','A superb half-century'],
+ 'CENTURY':['batting',20,'A magnificent hundred','A superb century','A landmark hundred','A brilliant century','A memorable hundred'],
+ '150 RUNS':['batting',10,'An outstanding 150','A remarkable innings','A major batting landmark','A commanding score','A superb 150'],
+ 'DOUBLE CENTURY':['batting',15,'A monumental double hundred','A magnificent double century','An extraordinary batting landmark','Two hundred on the board','A remarkable double ton'],
+ 'TRIPLE CENTURY':['batting',10,'A monumental triple hundred','An extraordinary triple century','Three hundred on the board','A remarkable triple ton','A magnificent 300'],
+ 'THREE-WICKET HAUL':['bowling',10,'Three wickets in the innings','A fine three-wicket haul','A valuable bowling return','A third breakthrough','A superb bowling effort'],
+ 'FIVE-WICKET HAUL':['bowling',15,'A magnificent five-for','A superb five-wicket haul','Five wickets in the innings','A memorable bowling landmark','A brilliant bowling return'],
+ 'TEN-WICKET HAUL':['bowling',10,'Ten wickets in the innings','A remarkable ten-for','An extraordinary bowling landmark','A monumental bowling effort','A magnificent ten-wicket haul'],
+ 'HAT-TRICK':['bowling',15,'Three wickets in successive legal deliveries','A remarkable hat-trick','A superb hat-trick','A memorable sequence of wickets','Three consecutive wicket-taking balls'],
+ 'MAIDEN OVER':['bowling',10,'No runs charged to the bowler this over','A tidy maiden','A complete maiden over','A valuable scoreless over for the bowler','A fine maiden'],
+ '50-RUN PARTNERSHIP':['partnership',10,'A fifty-run stand','A valuable partnership','Fifty together','A fine stand','A useful batting partnership'],
+ '100-RUN PARTNERSHIP':['partnership',15,'A century stand','A magnificent partnership','A hundred together','A superb hundred-run stand','A commanding partnership'],
+ '200-RUN PARTNERSHIP':['partnership',10,'A double-century stand','Two hundred together','A monumental partnership','A remarkable batting stand','A superb double-century partnership'],
+ 'VICTORY':['victory',20,'The match is won','A memorable victory','The result is sealed','A winning performance','The contest is decided']
+};
+function ath24Achievement(label,figure){
+ const [kind,count,...phrases]=ATH24_ACHIEVEMENTS[label];
+ const n=Math.floor(ddRand()*count),phrase=phrases[n%5],variant=Math.floor(n/5);
+ const forms=[`${phrase} — ${figure}.`,`${figure}. ${phrase}!`,`${phrase}! ${figure}.`,`${figure} — ${phrase.toLowerCase()}.`];
+ return {label,kind,figure,text:forms[variant]};
+}
+const ATH24_FLASH=new WeakMap();
 function athlixLatestCommentKind(comment,eventType){
- const text=String(comment||'');
- const type=String(eventType||'').toUpperCase();
- if(/^VICTORY!/i.test(text)||type==='MATCH WON')return 'victory';
- if(/(?:50|100|200)-RUN PARTNERSHIP!/i.test(text))return 'partnership';
- if(/(?:HALF-CENTURY|HALF CENTURY|CENTURY|DOUBLE CENTURY|TRIPLE CENTURY|150 RUNS)!/i.test(text))return 'batting';
+ const text=String(comment||''),type=String(eventType||'').toUpperCase();
+ if(/\bVICTORY!/i.test(text)||type==='MATCH WON')return 'victory';
+ if(/(?:HALF[- ]CENTURY|DOUBLE CENTURY|TRIPLE CENTURY|CENTURY|150 RUNS)!/i.test(text))return 'batting';
  if(/(?:THREE-WICKET HAUL|FIVE-WICKET HAUL|TEN-WICKET HAUL|HAT-TRICK|MAIDEN OVER)!/i.test(text))return 'bowling';
+ if(/(?:50|100|200)-RUN PARTNERSHIP!/i.test(text))return 'partnership';
+ if(/\b(?:BOWLED|CAUGHT|LBW|RUN OUT|STUMPED|WICKET)!/i.test(text)||type==='WICKET')return 'wicket';
+ if(/\b(?:WIDE|NO BALL|BYE|LEG BYE)!/i.test(text)||type==='NO BALL')return 'extra';
  if(/\bFOUR!/i.test(text)||type==='FOUR')return 'four';
  if(/\bSIX!/i.test(text)||type==='SIX')return 'six';
- if(/\bDOT BALL!/i.test(text))return 'dot';
  if(/\bFREE HIT!/i.test(text)||type==='FREE HIT')return 'freehit';
- if(/\b(?:WIDE|NO BALL|BYE|LEG BYE)!/i.test(text)||type==='NO BALL')return 'extra';
- if(/\b(?:BOWLED|CAUGHT|LBW|RUN OUT|STUMPED|WICKET)!/i.test(text)||['WICKET','HAT-TRICK','RUN OUT'].includes(type))return 'wicket';
+ if(/\b(?:DOT BALL|DOT)[!.]/i.test(text))return 'dot';
  return 'normal';
 }
-function athlixLatestCommentClasses(kind){
- return kind&&kind!=='normal'?' athlix-comment-accent athlix-comment-'+kind+' athlix-comment-animate':'';
+function athlixAppendKeywordText(parent,text){
+ const re=/\b(?:DOUBLE CENTURY|TRIPLE CENTURY|HALF[- ]CENTURY|CENTURY|150 RUNS|(?:50|100|200)-RUN PARTNERSHIP|THREE-WICKET HAUL|FIVE-WICKET HAUL|TEN-WICKET HAUL|HAT-TRICK|MAIDEN OVER|VICTORY|FOUR|SIX|WICKET|BOWLED|CAUGHT|LBW|RUN OUT|STUMPED|NO BALL|WIDE|LEG BYE|BYE|FREE HIT|DOT BALL|DOT|ONE RUN|TWO RUNS|THREE RUNS)[!.]/gi;
+ let pos=0;for(const m of text.matchAll(re)){parent.append(document.createTextNode(text.slice(pos,m.index)));parent.append(ddText('strong','athlix-comm-keyword athlix-comm-kind-'+athlixLatestCommentKind(m[0],''),m[0]));pos=m.index+m[0].length;}parent.append(document.createTextNode(text.slice(pos)));
 }
-function athlixAppendKeywordText(parent,text,kind){
- const t=String(text||'');
- const keyword=t.match(/^([A-Z0-9][A-Z0-9\- ]*[!?\.])\s*(.*)$/);
- if(keyword){parent.append(ddText('strong','athlix-comm-keyword athlix-comm-kind-'+kind,keyword[1]));if(keyword[2])parent.append(document.createTextNode(' '+keyword[2]));}
- else parent.append(document.createTextNode(t));
-}
-function athlixBuildLatestComment(container,comment,lastEvent){
- const text=String(comment||'The match is ready.');
+function athlixBuildLatestComment(container,comment,lastEvent,live){
+ let text=String(comment||'The match is ready.');
+ const old=live?.history?.at(-1),oldMilestone=old&&old.innings===live.active+1&&old.comment===text&&!Array.isArray(old.achievements)?ath24LegacyAchievements(old)[0]:null;
+ if(oldMilestone&&!text.includes(oldMilestone.label+'!')){const pair=old.bowlerName&&old.batterName?old.bowlerName+' to '+old.batterName:'';const rest=pair&&text.startsWith(pair)?text.slice(pair.length).replace(/^(, | — )/,''):text;text=(pair?pair+', ':'')+oldMilestone.label+'! '+rest;}
  const kind=athlixLatestCommentKind(text,lastEvent?.type||'');
- container.className='dd-live-comment'+athlixLatestCommentClasses(kind);
+ const accent=kind!=='normal'&&kind!=='dot';
+ container.className='dd-live-comment'+(accent?' athlix-comment-accent athlix-comment-'+kind:'');
+ // New delivery only; mode/theme changes and re-render do not replay the flash.
+ const last=live?.history?.at(-1),key=live?.sequence+':'+last?.at;
+ if(live&&ATH24_FLASH.get(live)!==key){ATH24_FLASH.set(live,key);if(accent&&last?.at&&Date.now()-last.at<850){let seen=false;try{const k='ath24-flash:'+String(state.id||'')+':'+String(live.createdAt||'');seen=sessionStorage.getItem(k)===key;sessionStorage.setItem(k,key);}catch(e){}if(!seen)container.classList.add('athlix-comment-animate');}}
  const p=ddText('p','athlix-latest-premium');
  if(kind==='victory'){p.classList.add('athlix-victory-full');p.textContent=text;container.append(p);return;}
- const paired=text.match(/^([^,]+ to [^,]+),\s+(.+)$/);
- if(paired){p.append(ddText('strong','athlix-comm-players',paired[1]+','));p.append(document.createTextNode(' '));athlixAppendKeywordText(p,paired[2],kind);}else athlixAppendKeywordText(p,text,kind);
+ const paired=text.match(/^(.+? to .+?)(, | — )(.*)$/s);
+ if(paired){p.append(ddText('strong','athlix-comm-players',paired[1]+paired[2].trimEnd()),document.createTextNode(' '));athlixAppendKeywordText(p,paired[3]);}else athlixAppendKeywordText(p,text);
  container.append(p);
+}
+function ath24LegacyAchievements(e){
+ if(Array.isArray(e.achievements))return e.achievements;
+ const label=e.event==='HALF CENTURY'?'HALF-CENTURY':e.event;
+ if(!ATH24_ACHIEVEMENTS[label])return [];
+ return [{label,kind:ATH24_ACHIEVEMENTS[label][0],figure:'',text:''}];
 }
 
 /* ATHLIX V31.8 — delivery-specific commentary: 1,320 distinct two-part
@@ -5259,7 +5325,7 @@ function ddFinishMatch(){
  else {const margin=Math.abs(scores.a-scores.b);m.result=niceName(state,winner)+' won by '+margin+' runs';}
  m.demoInnings=l.innings.map((x)=>({...x,overs:ddOvers(x.legal),fow:x.fow.map(f=>({ball:f.ball,score:f.score,over:f.over,name:f.name})),bat:x.bat.map(b=>({...b,runs:b.entered?b.runs:null,balls:b.entered?b.balls:null})),extras:x.extras}));
  const ratings=new Map();for(const innings of l.innings){for(const b of innings.bat){if(!b.entered)continue;let r=ratings.get(b.name)||{name:b.name,value:0,runs:0,balls:0,wickets:0};r.runs+=b.runs;r.balls+=b.balls;r.value+=b.runs;ratings.set(b.name,r);}for(const b of innings.bowl){let r=ratings.get(b.name)||{name:b.name,value:0,runs:0,balls:0,wickets:0};r.wickets+=b.wickets;r.value+=b.wickets*24;ratings.set(b.name,r);}}const rated=[...ratings.values()].sort((a,b)=>b.value-a.value);m.potm=rated[0]?{name:rated[0].name,figures:rated[0].runs+' runs · '+rated[0].wickets+' wickets'}:null;m.clutch=rated[1]?.name||rated[0]?.name||null;
- m.liveResultAt=Date.now();l.lastEvent={type:winner?'MATCH WON':'MATCH DRAWN',headline:winner?'MATCH WON!':m.result,detail:m.result};l.lastComment=winner?'VICTORY! '+m.result+'.':(m.result+'. The final scorecards are now locked.');
+ m.liveResultAt=Date.now();l.lastEvent={type:winner?'MATCH WON':'MATCH DRAWN',headline:winner?'MATCH WON!':m.result,detail:m.result};l.lastComment=winner?'VICTORY! '+ath24Achievement('VICTORY',m.result).text:(m.result+'. The final scorecards are now locked.');if(winner){const last=l.history?.at(-1);if(last){const a=last.achievements||(last.achievements=[]);a.push({label:'VICTORY',kind:'victory',figure:m.result,text:l.lastComment.slice(9)});}}
  // Match results are persisted by ddLiveCommit. No PDF download prompt/overlay at completion.
  if(simData().page==='live-feed')simData().page='match-completed';
 }
@@ -5300,22 +5366,30 @@ function ddBall(){
  const display=event==='wicket'?(runs?'W+'+runs:'W'):event==='wide'?'Wd':event==='noball'?'Nb':event==='bye'?'B':event==='legbye'?'Lb':String(runs);
  inn.overEvents.push(display);l.sequence++;
  let type='LIVE',headline='',detail='';
- if(wicket){type=brow.streak>=3?'HAT-TRICK':brow.wickets===5?'FIVE-WICKET HAUL':'WICKET';headline=type==='WICKET'?'WICKET!':type+'!';detail=type==='WICKET'?dismissed.name+' '+dismissed.runs+' ('+dismissed.balls+')':brow.name+' '+brow.wickets+'/'+brow.runs;}
+ if(wicket){type=brow.streak===3?'HAT-TRICK':brow.wickets===5&&!/^run out/i.test(dismissal)?'FIVE-WICKET HAUL':'WICKET';headline=type==='WICKET'?'WICKET!':type+'!';detail=type==='WICKET'?dismissed.name+' '+dismissed.runs+' ('+dismissed.balls+')':brow.name+' '+brow.wickets+'/'+brow.runs;}
  else if(d.format==='TEST'&&previous<200&&batter.runs>=200){type='DOUBLE CENTURY';headline='DOUBLE CENTURY!';detail=batter.name+' '+batter.runs+'*';}
  else if(previous<100&&batter.runs>=100){type='CENTURY';headline='CENTURY!';detail=batter.name+' '+batter.runs+'*';}
  else if(previous<50&&batter.runs>=50){type='HALF CENTURY';headline='HALF CENTURY!';detail=batter.name+' '+batter.runs+'*';}
  else if(event==='noball'){type='NO BALL';headline='NO BALL!';detail='1 extra · Free Hit next';}
  else if(event==='six'||event==='four'){type=event==='six'?'SIX':'FOUR';headline=type+'!';detail=batter.name+' '+batter.runs+' ('+batter.balls+')';}
  if((runs%2===1)||(['bye','legbye'].includes(event)&&extraRuns%2===1)){[inn.striker,inn.nonStriker]=[inn.nonStriker,inn.striker];}
- const number=ddOvers(inn.legal);let comment=ddCommentary(inn,batterName,bowlerName,event,runs,dismissal);const detailData=athlixDetailedBall(inn,batterName,bowlerName,event,runs,dismissal);
- if(type==='HALF CENTURY')comment='HALF-CENTURY! '+batter.name+' reaches a brilliant fifty from '+batter.balls+' deliveries.';
- else if(type==='CENTURY')comment='CENTURY! A magnificent hundred for '+batter.name+' from '+batter.balls+' balls.';
- else if(type==='DOUBLE CENTURY')comment='DOUBLE CENTURY! A monumental innings from '+batter.name+' continues.';
- else if(type==='HAT-TRICK')comment='HAT-TRICK! '+brow.name+' takes three wickets in three consecutive deliveries.';
- else if(type==='FIVE-WICKET HAUL')comment='FIVE-WICKET HAUL! A sensational bowling performance from '+brow.name+'.';
- if(partnershipMilestone){const p1=ddActiveBat(inn,inn.striker)?.name||batter.name,p2=ddActiveBat(inn,inn.nonStriker)?.name||'partner';comment=partnershipMilestone+'-RUN PARTNERSHIP! '+p1+' and '+p2+' build an excellent stand together.';}
+ const number=ddOvers(inn.legal);let comment=ddCommentary(inn,batterName,bowlerName,event,runs,dismissal,dismissed?.name);const detailData=athlixDetailedBall(inn,batterName,bowlerName,event,runs,dismissal);if(wicket&&/^run out/i.test(dismissal))detailData.body=dismissed.name+' is run out ('+dismissal.replace(/^run out \(|\)$/gi,'')+'). '+(runs?runs+' '+(runs===1?'run completed.':'runs completed.'):'No run completed.');
+ const achievements=[];
+ const batFigure=batter.name+' '+batter.runs+' ('+batter.balls+')';
+ for(const [threshold,label] of [[50,'HALF-CENTURY'],[100,'CENTURY'],[150,'150 RUNS'],[200,'DOUBLE CENTURY'],[300,'TRIPLE CENTURY']])if(previous<threshold&&batter.runs>=threshold)achievements.push(ath24Achievement(label,batFigure));
+ if(wicket&&!/^run out/i.test(dismissal)){
+  const figures=brow.name+' '+brow.wickets+'/'+brow.runs;
+  if(brow.streak===3)achievements.push(ath24Achievement('HAT-TRICK',figures));
+  const label={3:'THREE-WICKET HAUL',5:'FIVE-WICKET HAUL',10:'TEN-WICKET HAUL'}[brow.wickets];if(label)achievements.push(ath24Achievement(label,figures));
+ }
+ if(partnershipMilestone){const p1=ddActiveBat(inn,inn.striker)?.name||batter.name,p2=ddActiveBat(inn,inn.nonStriker)?.name||'partner';achievements.push(ath24Achievement(partnershipMilestone+'-RUN PARTNERSHIP',p1+' and '+p2+' · '+inn.partnerRuns+' ('+inn.partnerBalls+')'));}
+ const maiden=legal&&inn.overLegal===6&&inn.overConceded===0;
+ if(maiden)achievements.push(ath24Achievement('MAIDEN OVER',brow.name+' · over '+Math.floor(inn.legal/6)));
+ const pair=bowlerName+' to '+batterName+', ';
+ if(achievements.length)comment=pair+achievements.map(a=>a.label+'! '+a.text).join(' ')+' '+comment.slice(pair.length);
+ if(wasFreeHit)comment=comment+' FREE HIT!'+(legal?'':' Still available next ball.');
  const detailed=bowlerName+' to '+batterName+' — '+detailData.body;
- l.history.push({seq:l.sequence,innings:l.active+1,over:number,event:type,ball:display,comment,detailed,detailBody:detailData.body,detailScene:detailData.scene,detailFamily:detailData.family,detailKey:detailData.key,batterName,bowlerName,at:Date.now()});
+ l.history.push({seq:l.sequence,innings:l.active+1,over:number,event:type,ball:display,comment,detailed,detailBody:detailData.body,detailScene:detailData.scene,detailFamily:detailData.family,detailKey:detailData.key,achievements,batRuns:runs,dismissedName:dismissed?.name||null,freeHit:wasFreeHit,batterName,bowlerName,at:Date.now()});
  if(['FOUR','SIX','WICKET','CENTURY','DOUBLE CENTURY','HALF CENTURY','HAT-TRICK','FIVE-WICKET HAUL','NO BALL'].includes(type)){(l.highlights||(l.highlights=[])).push({innings:l.active+1,over:number,event:type,comment});}
  l.lastEvent={type,headline,detail};l.lastComment=comment;const deliveryEvent=l.lastEvent;
  if(wicket){
@@ -5342,11 +5416,13 @@ function ddBall(){
    (inn.insightOvers||(inn.insightOvers=[])).push({over:Math.floor(inn.legal/6),runs:inn.overRuns,wickets:inn.overWickets});inn.insightOvers=inn.insightOvers.slice(-10);
    inn.lastOver=inn.overEvents.slice();inn.lastOverRuns=inn.overRuns;inn.lastOverWickets=inn.overWickets;inn.overEvents=[];inn.overLegal=0;inn.overRuns=0;inn.overConceded=0;inn.overWickets=0;
    l.lastEvent={type:'OVER COMPLETE',headline:Math.floor(inn.legal/6)+' OVERS COMPLETED',detail:inn.lastOverRuns+' runs · '+inn.lastOverWickets+' wickets'};
-   if(inn.lastOverRuns===0)l.lastComment='MAIDEN OVER! '+brow.name+' completes an outstanding maiden over.';
+   if(maiden)l.lastComment=comment;
    else if(d.format!=='TEST'&&l.innings.length===2){const remaining=Math.max(0,l.innings[0].total+1-inn.total),balls=Math.max(0,(d.format==='T10'?60:120)-inn.legal);l.lastComment=Math.floor(inn.legal/6)+' overs completed. '+inn.lastOverRuns+' runs and '+inn.lastOverWickets+' wickets this over. Need '+remaining+' runs from '+balls+' balls.';}else l.lastComment=Math.floor(inn.legal/6)+' overs completed. '+inn.lastOverRuns+' runs and '+inn.lastOverWickets+' wickets this over.';
    l.pending='bowler';l.phase='selection';
    const checkpoint=d.format==='T10'?2:d.format==='T20'?4:10;
    const checkpointReached=l.mode==='auto'&&Math.floor(inn.legal/6)>=(l.autoStopOver??(Math.floor(inn.legal/6)+checkpoint));
+   if(achievements.length||event==='four'||event==='six'||event==='noball'||event==='wide'||wasFreeHit)l.lastComment=comment;
+   if(!wicket&&['CENTURY','DOUBLE CENTURY','HALF CENTURY'].includes(type))l.lastEvent=deliveryEvent;
    if(wicket){l.deferredOver={event:l.lastEvent,comment:l.lastComment,checkpoint:checkpointReached};l.lastEvent=deliveryEvent;l.lastComment=comment;}
    else if(checkpointReached){l.mode='manual';l.paused=true;ddLiveStop();}
   }
@@ -5355,6 +5431,7 @@ function ddBall(){
    ddLiveStop();inn.pendingBatter=true;l.pending='batter';l.pendingSlot=inn.striker===dismissed.id?'striker':'nonStriker';l.phase='selection';
   }
  }
+ if(done){if(maiden)brow.maidens++;if(achievements.length&&l.phase==='break')l.lastComment=comment+' '+l.lastComment;}
  if(!done)athInsightAdvance(inn,l,d.format);
  return ddLiveCommit();
  }finally{ddLiveAdvancing=false;}
@@ -5458,7 +5535,7 @@ function athInsightAttach(node,inn,l,format){
 function ddRenderLive(root){
  const l=ddLive(),inn=ddInn(),d=ddSeries(),format=d.format,first=l.innings[0];
  const wrap=ddText('section','dd-live'),eventType=l.lastEvent?.type||'LIVE',cfg=ATHLIX_EVENTS[eventType]||{};
- const tint={'NO BALL':'event-noball','CENTURY':'event-century','DOUBLE CENTURY':'event-double','MATCH WON':'event-win','MATCH DRAWN':'event-draw','FREE HIT':'event-freehit','HALF CENTURY':'event-fifty','WICKET':'event-wicket','HAT-TRICK':'event-hat','FIVE-WICKET HAUL':'event-five','OVER COMPLETE':'event-over','INNINGS BREAK':'event-break'}[eventType];if(tint)wrap.classList.add(tint);
+ const tint={'NO BALL':'event-noball','CENTURY':'event-century','DOUBLE CENTURY':'event-double','MATCH WON':'event-win','MATCH DRAWN':'event-draw','FREE HIT':'event-freehit','HALF CENTURY':'event-fifty','WICKET':'event-wicket','HAT-TRICK':'event-hat','FIVE-WICKET HAUL':'event-five','OVER COMPLETE':'event-over','INNINGS BREAK':'event-break'}[eventType];if(tint)wrap.classList.add(tint,'ath24-full-tint');
  const top=ddText('div','athlix-live-top');
  const heading=ddText('div','dd-live-head');heading.append(ddText('strong','','ATHLIX · LIVE '+format),ddText('span','dd-live-pill '+(['WICKET','HAT-TRICK','NO BALL'].includes(eventType)?'red':['CENTURY','DOUBLE CENTURY','SIX'].includes(eventType)?'gold':'green'),eventType));top.append(heading);
  const glass=ddText('div','dd-live-score');if(eventType==='FOUR')glass.classList.add('event-four');if(eventType==='SIX')glass.classList.add('event-six');glass.append(ddText('div','dd-live-team',niceName(state,inn.team)+' · '+(l.active+1)+(l.active===0?'ST':l.active===1?'ND':l.active===2?'RD':'TH')+' INNINGS'));
@@ -5470,24 +5547,7 @@ function ddRenderLive(root){
  const curr=inn.bowl.find(b=>b.id===inn.bowler)||inn.bowl.at(-1);const bowlerrow=ddText('div','dd-live-dual dd-live-bowler'),left=ddText('div','');left.append(ddText('small','','CURRENT BOWLER'),ddText('strong','',curr?.name||'Awaiting selection'),ddText('span','',curr?ddOvers(curr.legal)+'–'+curr.runs+'–'+curr.wickets:'—'));bowlerrow.append(left);
  const right=ddText('div','right'),overComplete=eventType==='OVER COMPLETE';right.append(ddText('small','',overComplete||inn.overEvents.length===0?'LAST OVER':'THIS OVER'));if(overComplete)right.append(athlixOverBalls(inn.lastOver));else right.append(ddText('strong','',(inn.overEvents.length?inn.overEvents:inn.lastOver).join(' · ')||'—'));bowlerrow.append(right);top.append(bowlerrow);
  const comm=ddText('div','dd-live-comment');
- const latest=ddText('p','athlix-latest-gold');
- const commentary=l.lastComment||'The match is ready.';
- // Style only the latest delivery's name pair and outcome; never inject commentary as HTML.
- const separator=' — ',split=commentary.indexOf(separator);
- const lastDelivery=l.history?.[l.history.length-1];
- if(split>0 && lastDelivery && lastDelivery.innings===l.active+1 &&
-    commentary===lastDelivery.comment &&
-    commentary.slice(0,split)===lastDelivery.bowlerName+' to '+lastDelivery.batterName){
-   latest.append(ddText('strong','athlix-comm-players',commentary.slice(0,split)),
-                 document.createTextNode(separator));
-   const rest=commentary.slice(split+separator.length);
-   const outcome=rest.match(/^(.{1,48}?[!.])(?:\s|$)/)||rest.match(/^(.{1,35}?,)\s/);
-   if(outcome){
-     latest.append(ddText('strong','athlix-comm-outcome athlix-comm-event-'+(/\bfour\b/i.test(outcome[1])?'four':/\bsix\b/i.test(outcome[1])?'six':/\b(?:wicket|out|bowled|caught|lbw)\b/i.test(outcome[1])?'wicket':/\b(?:century|hundred)\b/i.test(outcome[1])?'century':/\b(?:half.century|fifty)\b/i.test(outcome[1])?'fifty':/\bwide\b/i.test(outcome[1])?'wide':/\bno.ball\b/i.test(outcome[1])?'noball':/\bfree.hit\b/i.test(outcome[1])?'freehit':'normal'),outcome[1]),
-                   document.createTextNode(rest.slice(outcome[1].length)));
-   }else latest.append(document.createTextNode(rest));
- }else latest.textContent=commentary;
- comm.append(latest);top.append(comm);
+ athlixBuildLatestComment(comm,l.lastComment,l.lastEvent,l);top.append(comm);
  const next=ddButton('Next',()=>{if(l.completed)return;if(l.phase==='break'){ddLiveStop();simData().page='innings-summary';l.mode='manual';l.paused=true;ddPersistAndRender();return;}if(l.mode==='manual'&&!l.pending)ddBall();},'dd-live-next'+(l.mode==='auto'?' faded':''));next.disabled=l.completed||(l.phase!=='break'&&(l.mode==='auto'||!!l.pending));top.append(next);
  const controls=ddText('div','athlix-nav-controls');if(l.active>0){const old=l.innings[Math.max(0,l.active-1)],prev=ddButton('','', 'athlix-prev-score');prev.replaceChildren(ddText('span','',niceName(state,old.team)+' '+old.total+'/'+old.wickets+' ('+ddOvers(old.legal)+')'),ddText('span','','⌄'));prev.onclick=()=>{const el=wrap.querySelector('.athlix-prev-card');if(el)el.hidden=!el.hidden;};controls.append(prev);}
  const modes=ddText('div','dd-live-modes');for(const mode of ['manual','auto'])modes.append(ddButton(mode.toUpperCase(),()=>ddSetMode(mode),l.mode===mode?'chosen':''));controls.append(modes);top.append(controls);
@@ -5511,11 +5571,17 @@ function ddRenderLive(root){
   const kind=isWicket?'wicket':ball==='4'?'four':ball==='6'?'six':ball==='Wd'||ball==='Nb'||ball==='B'||ball==='Lb'?'extra':ball==='0'?'dot':'run';
   const label=isWicket?'WICKET':ball==='4'?'FOUR':ball==='6'?'SIX':ball==='Wd'?'WIDE':ball==='Nb'?'NO BALL':ball==='B'?'BYE':ball==='Lb'?'LEG BYE':ball==='0'?'DOT':ball==='1'?'1 RUN':ball==='2'?'2 RUNS':ball==='3'?'3 RUNS':ball;
   const div=ddText('div','dd-live-history-line'),desc=ddText('div','athlix-commentary-entry'),head=ddText('div','athlix-commentary-head');
-  head.append(ddText('b','athlix-commentary-outcome '+kind,label));
+  head.append(ddText('b','athlix-commentary-outcome '+kind,label+(ball==='Nb'&&e.batRuns?' + '+e.batRuns+' BAT RUNS':isWicket&&e.batRuns?' + '+e.batRuns+' '+(e.batRuns===1?'RUN':'RUNS'):'')));
   const pairing=(e.bowlerName&&e.batterName)?e.bowlerName+' to '+e.batterName:'';
   if(pairing)head.append(ddText('span','athlix-commentary-pair','· '+pairing));
   const legacy=String(e.detailed||e.comment||'');
-  desc.append(head,ddText('p','athlix-commentary-copy',e.detailBody||legacy));
+  desc.append(head);
+  for(const a of ath24LegacyAchievements(e)){
+   desc.append(ddText('strong','ath24-milestone ath24-milestone-'+a.kind,a.label+'!'+(a.figure?' — '+a.figure:'')));
+   if(a.text)desc.append(ddText('p','athlix-commentary-copy',a.text));
+  }
+  if(e.freeHit)desc.append(ddText('strong','ath24-milestone ath24-milestone-freehit','FREE HIT'));
+  desc.append(ddText('p','athlix-commentary-copy',e.detailBody||legacy));
   div.append(ddText('strong','athlix-commentary-over',e.over),desc);hist.append(div);
  }
  wrap.append(hist);
@@ -5853,6 +5919,7 @@ function ddRenderMatchCompleted(root){
  const score=simEl('div','dd-score-shell');score.append(simEl('div','dd-score-label','FINAL SCORE'));
  const row=simEl('div','dd-score-grid');for(const [i,inn] of (m.live?.innings||[]).entries()){const part=simEl('div','dd-score-team');part.append(simEl('span','dd-team-label',niceName(state,inn.team)+' · Innings '+(i+1)),simEl('strong','dd-score-number'+(inn.team===m.winner?' is-gold':''),inn.total+'/'+inn.wickets+' ('+ddOvers(inn.legal)+')'));row.append(part);}score.append(row);hero.append(score);
  const awards=simEl('div','athlix-match-awards');awards.append(simEl('small','','PLAYER OF THE MATCH'),simEl('strong','',m.potm?.name||'—'),simEl('span','',m.potm?.figures||''),simEl('small','','CLUTCH PERFORMER'),simEl('strong','',m.clutch||'—'));hero.append(awards);wrap.append(hero);
+ if(m.live?.lastComment?.startsWith('VICTORY!')&&m.live.history?.at(-1)?.achievements?.some(a=>a.label==='VICTORY')){const box=ddText('div','dd-live-comment ath24-result-comment');athlixBuildLatestComment(box,m.live.lastComment,m.live.lastEvent,m.live);box.classList.add('ath24-result-comment');wrap.append(box);const other=m.live.history.at(-1).achievements.filter(a=>a.label!=='VICTORY');for(const a of other)wrap.append(ddText('div','ath24-milestone ath24-milestone-'+a.kind,a.label+'! — '+a.figure));}
  const actions=simEl('div','dd-complete-actions');actions.append(ddMiniButton('View Match Scorecard',()=>{d.viewMatch=d.current;simData().page='match-scorecard';ddPersistAndRender();},'dd-results-btn'));
  actions.append(ddMiniButton('Next '+(d.current+1>=d.length?'· Series Completed':'Match')+' →',ddNextMatch,'dd-outline-btn'));
  actions.append(ddMiniButton('⌂ Home',ddGoHome,'dd-outline-btn'));actions.append(ddMiniButton('⚒ Auction End',()=>{simData().view=false;store.home=false;simPersist();render();},'dd-outline-btn'));wrap.append(actions);
