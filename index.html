@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATHLIX V31.28 · OWN YOUR GAME</title>
+<title>ATHLIX V31.29 · OWN YOUR GAME</title>
 <style>
 :root{
   color-scheme: light;
@@ -3499,7 +3499,7 @@ body.mobile-dark #simulation-stage :is(.ath28-play,.ath28-toss-nav .sim-next):no
    <h2 class="ath3120-label">THE ATHLIX EXPERIENCE</h2><div class="ath3120-features"><article><i>⚒</i><strong>Live Auction</strong><p>Strategic bidding, budget management and squad building.</p></article><article><i>XI</i><strong>Dream Playing XI</strong><p>Select your lineup, captain and wicketkeeper.</p></article><article><i>⌁</i><strong>Live Simulation</strong><p>Ball-by-ball action, live commentary and tactical decisions.</p></article><article><i>♛</i><strong>Series &amp; Awards</strong><p>Multi-match series, individual records and championship honours.</p></article></div>
    <h2 class="ath3120-label">CHOOSE YOUR CHALLENGE</h2><div class="ath3120-formats"><div><strong>T10</strong><small>Fast-paced action</small></div><div><strong>T20</strong><small>High intensity</small></div><div><strong>TEST</strong><small>Ultimate strategy</small></div></div>
    <h2 class="ath3120-label">YOUR ROAD TO GLORY</h2><div class="ath3120-road"><div><b>⚒</b>Auction</div><span>›</span><div><b>♟</b>Squad</div><span>›</span><div><b>XI</b>Playing XI</div><span>›</span><div><b>◉</b>Match</div><span>›</span><div><b>♛</b>Champion</div></div>
-   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V31.28</small></footer>
+   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V31.29</small></footer>
   </section>
   <section class="hero">
     <div class="hero-shell glass">
@@ -5669,7 +5669,7 @@ function ddRenderLive(root){
  if(!major||!['OVER COMPLETE'].includes(eventType)){const line=ddText('div','dd-live-scoreline'+(major?' major':''));line.append(ddText('strong','',inn.total+'/'+inn.wickets),ddText('span','',ddOvers(inn.legal)+(format==='TEST'?' overs':' / '+(format==='T10'?10:20)+' overs')));glass.append(line);}else{const line=ddText('div','dd-live-scoreline major');line.append(ddText('strong','',inn.total+'/'+inn.wickets),ddText('span','',ddOvers(inn.legal)+' / '+(format==='T10'?10:20)+' overs'));glass.append(line);}
  const insightNode=ddText('span','dd-live-insight');glass.append(insightNode);athInsightAttach(insightNode,inn,l,format);top.append(glass);
  const bats=ddText('div','dd-live-dual'),wicketDisplay=l.pending==='batter'&&l.wicketDisplay?.innings===l.active?l.wicketDisplay:inn;for(const [side,id] of [['STRIKER',wicketDisplay.striker],['NON-STRIKER',wicketDisplay.nonStriker]]){const b=ddActiveBat(inn,id),div=ddText('div',side==='NON-STRIKER'?'right':'athlix-striker');div.append(ddText('small','',side),ddText('strong','',b?.name||'Awaiting batter'),ddText('span','',b?b.runs+' ('+b.balls+')':'—'));if(b?.out){div.classList.add('athlix-dismissed');if(b.dismissal)div.append(ddText('small','athlix-dismissal',b.dismissal));}bats.append(div);}top.append(bats);
- const curr=inn.bowl.find(b=>b.id===inn.bowler)||inn.bowl.at(-1);const bowlerrow=ddText('div','dd-live-dual dd-live-bowler'),left=ddText('div','');left.append(ddText('small','','CURRENT BOWLER'),ddText('strong','',curr?.name||'Awaiting selection'),ddText('span','',curr?ddOvers(curr.legal)+'–'+curr.runs+'–'+curr.wickets:'—'));bowlerrow.append(left);
+ const curr=inn.bowl.find(b=>b.id===(inn.bowler??inn.lastBowler));const bowlerrow=ddText('div','dd-live-dual dd-live-bowler'),left=ddText('div','');left.append(ddText('small','','CURRENT BOWLER'),ddText('strong','',curr?.name||'Awaiting selection'),ddText('span','',curr?ddOvers(curr.legal)+'–'+curr.runs+'–'+curr.wickets:'—'));bowlerrow.append(left);
  const right=ddText('div','right'),overComplete=eventType==='OVER COMPLETE';right.append(ddText('small','',overComplete||inn.overEvents.length===0?'LAST OVER':'THIS OVER'));if(overComplete)right.append(athlixOverBalls(inn.lastOver));else right.append(ddText('strong','',(inn.overEvents.length?inn.overEvents:inn.lastOver).join(' · ')||'—'));bowlerrow.append(right);top.append(bowlerrow);
  const comm=ddText('div','dd-live-comment');
  athlixBuildLatestComment(comm,l.lastComment,l.lastEvent,l);top.append(comm);
