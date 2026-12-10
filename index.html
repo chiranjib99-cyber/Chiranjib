@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATHLIX V40.2 · OWN YOUR GAME</title>
+<title>ATHLIX V40.5 · OWN YOUR GAME</title>
 <style>
 :root{
   color-scheme: light;
@@ -3527,6 +3527,41 @@ body.mobile-dark #simulation-stage .ath31-end-player{color:#EFC050;}
 </style>
 <style id="ath34-test-style">
 #simulation-stage .ath34-card{padding:10px 12px;border:1px solid var(--lf-border,#75839b);border-radius:15px;background:rgba(110,132,165,.11);display:grid;gap:8px;margin:6px 0;color:inherit}#simulation-stage .ath34-row{display:flex;align-items:center;justify-content:space-between;gap:8px}#simulation-stage .ath34-gold{font-size:11px;color:var(--lf-gold,#9c742f);letter-spacing:.08em}#simulation-stage .ath34-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}#simulation-stage .ath34-metrics .ath34-metric{display:flex;justify-content:center;align-items:baseline;gap:5px;flex-direction:row-reverse}#simulation-stage .ath34-metric{display:flex;flex-direction:column;gap:3px;min-width:0}#simulation-stage .ath34-metric small{font-size:10px;opacity:.75}#simulation-stage .ath34-metric strong{font-size:14px;overflow-wrap:anywhere}#simulation-stage .ath34-edge{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:9px 0}#simulation-stage .ath34-edge>div:last-child{text-align:right;align-items:flex-end}#simulation-stage .ath34-decision{text-align:center;border-color:#b29151}#simulation-stage .ath34-decision h3{margin:0}#simulation-stage .ath34-declare{border:1px solid #ad9157;color:#302617;background:linear-gradient(120deg,#e5d2a5,#c4a25d);font-weight:700;border-radius:999px;padding:9px 14px;cursor:pointer}#simulation-stage .ath34-decision .ath34-row>button{flex:1}#simulation-stage .ath34-decision .ath34-row span{font-size:12px}
+/* V40.4 — Declare: Back-button gradient geometry, muted orange, no reflection. */
+#simulation-stage .ath34-declare.v40-declare{background:linear-gradient(145deg,#efc8a6,#e2ae83)!important;border:1px solid #C79568!important;color:#783f16!important;box-shadow:0 6px 14px #573d4b1a!important;text-shadow:none!important}
+body.mobile-dark #simulation-stage .ath34-declare.v40-declare{background:linear-gradient(145deg,#704c35,#583a2a)!important;border:1px solid #B9875D!important;color:#ECC29D!important;box-shadow:none!important;text-shadow:none!important}
+</style>
+<style id="v405-previous-innings">
+/* Scoped to previous-innings panel only; no shared table or engine overrides. */
+#simulation-stage .athlix-prev-card.v405-prev{padding:12px;border-radius:16px}
+#simulation-stage .v405-prev .v40-score-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 12px}
+#simulation-stage .v405-prev .v405-pill{flex:0 1 auto;width:auto;min-height:30px;padding:5px 11px!important;border-radius:999px!important;font-size:11px;font-weight:700;box-shadow:none!important;text-shadow:none!important;white-space:nowrap;background:var(--v405-bg)!important;border:1px solid var(--v405-border)!important;color:var(--v405-text)!important}
+#simulation-stage .v405-prev .v405-rank-0{--v405-bg:#87C9ED;--v405-border:#65ACD5;--v405-text:#17496B}
+#simulation-stage .v405-prev .v405-rank-1{--v405-bg:#AFD6ED;--v405-border:#90BCD8;--v405-text:#315B77}
+#simulation-stage .v405-prev .v405-rank-2{--v405-bg:#D0E3EF;--v405-border:#B4CCDD;--v405-text:#526C80}
+#simulation-stage .v405-prev .v405-pill[aria-pressed="true"]{outline:1px solid var(--v405-text);outline-offset:2px}
+#simulation-stage .v405-prev .v405-content{display:flex;flex-direction:column;gap:16px;min-width:0}
+#simulation-stage .v405-prev .v405-score-header{margin:0;padding:10px;border:1px solid #AABDD1;border-radius:12px;background:linear-gradient(145deg,#C8D9E9,#DCE5EF);color:#274762!important;line-height:1.35}
+#simulation-stage .v405-prev .v405-section{min-width:0;padding:8px;border:1px solid #BAC7D9;border-radius:12px;background:rgba(238,242,249,.42)}
+#simulation-stage .v405-prev .v405-heading{margin:0 0 7px;font-size:12px;color:#345B79!important}
+#simulation-stage .v405-prev :is(.v405-bat,.v405-bowl) .dd-data-table{border-spacing:0 1px!important}
+#simulation-stage .v405-prev :is(.v405-bat,.v405-bowl) .dd-data-table :is(th,td){padding:3.75px 2px!important;line-height:1.2}
+#simulation-stage .v405-prev .v405-bat .v40-dismissal{margin:0;line-height:1.1}
+body.mobile-dark #simulation-stage .dd-live .athlix-prev-card.v405-prev{background:linear-gradient(145deg,#081525,#10243A)!important;border-color:#304A65!important;color:#E0EAF5!important;box-shadow:0 8px 22px #0003}
+body.mobile-dark #simulation-stage .v405-prev .v405-rank-0{--v405-bg:#245D80;--v405-border:#599DC6;--v405-text:#B6E5FF}
+body.mobile-dark #simulation-stage .v405-prev .v405-rank-1{--v405-bg:#223F59;--v405-border:#3D6685;--v405-text:#A3C8E3}
+body.mobile-dark #simulation-stage .v405-prev .v405-rank-2{--v405-bg:#1B2D42;--v405-border:#344C64;--v405-text:#A2BDD5}
+body.mobile-dark #simulation-stage .v405-prev .v405-score-header{background:linear-gradient(145deg,#132A42,#19354E);border-color:#34536D;color:#E0F2FF!important}
+body.mobile-dark #simulation-stage .v405-prev .v405-section{background:linear-gradient(145deg,#14273D,#192F46);border-color:#304A65}
+body.mobile-dark #simulation-stage .v405-prev .v405-heading{color:#8CC8EB!important}
+body.mobile-dark #simulation-stage .v405-prev .dd-data-table th{background:#203A52!important;color:#AEC6DC!important}
+body.mobile-dark #simulation-stage .v405-prev .dd-data-table td{background:#14273D!important;color:#CFDCEB!important;border-color:#293E54!important}
+body.mobile-dark #simulation-stage .v405-prev .dd-data-table tr:nth-child(even) td{background:#192F46!important}
+body.mobile-dark #simulation-stage .v405-prev .dd-data-table td:first-child{color:#E0EAF5!important}
+body.mobile-dark #simulation-stage .v405-prev .v40-dismissal{color:#A0B5CA!important}
+body.mobile-dark #simulation-stage .v405-prev .v40-notout{color:#80D7B4!important}
+body.mobile-dark #simulation-stage .v405-prev .v405-bat td:nth-child(2){color:#A9D9F5!important}
+body.mobile-dark #simulation-stage .v405-prev .v405-bowl td:nth-child(5){color:#80D7B4!important}
 </style>
 </head>
 <body>
@@ -3571,7 +3606,7 @@ body.mobile-dark #simulation-stage .ath31-end-player{color:#EFC050;}
    <h2 class="ath3120-label">CHOOSE YOUR CHALLENGE</h2><div class="ath3120-formats"><div><strong>T10</strong><small>Fast-paced action</small></div><div><strong>T20</strong><small>High intensity</small></div><div><strong>TEST</strong><small>Ultimate strategy</small></div></div>
    <h2 class="ath3120-label">YOUR ROAD TO GLORY</h2><div class="ath3120-road"><div><b>⚒</b>Auction</div><span>›</span><div><b>♟</b>Squad</div><span>›</span><div><b>XI</b>Playing XI</div><span>›</span><div><b>◉</b>Match</div><span>›</span><div><b>♛</b>Champion</div></div>
    <section id="ath30-results-page" hidden aria-label="Series Results"><div class="ath30-results-head"><button type="button" id="ath30-results-back" class="ath30-back">← Home</button><h2>Series Results</h2></div><div id="ath30-results-filters" class="ath30-filters" role="group" aria-label="Filter series"></div><div id="ath30-results-list"></div><div id="ath30-results-detail" hidden></div></section>
-   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V40.2</small></footer>
+   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V40.5</small></footer>
   </section>
   <section class="hero">
     <div class="hero-shell glass">
@@ -5307,7 +5342,7 @@ function ddInitializeLive(){
  for(const team of ['a','b'])rosters[team]=simPlayers(team).map(p=>({id:p.id,name:p.name,role:p.role,country:p.country,type:p.type||p.player_type||'',battingHand:p.battingHand||p.batting_hand||p.battingStyle||''}));
  if(rosters.a.length!==11||rosters.b.length!==11)throw Error('Playing XIs are incomplete.');
  m.simulation=JSON.parse(JSON.stringify(s));m.demoPlayers={a:rosters.a.map(p=>p.name),b:rosters.b.map(p=>p.name)};
- const l={version:1,engineVersion:30,rosters,first,innings:[],active:0,mode:'manual',paused:true,phase:'pick-opening',pending:'opening',completed:false,sequence:0,history:[],lastEvent:{type:'LIVE',headline:'OPENING BATTERS',detail:'Select batters and opening bowler'},lastComment:'Select two opening batters and the opening bowler.',testBallLimit:2700,createdAt:Date.now()};
+ const l={version:1,engineVersion:31,rosters,first,innings:[],active:0,mode:'manual',paused:true,phase:'pick-opening',pending:'opening',completed:false,sequence:0,history:[],lastEvent:{type:'LIVE',headline:'OPENING BATTERS',detail:'Select batters and opening bowler'},lastComment:'Select two opening batters and the opening bowler.',testBallLimit:2700,createdAt:Date.now()};
  if(d.format==='TEST'){l.testClock=ath34NewClock();l.testBallLimit=l.testClock.plan.reduce((n,x)=>n+x*6,0);}m.live=l;l.innings.push(ddNewInnings(first,1));m.status='in-progress';return l;
 }
 function ddLive(){const existing=ddCurrent().live;if(existing){if(ddSeries().format==='TEST'&&!existing.completed&&!existing.testClock&&(!Number.isSafeInteger(existing.testBallLimit)||existing.testBallLimit<ath34Totals(existing).balls))existing.testBallLimit=Math.max(2700,ath34Totals(existing).balls);if(!ddLiveRestoreChecked){ddLiveRestoreChecked=true;existing.paused=true;existing.mode='manual';ddLiveStop();}return existing;}ddLiveRestoreChecked=true;return ddInitializeLive();}
@@ -5331,8 +5366,26 @@ function ath27Plan(rows,last,remaining,format){
  }
  const over=total-remaining+1;return rows.filter(r=>r.left&&r.id!==last).map(r=>{const cost=r.reg?0:100+(over<lo||over>hi?1:0)+(over>hi?1:0);r.left--;const score=cost+solve(rows,r.id,remaining-1);r.left++;return {id:r.id,score};});
 }
+// V40.4: shared TEST part-time rotation; activation requires a completed manually assigned over.
+function v404PartState(inn){return inn.v404PartTime||(inn.v404PartTime={active:[],nextOver:null});}
+function v404PartComplete(inn,bowlerId){
+ const part=inn.v404PartTime,manual=inn.v404ManualPart===bowlerId;
+ delete inn.v404ManualPart;
+ if(!manual&&!(part?.active.includes(bowlerId)))return;
+ const p=v404PartState(inn);
+ if(manual&&!p.active.includes(bowlerId))p.active.push(bowlerId);
+ // Over numbers differ by 6–10, including all manually bowled activated part-time overs.
+ p.nextOver=Math.floor(inn.legal/6)+6+Math.floor(Math.random()*5);
+}
+function v404PartPick(inn,eligible){
+ const p=inn.v404PartTime,over=Math.floor(inn.legal/6)+1;
+ if(!p?.active.length||!Number.isInteger(p.nextOver)||over<p.nextOver)return null;
+ const pool=eligible.filter(b=>!ath27Regular(b)&&p.active.includes(b.id));if(!pool.length)return null;
+ const balls=b=>inn.bowl.find(x=>x.id===b.id)?.legal||0;
+ const min=Math.min(...pool.map(balls));return ddPick(pool.filter(b=>balls(b)===min));
+}
 function ath27AutoBowler(inn){const fmt=ddSeries().format,eligible=ddEligibleBowlers(inn),regular=eligible.filter(ath27Regular);if(!eligible.length)return null;
- if(fmt==='TEST'){const pool=regular.length?regular:eligible,used=[...pool].sort((a,b)=>(inn.bowl.find(x=>x.id===a.id)?.legal||0)-(inn.bowl.find(x=>x.id===b.id)?.legal||0));return ddPick(used.slice(0,3));}
+ if(fmt==='TEST'){const part=v404PartPick(inn,eligible);if(part)return part;const pool=regular.length?regular:eligible,used=[...pool].sort((a,b)=>(inn.bowl.find(x=>x.id===a.id)?.legal||0)-(inn.bowl.find(x=>x.id===b.id)?.legal||0));return ddPick(used.slice(0,3));}
  const limit=fmt==='T10'?2:4,total=fmt==='T10'?10:20,remaining=total-Math.floor(inn.legal/6),team=ddOther(inn.team),keeper=ddCurrent().simulation?.teams?.[team]?.wicketkeeper||simData().teams[team].wicketkeeper;
  const rows=ddLive().rosters[team].filter(p=>p.id!==keeper).map(p=>({id:p.id,reg:ath27Regular(p),left:Math.max(0,limit-Math.ceil((inn.bowl.find(x=>x.id===p.id)?.legal||0)/6))}));
  const scores=ath27Plan(rows,inn.lastBowler,remaining,fmt),best=Math.min(...scores.map(x=>x.score));let pool=eligible.filter(p=>scores.some(x=>x.id===p.id&&x.score===best));if(!pool.length)pool=regular.length?regular:eligible;
@@ -5354,7 +5407,8 @@ function ddFillBatter(id){const l=ddLive(),inn=ddInn();if(l.testBreak||l.pending
  else {l.lastEvent={type:'LIVE'};l.lastComment=batter.name+' comes in to bat.';}
  return ddLiveCommit();
 }
-function ddFillBowler(id){const l=ddLive(),inn=ddInn();if(l.testBreak||l.pending!=='bowler'||!ddEligibleBowlers(inn).some(p=>p.id===id))return false;
+function ddFillBowler(id,automatic=false){const l=ddLive(),inn=ddInn();if(l.testBreak||l.pending!=='bowler'||!ddEligibleBowlers(inn).some(p=>p.id===id))return false;
+ if(ddSeries().format==='TEST'){delete inn.v404ManualPart;const player=l.rosters[ddOther(inn.team)].find(p=>p.id===id);if(!automatic&&player&&!ath27Regular(player))inn.v404ManualPart=id;}
  inn.bowler=id;l.pending=null;l.phase='live';l.lastEvent={type:'LIVE'};l.lastComment=ddLive().rosters[ddOther(inn.team)].find(p=>p.id===id).name+' begins the next over.';return ddLiveCommit();
 }
 function ddLiveCommit(){
@@ -5367,7 +5421,7 @@ function ddAutoChoose(){const l=ddLive(),inn=ddInn();
   const bats=ddNextBatterCandidates(inn),bowler=ddEligibleBowlers(inn,true);return bats.length>=2&&bowler.length?ddSetOpeners(bats[0].id,bats[1].id,ddPick(bowler).id):false;
  }
  if(l.pending==='batter')return false; // Replacement batters always require user confirmation.
- if(l.pending==='bowler'){const b=ath27AutoBowler(inn);return b?ddFillBowler(b.id):false;}
+ if(l.pending==='bowler'){const b=ath27AutoBowler(inn);return b?ddFillBowler(b.id,true):false;}
  return true;
 }
 function ath25FreeHitOutcome(format,roll=ddRand()){
@@ -5468,7 +5522,20 @@ function ath30Probabilities(inn){const p=ath30Base(inn),six=p[5],four=p[6],dot=p
 
 // V31.30: tested shared engine, with immutable per-match version selection.
 function ath30UsesNew(l){return l.engineVersion===30||(!l.engineVersion&&!l.sequence&&!l.innings.some(i=>i.legal>0||i.total>0||i.wickets>0));}
-function ath27Probabilities(inn){return ath30UsesNew(ddLive())?ath30Probabilities(inn):ath30LegacyProbabilities(inn);}
+// V40.3: calibrated tailender batting adjustment, new matches only.
+const ATH31_TAILENDER = Object.freeze({T10:Object.freeze([.10,.25]),T20:Object.freeze([.20,.50]),TEST:Object.freeze([.05,.10])});
+function ath31Probabilities(inn){
+ const p=ath30Probabilities(inn), batter=ddActiveBat(inn,inn.striker), settings=ATH31_TAILENDER[ddSeries().format];
+ if(!batter||batter.role!=='BOWL'||!settings)return p;
+ const [scoringReduction,wicketIncrease]=settings;
+ let removed=0;
+ for(let j=5;j<=9;j++){const v=p[j][1]*scoringReduction;p[j][1]-=v;removed+=v;}
+ p[10][1]+=removed;
+ const extraWicket=Math.min(p[4][1]*wicketIncrease,p[10][1]);
+ p[4][1]+=extraWicket;p[10][1]-=extraWicket;
+ return p;
+}
+function ath27Probabilities(inn){const l=ddLive();return l.engineVersion===31?ath31Probabilities(inn):ath30UsesNew(l)?ath30Probabilities(inn):ath30LegacyProbabilities(inn);}
 function ath30RunsNeeded(l,inn,format){
  if(format!=='TEST')return l.active===1?Math.max(0,l.innings[0].total+1-inn.total):null;
  if(l.active!==3||l.innings.length!==4)return null;
@@ -5820,6 +5887,7 @@ function ddBall(){
  if(!done){
   if(inn.legal%6===0&&legal){
    if(inn.overConceded===0)brow.maidens++;
+   if(d.format==='TEST')v404PartComplete(inn,inn.bowler);
    inn.lastBowler=inn.bowler;inn.bowler=null;[inn.striker,inn.nonStriker]=[inn.nonStriker,inn.striker];
    (inn.insightOvers||(inn.insightOvers=[])).push({over:Math.floor(inn.legal/6),runs:inn.overRuns,wickets:inn.overWickets});inn.insightOvers=inn.insightOvers.slice(-10);
    inn.lastOver=inn.overEvents.slice();inn.lastOverRuns=inn.overRuns;inn.lastOverWickets=inn.overWickets;inn.overEvents=[];inn.overLegal=0;inn.overRuns=0;inn.overConceded=0;inn.overWickets=0;
@@ -5965,7 +6033,24 @@ function ddRenderLive(root){
  const next=ddButton(l.completed?'Next →':'Next',()=>{if(l.testBreak||l.phase==='follow-on')return;if(l.completed){ddLiveStop();simData().page='match-completed';ddPersistAndRender();return;}if(l.phase==='break'){ddLiveStop();simData().page='innings-summary';l.mode='manual';l.paused=true;ddPersistAndRender();return;}if(l.mode==='manual'&&!l.pending)ddBall();},'dd-live-next'+(!l.completed&&l.mode==='auto'?' faded':''));next.disabled=!!l.testBreak||l.phase==='follow-on'||(!l.completed&&l.phase!=='break'&&(l.mode==='auto'||!!l.pending));top.append(next);
  const controls=ddText('div','athlix-nav-controls');if(l.active>0){const old=l.innings[Math.max(0,l.active-1)],prev=ddButton('','', 'athlix-prev-score');prev.replaceChildren(ddText('span','',niceName(state,old.team)+' '+old.total+'/'+old.wickets+' ('+ddOvers(old.legal)+')'),ddText('span','','⌄'));prev.onclick=()=>{const el=wrap.querySelector('.athlix-prev-card');if(el)el.hidden=!el.hidden;};controls.append(prev);}
  const modes=ddText('div','dd-live-modes');for(const mode of ['manual','auto']){const btn=ddButton(mode.toUpperCase(),()=>ddSetMode(mode),l.mode===mode?'chosen':'');btn.disabled=l.completed||!!l.testBreak||l.phase==='follow-on';modes.append(btn);}const declare=format==='TEST'&&ath34CanDeclare(l,inn)?ddButton('⚑ Declare',ath34Declare,'ath34-declare v40-declare'):null;if(declare&&l.active>0)controls.append(declare);controls.append(modes);if(declare&&l.active===0){controls.classList.add('v40-first');controls.append(declare);}top.append(controls);
- if(l.active>0){const prev=ddText('div','athlix-prev-card');prev.hidden=true;const choices=ddText('div','v40-score-tabs'),content=ddText('div','');const show=old=>{content.replaceChildren(ddText('h3','',niceName(state,old.team)+' · Innings '+old.number+' · '+old.total+'/'+old.wickets+' ('+ddOvers(old.legal)+')'),ddText('h3','','Batting'),athlixBatterTable(old),ddText('h3','','Bowling'),athlixBowlerTable(old),ddText('h3','','Partnerships'));for(const p of old.partnerships||[])ddStatRow(content,p.names,p.runs+' ('+p.balls+')');content.append(ddText('h3','','Fall of Wickets'),ddFowSvg(old.fow,old.legal,format),ddFowLines(old.fow,old));ddStatRow(content,'Extras',Object.entries(old.extras).map(([k,v])=>k+' '+v).join(' · '));};for(const old of l.innings.slice(0,l.active))choices.append(ddButton('Innings '+old.number,()=>show(old),'dd-small-button'));show(l.innings[l.active-1]);prev.append(choices,content);top.append(prev);}
+ if(l.active>0){
+  const prev=ddText('div','athlix-prev-card v405-prev');prev.hidden=true;
+  const choices=ddText('div','v40-score-tabs'),content=ddText('div','v405-content');
+  const buttons=[];
+  const show=old=>{
+   for(const [button,innings] of buttons)button.setAttribute('aria-pressed',String(innings===old));
+   const header=ddText('h3','v405-score-header',niceName(state,old.team)+' · Innings '+old.number+' · '+old.total+'/'+old.wickets+' ('+ddOvers(old.legal)+')');
+   const section=(title,kind)=>{const node=ddText('div','v405-section v405-'+kind);node.append(ddText('h3','v405-heading',title));return node;};
+   const bat=section('Batting','bat');bat.append(athlixBatterTable(old));
+   const bowl=section('Bowling','bowl');bowl.append(athlixBowlerTable(old));
+   const partners=section('Partnerships','partners');for(const p of old.partnerships||[])ddStatRow(partners,p.names,p.runs+' ('+p.balls+')');
+   const fow=section('Fall of Wickets','fow');fow.append(ddFowSvg(old.fow,old.legal,format),ddFowLines(old.fow,old));ddStatRow(fow,'Extras',Object.entries(old.extras).map(([k,v])=>k+' '+v).join(' · '));
+   content.replaceChildren(header,bat,bowl,partners,fow);
+  };
+  const previous=l.innings.slice(0,l.active).reverse();
+  previous.forEach((old,rank)=>{const button=ddButton('Innings '+old.number,()=>show(old),'dd-small-button v405-pill v405-rank-'+Math.min(rank,2));buttons.push([button,old]);choices.append(button);});
+  show(previous[0]);prev.append(choices,content);top.append(prev);
+ }
  wrap.append(top);if(format==='TEST'){const c=ath34SessionCard(l),decision=ath34DecisionCard(l,inn);if(c)wrap.append(c);if(decision)wrap.append(decision);}
  
  if(!l.testBreak&&l.pending&&(l.mode==='manual'||l.pending==='batter')){const selection=ddText('div','dd-live-select');selection.append(ddText('strong','',l.pending==='opening'?'Select Opening Players':l.pending==='batter'?'Select Next Batter':'Select Next Bowler'));
