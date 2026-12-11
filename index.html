@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATHLIX V40.6.2 · OWN YOUR GAME</title>
+<title>ATHLIX V40.6.3 · OWN YOUR GAME</title>
 <style>
 :root{
   color-scheme: light;
@@ -2949,8 +2949,9 @@ body.mobile-dark #simulation-stage .dd-live{--lf-bg:linear-gradient(135deg,#142a
 #simulation-stage .dd-live-comment p{font-size:12px;line-height:1.42}
 #simulation-stage .dd-live-next{padding:11px 14px}
 #simulation-stage .athlix-nav-controls{display:flex;gap:8px;align-items:center;min-width:0}
-#simulation-stage .athlix-prev-score{flex:1;min-width:0;border:1px solid var(--lf-border);border-radius:999px;padding:10px 11px;background:#8a9db625;color:var(--lf-text);font-size:11px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:5px}
+#simulation-stage .athlix-prev-score{flex:0 1 auto;width:max-content;max-width:100%;min-width:0;border:1px solid var(--lf-border);border-radius:999px;padding:10px 11px;background:#8a9db625;color:var(--lf-text);font-size:11px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:5px}
 #simulation-stage .athlix-prev-score span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#simulation-stage .athlix-prev-score + .dd-live-modes{margin-left:auto}
 #simulation-stage .athlix-nav-controls .dd-live-modes{flex:0 0 auto;width:auto;max-width:none;margin:0;align-self:auto}
 #simulation-stage .dd-live-modes button{padding:9px 11px;font-size:10px}
 #simulation-stage .athlix-prev-card{border:1px solid var(--lf-border);border-radius:15px;padding:11px;background:var(--lf-inner)}
@@ -3563,7 +3564,7 @@ body.mobile-dark #simulation-stage .v405-prev .v40-notout{color:#80D7B4!importan
 body.mobile-dark #simulation-stage .v405-prev .v405-bat td:nth-child(2){color:#A9D9F5!important}
 body.mobile-dark #simulation-stage .v405-prev .v405-bowl td:nth-child(5){color:#80D7B4!important}
 
-#simulation-stage .v406-tactical{display:flex;justify-content:center;gap:8px;margin:4px 0 0}#simulation-stage .v406-tactical button{width:auto;min-width:76px;min-height:0;padding:9px 11px;font-size:10px;font-weight:850;border-radius:999px;line-height:normal;flex:0 0 auto}#simulation-stage .v406-retire{background:linear-gradient(145deg,#e6ccd5,#d6aebd);border:1px solid #BD8C9E;color:#71384c;box-shadow:0 6px 14px #573d4b1a;text-shadow:none}body.mobile-dark #simulation-stage .v406-retire{background:linear-gradient(145deg,#543847,#422c39);border:1px solid #A46A80;color:#E7B3C4;box-shadow:none} .v406-choice{display:flex;align-items:center;gap:10px;padding:9px 0;cursor:pointer}.v406-choice span{display:grid;gap:3px}.v406-striker{color:#16765b}body.mobile-dark .v406-striker{color:#35d07f}.v406-confirm{color:#fff!important;background:#a43c55!important}@media(max-width:430px){#simulation-stage .v406-tactical button{padding:8px 9px;font-size:9px}}
+#simulation-stage .v406-tactical{display:flex;justify-content:center;gap:8px;margin:4px 0 0}#simulation-stage .v406-tactical button{width:auto;min-width:76px;min-height:0;padding:9px 11px;font-size:10px;font-weight:850;border-radius:999px;line-height:normal;flex:0 0 auto}#simulation-stage .v406-retire{background:linear-gradient(145deg,#e6ccd5,#d6aebd)!important;border:1px solid #BD8C9E!important;color:#71384c!important;box-shadow:0 6px 14px #573d4b1a!important;text-shadow:none!important}body.mobile-dark #simulation-stage .v406-retire{background:linear-gradient(145deg,#694655,#392631)!important;border:1px solid #A46A80!important;color:#E7B3C4!important;box-shadow:none!important;text-shadow:none!important} .v406-choice{display:flex;align-items:center;gap:10px;padding:9px 0;cursor:pointer}.v406-choice span{display:grid;gap:3px}.v406-striker{color:#16765b}body.mobile-dark .v406-striker{color:#35d07f}.v406-confirm{color:#fff!important;background:#a43c55!important}@media(max-width:430px){#simulation-stage .v406-tactical button{padding:8px 9px;font-size:9px}}
 </style>
 </head>
 <body>
@@ -3608,7 +3609,7 @@ body.mobile-dark #simulation-stage .v405-prev .v405-bowl td:nth-child(5){color:#
    <h2 class="ath3120-label">CHOOSE YOUR CHALLENGE</h2><div class="ath3120-formats"><div><strong>T10</strong><small>Fast-paced action</small></div><div><strong>T20</strong><small>High intensity</small></div><div><strong>TEST</strong><small>Ultimate strategy</small></div></div>
    <h2 class="ath3120-label">YOUR ROAD TO GLORY</h2><div class="ath3120-road"><div><b>⚒</b>Auction</div><span>›</span><div><b>♟</b>Squad</div><span>›</span><div><b>XI</b>Playing XI</div><span>›</span><div><b>◉</b>Match</div><span>›</span><div><b>♛</b>Champion</div></div>
    <section id="ath30-results-page" hidden aria-label="Series Results"><div class="ath30-results-head"><button type="button" id="ath30-results-back" class="ath30-back">← Home</button><h2>Series Results</h2></div><div id="ath30-results-filters" class="ath30-filters" role="group" aria-label="Filter series"></div><div id="ath30-results-list"></div><div id="ath30-results-detail" hidden></div></section>
-   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V40.6.2</small></footer>
+   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V40.6.3</small></footer>
   </section>
   <section class="hero">
     <div class="hero-shell glass">
