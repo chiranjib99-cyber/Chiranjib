@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATHLIX V40.6.1 · OWN YOUR GAME</title>
+<title>ATHLIX V40.6.2 · OWN YOUR GAME</title>
 <style>
 :root{
   color-scheme: light;
@@ -3608,7 +3608,7 @@ body.mobile-dark #simulation-stage .v405-prev .v405-bowl td:nth-child(5){color:#
    <h2 class="ath3120-label">CHOOSE YOUR CHALLENGE</h2><div class="ath3120-formats"><div><strong>T10</strong><small>Fast-paced action</small></div><div><strong>T20</strong><small>High intensity</small></div><div><strong>TEST</strong><small>Ultimate strategy</small></div></div>
    <h2 class="ath3120-label">YOUR ROAD TO GLORY</h2><div class="ath3120-road"><div><b>⚒</b>Auction</div><span>›</span><div><b>♟</b>Squad</div><span>›</span><div><b>XI</b>Playing XI</div><span>›</span><div><b>◉</b>Match</div><span>›</span><div><b>♛</b>Champion</div></div>
    <section id="ath30-results-page" hidden aria-label="Series Results"><div class="ath30-results-head"><button type="button" id="ath30-results-back" class="ath30-back">← Home</button><h2>Series Results</h2></div><div id="ath30-results-filters" class="ath30-filters" role="group" aria-label="Filter series"></div><div id="ath30-results-list"></div><div id="ath30-results-detail" hidden></div></section>
-   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V40.6.1</small></footer>
+   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V40.6.2</small></footer>
   </section>
   <section class="hero">
     <div class="hero-shell glass">
@@ -5830,6 +5830,21 @@ function ddFinishMatch(){
  // The completed match is saved by ddLiveCommit, but the final delivery stays visible.
  // Next is the sole transition from the final live screen to Match Completed.
 }
+// V40.6.2: conditional dismissal mix only; delivery probabilities remain unchanged.
+// Unknown bowling styles use the format baseline. Pace/spin adjustments transfer
+// probability only between caught and stumped, keeping run-out probability fixed.
+function v4062Dismissal(format,bowlingPlayer,freeHit=false,roll=ddRand()){
+ if(freeHit)return 'run out';
+ const base=format==='T10'?[60,20,7,5,8]:format==='TEST'?[60,19,16,2,3]:[60,21,8,4,7];
+ const style=style30(bowlingPlayer),st=base[3]*(style==='Pace'?.1:style==='Spin'?1.9:1);
+ const caught=base[0]+base[3]-st;
+ let x=roll*100;
+ if((x-=caught)<0)return 'c';
+ if((x-=base[1])<0)return 'b';
+ if((x-=base[2])<0)return 'lbw';
+ if((x-=st)<0)return 'st';
+ return 'run out';
+}
 function ddBall(){
  const l=ddLive(),inn=ddInn(),d=ddSeries();if(l.completed||l.testBreak||l.pending||l.phase!=='live'||ddLiveAdvancing)return false;
  ddLiveAdvancing=true;try{
@@ -5852,7 +5867,7 @@ function ddBall(){
  else if(event==='four'){runs=4;batter.fours++;}
  else if(event==='six'){runs=6;batter.sixes++;}
  else if(event==='wicket'){
-  const method=wasFreeHit?'run out':ddPick(['b','lbw','c','c','c','st','run out']);
+  const method=wasFreeHit?'run out':v4062Dismissal(d.format,l.rosters[ddOther(inn.team)].find(p=>p.id===inn.bowler));
   const roster=l.rosters[ddOther(inn.team)],wkid=simData().teams[ddOther(inn.team)].wicketkeeper;
   const keeper=roster.find(p=>p.id===wkid)?.name||'Wicketkeeper',fielder=ddPick(roster)?.name||'Fielder';
   dismissal=method==='b'?'b '+bowlerName:method==='lbw'?'lbw b '+bowlerName:method==='st'?'st '+keeper+' b '+bowlerName:method==='run out'?'run out ('+fielder+')':'c '+fielder+' b '+bowlerName;
