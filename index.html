@@ -3641,6 +3641,34 @@ body.mobile-dark #v41-page{background:linear-gradient(150deg,#0d192a,#13243a);--
 #v41-page .v41-hero{border-radius:24px;padding:17px;background:linear-gradient(130deg,#1b2f46,#31465e);border-color:#52677d;color:#e9eff5}#v41-page h1{font-size:clamp(23px,5vw,31px);margin:13px 0 3px;letter-spacing:-.04em}#v41-page .v411-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}#v41-count{display:flex;gap:7px;margin-top:16px}#v41-count .v411-stat{display:flex;flex:1;min-width:0;align-items:center;flex-direction:column;gap:2px;padding:9px 5px;border-radius:999px;background:linear-gradient(135deg,#3e536a,#23384f);border:1px solid #60748a;box-shadow:inset 0 1px #ffffff26}#v41-count b{font-size:20px;color:#efdbac}#v41-count small{font-size:10px;color:#c0cfe0}
 #v41-page #v41-formats{padding:4px;border-radius:999px;background:var(--r-tint);gap:4px}#v41-page #v41-formats .v41-tab{border:0;background:transparent;flex:1}#v41-page #v41-formats .v41-tab[aria-pressed=true]{background:linear-gradient(135deg,#e8d49e,#b79a60);color:#172638}#v41-page #v41-categories .v41-tab{flex:1 1 auto;padding:9px 8px}#v41-page #v41-categories .v41-tab[aria-pressed=true]{background:#38536c;color:#ffe3a5;border-color:#b4a079}
 #v41-page #v41-cards{display:flex;flex-direction:column;gap:9px}#v41-page .v41-card{width:100%;border-radius:999px;background:var(--r-bg);box-shadow:inset 0 1px #ffffff25,0 5px 16px #13284012}#v41-page .v41-card.v411-expanded{border-radius:25px;border-color:#af935f}#v41-page .v41-card-head{display:flex;flex-direction:row;align-items:center;gap:10px;padding:12px 15px;min-height:73px}#v41-page .v411-medal{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;background:var(--r-tint);color:var(--r-gold);font-size:22px}#v41-page .v411-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}#v41-page .v41-card-title{font-size:11px;font-weight:700}#v41-page .v41-value{font-size:clamp(16px,4vw,23px);flex:none;max-width:34%;overflow-wrap:anywhere;text-align:right}#v41-page .v41-chevron{position:static;font-size:18px;flex:none}#v41-page .v41-holder{padding:0;border:0;background:none;color:var(--r-gold);font-size:13px;font-weight:750}#v41-page .v41-context{font-size:9px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}#v41-page .v41-details{padding:10px;display:flex;flex-direction:column;gap:5px}#v41-page .v41-details:before{content:'TOP 5 RANKS';font-size:10px;letter-spacing:.08em;color:var(--r-sub);padding:3px 8px}#v41-page .v41-row{border:1px solid var(--r-line);border-radius:999px;padding:8px 11px;background:var(--r-tint)}#v41-page .v41-first{background:#d6ba7030;border-color:#ad935a}#v41-page .v41-rank{border-radius:50%;background:var(--r-bg);text-align:center;padding:5px 0}#v41-page .v41-first .v41-rank{background:#d8bc7a;color:#23334a}#v41-page .v41-actions{margin:15px 0 4px}#v41-page .v41-empty{width:100%}@media(max-width:390px){#v41-page{padding:8px}#v41-page .v41-card-head{gap:7px;padding:11px}#v41-page .v411-medal{width:29px;height:29px;font-size:17px}#v41-page .v41-holder{font-size:11px}}
+
+/* V41.2.1 — user-reported fixes: subtle NO BALL tint in dark mode and no wrong player photos. */
+body.mobile-dark #simulation-stage .dd-live.event-noball{
+ --lf-bg:linear-gradient(145deg,#16283F 0%,#1B243A 48%,#221B33 100%)!important;
+ --lf-inner:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.02))!important;
+ --lf-border:rgba(186,137,160,.42)!important;
+ color:var(--lf-text)!important;
+}
+body.mobile-dark #simulation-stage .dd-live.event-noball.ath24-full-tint :is(.dd-live-table-wrap,.dd-live-details,.dd-live-score,.athlix-prev-card){
+ background:rgba(255,255,255,.03)!important;
+}
+body.mobile-dark #simulation-stage .dd-live.event-noball .athlix-details-commentary{
+ background:linear-gradient(110deg,rgba(255,255,255,.06),rgba(255,255,255,.025))!important;
+}
+body.mobile-dark #simulation-stage .dd-live.event-noball .dd-live-head .dd-live-pill{
+ background:rgba(255,194,209,.12)!important;
+ border-color:rgba(255,194,209,.40)!important;
+ color:#FFD2DE!important;
+}
+body.mobile-dark #simulation-stage .dd-live.event-noball .dd-live-event-title{
+ color:#FFDCE4!important;
+}
+body.mobile-dark #simulation-stage .dd-live.event-noball .dd-live-event-detail{
+ color:#F7E7D8!important;
+}
+body.mobile-dark #simulation-stage .dd-live.event-noball .dd-live-event-symbol svg{
+ stroke:#FFD2DE!important;
+}
 </style>
 </head>
 <body>
@@ -4806,10 +4834,10 @@ function crScore(team){
 }
 function crCountryCode(country){return ({India:'IN',Australia:'AU',England:'EN','South Africa':'SA','New Zealand':'NZ','West Indies':'WI',Afghanistan:'AF','Sri Lanka':'SL',Bangladesh:'BD'})[country]||String(country||'--').slice(0,2).toUpperCase();}
 function crFlag(country){return({India:'🇮🇳',Australia:'🇦🇺',England:'🏴','South Africa':'🇿🇦','New Zealand':'🇳🇿','West Indies':'🏝️',Afghanistan:'🇦🇫','Sri Lanka':'🇱🇰',Bangladesh:'🇧🇩'})[country]||'🌐';}
-// Online portraits are optional: Wikimedia supplies a thumbnail only when one is available.
-// Failed/offline image requests leave the player details and a local silhouette intact.
+// Online portraits are optional and must come only from exact cricketer matches.
+// If a verified portrait is not available, keep the local silhouette instead of showing a wrong image.
 const cricketPortraitCache=new Map();
-const DD_PHOTO_CACHE_KEY='dreamdraft_verified_portraits_v313';
+const DD_PHOTO_CACHE_KEY='dreamdraft_verified_portraits_v314';
 let ddPhotoSaved={};try{ddPhotoSaved=JSON.parse(localStorage.getItem(DD_PHOTO_CACHE_KEY)||'{}')||{};}catch{}
 function ddPhotoRemember(key,url){
  if(!/^https:\/\//.test(url))return;ddPhotoSaved[key]={url,at:Date.now()};
@@ -4826,9 +4854,7 @@ async function cricketPortraitLookup(name){
   const requests=[
     {kind:'wiki',url:'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&pithumbsize=600&redirects=1&titles='+title},
     {kind:'wikidata',url:'https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language=en&limit=5&search='+encodeURIComponent(name)},
-    {kind:'sports',url:'https://www.thesportsdb.com/api/v1/json/123/searchplayers.php?p='+encodeURIComponent(name)},
-    {kind:'commons',url:'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch='+encodeURIComponent('file:'+name+' cricketer portrait')+'&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=600'},
-    {kind:'openverse',url:'https://api.openverse.org/v1/images/?q='+encodeURIComponent('"'+name+'" cricket')+'&page_size=5&license_type=commercial'}
+    {kind:'sports',url:'https://www.thesportsdb.com/api/v1/json/123/searchplayers.php?p='+encodeURIComponent(name)}
   ];
   for(const request of requests){
     if(Date.now()-started>12000)break;
@@ -4855,18 +4881,8 @@ async function cricketPortraitLookup(name){
         if(typeof photoName==='string'&&/\.(jpg|jpeg|png|webp)$/i.test(photoName))return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(photoName);
       }else if(request.kind==='sports'){
         const players=data?.player||data?.players||[];
-        const match=players.find(x=>x.strPlayer?.toLowerCase()===name.toLowerCase()&&/cricket/i.test(x.strSport||''));
-        if(match?.strThumb&&/^https:\/\//i.test(match.strThumb))return match.strThumb;
-      }else if(request.kind==='commons'){
-        const pages=Object.values(data?.query?.pages||{});
-        const pic=pages.find(x=>x?.title?.toLowerCase().includes(name.toLowerCase())&&x?.imageinfo?.[0]?.thumburl)?.imageinfo?.[0]?.thumburl;
-        if(pic)return pic;
-      }else if(request.kind==='openverse'){
-        // Openverse results are only used when visibly attributed to the player by title.
-        const rows=data?.results||[];
-        const match=rows.find(x=>x?.title?.toLowerCase().includes(name.toLowerCase())&&/^(cc0|by|by-sa|pdm)/i.test(x.license||''));
-        const pic=match?.thumbnail;
-        if(pic&&/^https:\/\//i.test(pic))return pic;
+        const match=players.find(x=>x.strPlayer?.toLowerCase()===name.toLowerCase()&&/cricket/i.test(x.strSport||'')&&x.strThumb&&/^https:\/\//i.test(x.strThumb));
+        if(match?.strThumb)return match.strThumb;
       }
     }catch(e){/* Cross-origin rejection, offline, or no matching image: try next source. */}
   }
