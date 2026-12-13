@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATHLIX V41.4 · OWN YOUR GAME</title>
+<title>ATHLIX V41.4.1 · OWN YOUR GAME</title>
 <style>
 :root{
   color-scheme: light;
@@ -3730,7 +3730,7 @@ body:not(.mobile-dark) #simulation-stage .dd-live.event-century :is(.dd-live-eve
    <h2 class="ath3120-label">YOUR ROAD TO GLORY</h2><div class="ath3120-road"><div><b>⚒</b>Auction</div><span>›</span><div><b>♟</b>Squad</div><span>›</span><div><b>XI</b>Playing XI</div><span>›</span><div><b>◉</b>Match</div><span>›</span><div><b>♛</b>Champion</div></div>
    <section id="ath30-results-page" hidden aria-label="Series Results"><div class="ath30-results-head"><button type="button" id="ath30-results-back" class="ath30-back">← Home</button><h2>Series Results</h2></div><div id="ath30-results-filters" class="ath30-filters" role="group" aria-label="Filter series"></div><div id="ath30-results-list"></div><div id="ath30-results-detail" hidden></div></section>
    <section id="v41-page" hidden aria-label="ATHLIX Records"><header class="v41-hero"><div class="v41-top"><button id="v41-back" type="button">← Home</button><button id="v41-refresh" type="button">Refresh records</button></div><div class="v411-heading"><div><h1>ATHLIX Records</h1><p>All-time cricket achievements</p></div><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><defs><linearGradient id="v411gold"><stop stop-color="#ffe8a6"/><stop offset="1" stop-color="#b48b42"/></linearGradient></defs><path d="M13 6h22v15c0 9-5 14-11 14S13 30 13 21Z M21 34h6v7h9v4H12v-4h9Z" fill="url(#v411gold)"/><path d="M13 10H5v7c0 7 5 10 10 10M35 10h8v7c0 7-5 10-10 10" fill="none" stroke="#d7b46a" stroke-width="3"/></svg></div><div id="v41-count"></div></header><p id="v41-status" class="v41-status" role="status" aria-live="polite"></p><div id="v41-formats" class="v41-tabs" role="group" aria-label="Format"></div><div id="v41-categories" class="v41-tabs" role="group" aria-label="Record category"></div><p id="v41-note"></p><div id="v41-cards"></div><div class="v41-actions"><button id="v41-export" type="button">↓ Export Records</button><button id="v41-merge" type="button">↑ Merge &amp; Update</button><input id="v41-file" type="file" accept=".json,application/json" hidden></div></section>
-   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V41.4</small></footer>
+   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V41.4.1</small></footer>
   </section>
   <section class="hero">
     <div class="hero-shell glass">
@@ -4425,9 +4425,23 @@ async function storeExportFolder(handle){
     request.onsuccess=resolve;request.onerror=()=>reject(request.error);
   });}catch{/* File-system handles may not be persistable in every browser. */}finally{db?.close();}
 }
+// Keep exports isolated from the app tab. Never navigate the main page to a blob.
 function standardDownload(blob,name){
   const url=URL.createObjectURL(blob),a=make('a');a.href=url;a.download=name;
-  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  a.target='_blank';a.rel='noopener noreferrer';
+  try{document.body.append(a);a.click();}finally{a.remove();
+    // Safari may resolve the download after a background suspension.
+    setTimeout(()=>URL.revokeObjectURL(url),600000);
+  }
+}
+let athSafariShareFallback=false;
+function athExportPDF(blob,name){
+  const ua=navigator.userAgent||'',ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios&&!athSafariShareFallback&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&typeof File==='function'){
+    let file;try{file=new File([blob],name,{type:'application/pdf'});if(!navigator.canShare({files:[file]}))file=null;}catch(e){file=null;}
+    if(file){try{Promise.resolve(navigator.share({files:[file]})).catch(e=>{if(e?.name==='AbortError')return;athSafariShareFallback=true;alert('The share sheet could not open. Tap Export PDF again to download instead.');});return;}catch(e){athSafariShareFallback=true;}}
+  }
+  standardDownload(blob,name);
 }
 async function downloadBackup(auction=state){
   const json=JSON.stringify({format:FORMAT,exportedAt:new Date().toISOString(),activeId:auction.id,auctions:[auction]},null,2);
@@ -6300,7 +6314,7 @@ function ddBall(){
  }finally{ddLiveAdvancing=false;}
 }
 function ddAutoTick(){
- ddLiveTimer=null;
+ ddLiveTimer=null;if(document.hidden)return;
  if(v465TacticalOpen())return;
  if(!simActive()||simData().page!=='live-feed')return;
  const l=ddLive();if(l.mode!=='auto'||l.paused||l.completed||l.testBreak||['break','follow-on'].includes(l.phase))return;
@@ -6309,7 +6323,7 @@ function ddAutoTick(){
  if(l.phase==='live')ddBall();
 }
 function ddScheduleAuto(){
- ddLiveStop();if(v465TacticalOpen())return;
+ ddLiveStop();if(document.hidden||v465TacticalOpen())return;
  if(!simActive()||simData().page!=='live-feed')return;
  const l=ddLive();if(l.mode!=='auto'||l.paused||l.completed||l.testBreak||['break','follow-on'].includes(l.phase))return;
  if(l.pending==='batter')return;
@@ -6753,9 +6767,29 @@ function athlixPdfBuild(scope,records,series,compact=false){
  endPage();const pageCount=pages.length;const objs=[null],add=s=>{objs.push(s);return objs.length-1;};const f1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'),f2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');const all=[];
  pages.forEach((content,i)=>{content+=rgb(colors.line)+' RG 0.5 w 40 39 m 555 39 l S\n';content+=rgb(colors.gold)+' rg BT /F2 7.5 Tf 40 27 Td ('+safe('An initiative of Chiranjib Mohapatra Foundation')+') Tj ET\n';content+=rgb(colors.sub)+' rg BT /F1 7 Tf 40 17 Td ('+safe('In partnership with Warlord & Gamelord Co.')+') Tj ET\n';content+=rgb(colors.sub)+' rg BT /F1 8 Tf 493 22 Td (Page '+(i+1)+' of '+pageCount+') Tj ET\n';let con=add('<< /Length '+new TextEncoder().encode(content).length+' >>\nstream\n'+content+'endstream'),page=add('');all.push({con,page});});const pagesRef=add(''),cat=add('');all.forEach(({con,page})=>objs[page]='<< /Type /Page /Parent '+pagesRef+' 0 R /MediaBox [0 0 '+P+' '+H+'] /Resources << /Font << /F1 '+f1+' 0 R /F2 '+f2+' 0 R >> >> /Contents '+con+' 0 R >>');objs[pagesRef]='<< /Type /Pages /Kids ['+all.map(x=>x.page+' 0 R').join(' ')+'] /Count '+all.length+' >>';objs[cat]='<< /Type /Catalog /Pages '+pagesRef+' 0 R >>';let pdf='%PDF-1.4\n',offsets=[0];for(let i=1;i<objs.length;i++){offsets[i]=new TextEncoder().encode(pdf).length;pdf+=i+' 0 obj\n'+objs[i]+'\nendobj\n';}const xref=new TextEncoder().encode(pdf).length;pdf+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';for(let i=1;i<objs.length;i++)pdf+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';pdf+='trailer\n<< /Size '+objs.length+' /Root '+cat+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';return pdf;
 }
-function ddDownloadPDF(scope){const d=ddSeries(),records=(scope==='series'?d.matches.map((m,index)=>({m,index})).filter(x=>x.m.status==='completed'):[{m:ddCurrent(),index:d.current}]);if(!records.length)return;try{const pdf=athlixPdfBuild(scope,records,d);const u=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'})),a=document.createElement('a');a.href=u;const now=new Date(),pad=n=>String(n).padStart(2,'0'),stamp=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+'_'+pad(now.getHours())+'-'+pad(now.getMinutes())+'-'+pad(now.getSeconds());const progress=scope==='series'?'_MATCH_'+(d.current+1)+'_OF_'+d.length+'_COMPLETED_'+records.length:'';a.download='ATHLIX_'+state.title.replace(/[^a-z0-9_-]/gi,'_')+'_'+scope.toUpperCase()+progress+'_'+stamp+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);}catch(error){console.error('PDF export failed',error);alert('The PDF could not be generated. Your match data is still saved.');}}
+function ddDownloadPDF(scope){const d=ddSeries(),records=(scope==='series'?d.matches.map((m,index)=>({m,index})).filter(x=>x.m.status==='completed'):[{m:ddCurrent(),index:d.current}]);if(!records.length)return;try{const pdf=athlixPdfBuild(scope,records,d);const blob=new Blob([pdf],{type:'application/pdf'});const now=new Date(),pad=n=>String(n).padStart(2,'0'),stamp=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+'_'+pad(now.getHours())+'-'+pad(now.getMinutes())+'-'+pad(now.getSeconds());const progress=scope==='series'?'_MATCH_'+(d.current+1)+'_OF_'+d.length+'_COMPLETED_'+records.length:'';const filename='ATHLIX_'+state.title.replace(/[^a-z0-9_-]/gi,'_')+'_'+scope.toUpperCase()+progress+'_'+stamp+'.pdf';athExportPDF(blob,filename);}catch(error){console.error('PDF export failed',error);alert('The PDF could not be generated. Your match data is still saved.');}}
 
-window.addEventListener('pagehide',()=>{try{if(isAdvanced()){const m=ddCurrent();if(m?.live&&!m.live.completed){m.live.paused=true;ddLiveStop();simPersist();}}}catch(e){}});
+// Lifecycle events are best-effort; actions themselves are still saved immediately.
+function athSuspend(){
+  ddLiveStop();
+  try{if(swipePendingFinish)swipePendingFinish();
+    if(swipeDrag){swipeDrag=null;const card=$('sw-card');if(card)card.style.transition='';swipeTint(null);}
+    if(ath30Browse||ath33LoadBlocked||v41Busy||simStorageConflict||!isAdvanced())return;
+    const series=state.cricket.series,m=series?.matches?.[series.current],l=m?.live;
+    if(l&&!l.completed&&!l.paused&&localStorage.getItem(KEY)===simLastStored){l.paused=true;save();}
+  }catch(e){console.warn('Background checkpoint unavailable',e);}
+}
+let athWasHidden=false;
+function athResume(){
+  if(document.hidden||!athWasHidden)return;athWasHidden=false;
+  try{if(localStorage.getItem(KEY)!==simLastStored){simStorageConflict=true;ddLiveStop();if(simActive())simRender();else if(isAdvanced()&&cr()?.swipeDraft&&!store.home)swipeRender('Saved data changed in another tab. Reload before continuing.');return;}
+    if(!ath30Browse&&!v41Busy&&!ath33LoadBlocked&&simActive()&&simData().page==='live-feed')simRender();
+    if(store.recordsPending?.length&&!v41Busy&&!ath33LoadBlocked)v41Schedule();
+  }catch(e){console.warn('Foreground restoration unavailable',e);}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){athWasHidden=true;athSuspend();}else athResume();});
+window.addEventListener('pagehide',()=>{athWasHidden=true;athSuspend();});
+window.addEventListener('pageshow',athResume);
 function simRender(){
  if(!simActive()||simData().page!=='live-feed')athInsightStop();
  const out=$('simulation-stage');if(!simActive()){out.hidden=true;return;}
@@ -7383,14 +7417,14 @@ function swipeAction(d,action,pool,id){const old=swipeSnapshot(d);if(action==='u
 function swipeMode(a){return a?.cricket?.allocationMethod==='swipe'||!!a?.cricket?.swipeDraft;}
 function swipeStart(){if(!isAdvanced()||manageOn||cr().started||cr().swipeDraft||v41Busy||state.entries.length||state.audit.length)return;if(crValidatePool().length){crValidateUI();return;}const title=$('cricket-title').value.trim(),a=$('cricket-name-a').value.trim(),b=$('cricket-name-b').value.trim();if(!title||!a||!b){alert('Provide an auction title and both team names.');return;}const old=JSON.parse(JSON.stringify(state)),oldActivity=JSON.parse(JSON.stringify(store.homeActivity||{}));try{state.title=title.slice(0,55);state.names={a:a.slice(0,35),b:b.slice(0,35)};cr().swipeDraft=swipeInit(cr().pool);Object.assign(ddSeries(),{persistentId:'series:v41:'+v41UUID(),v41Records:1});swipeValidateDraft(state);if(!save())throw Error('Unable to save swipe draft.');}catch(e){Object.assign(state,old);store.homeActivity=oldActivity;alert(e.message);return;}swipeEditing=false;render();}
 function swipeComplete(){const d=cr()?.swipeDraft;if(!d||v41Busy||swipeEditing||!['a','b'].every(t=>swipeLegal(d[t].map(crPoolById))))return;if(!confirm('Lock both allocated squads and continue to Live Simulation?'))return;const old=JSON.parse(JSON.stringify(state)),oldActivity=JSON.parse(JSON.stringify(store.homeActivity||{}));try{Object.assign(cr(),{direct:true,allocationMethod:'swipe',directSquads:{a:d.a.slice(),b:d.b.slice()},started:true,complete:true,awaitingEnd:false,resolution:'resolved',completedAt:Date.now()});delete cr().swipeDraft;simData().view=true;const series=ddSeries();if(!series.persistentId)Object.assign(series,{persistentId:'series:v41:'+v41UUID(),v41Records:1});directValidate(state);if(!save())throw Error('Unable to save locked squads.');}catch(e){Object.assign(state,old);store.homeActivity=oldActivity;swipeRender(e.message);return;}render();$('simulation-stage').scrollIntoView({block:'start'});}
-let swipeEditing=false,swipeBusy=false,swipeOwner=null,swipeDrag=null;
+let swipeEditing=false,swipeBusy=false,swipeOwner=null,swipeDrag=null,swipePendingFinish=null;
 function swipeCommit(action,id){if(!isAdvanced()||!cr().swipeDraft||store.home||v41Busy)return;const d=cr().swipeDraft,old=JSON.parse(JSON.stringify(d)),oldActivity=JSON.parse(JSON.stringify(store.homeActivity||{}));let msg=swipeAction(d,action,cr().pool,id);if(!msg&&!save()){cr().swipeDraft=old;store.homeActivity=oldActivity;msg='Save failed — action not applied.';}swipeRender(msg);}
 function swipeUI(){let root=$('swipe-page');if(root)return root;root=make('section','swipe-page');root.id='swipe-page';root.hidden=true;root.setAttribute('aria-label','Swipe player allocation');root.innerHTML=`<div class="sw-head"><strong>ATHLIX · SWIPE PLAYERS</strong><div><button type="button" id="sw-theme" aria-label="Toggle light or dark mode">☾</button><button type="button" id="sw-home">Home</button></div></div><div class="sw-management"><span id="sw-reviewed"></span><button type="button" id="sw-manage">✎ Edit / Delete</button></div><div class="sw-squads"><div class="sw-team sw-a" id="sw-a"></div><div class="sw-team sw-b" id="sw-b"></div></div><div class="sw-progress"><span id="sw-remaining"></span><span id="sw-skipped"></span></div><div class="sw-card" id="sw-card" aria-label="Swipe player left, right or up"><div class="sw-avatar" aria-hidden="true"><svg viewBox="0 0 64 64" width="34" height="34" fill="currentColor"><circle cx="32" cy="20" r="12"/><path d="M9 57c0-17 10-23 23-23s23 6 23 23Z"/></svg></div><div class="sw-current"><strong id="sw-name"></strong><span id="sw-detail"></span></div><span id="sw-direction"></span></div><div id="sw-warning" role="status" aria-live="polite"></div><div class="sw-actions"><button type="button" id="sw-left"><b>←</b>Player A</button><button type="button" id="sw-up"><b>↑</b>Skip</button><button type="button" id="sw-right"><b>→</b>Player B</button></div><div class="sw-foot"><button type="button" id="sw-undo">↶ Undo</button><button type="button" id="sw-next">Continue →</button></div>`;document.body.append(root);
  $('sw-home').onclick=()=>{if(swipeBusy)return;swipeEditing=false;ddGoHome();};$('sw-theme').onclick=()=>{$('mobile-theme-toggle').click();};$('sw-manage').onclick=()=>{if(swipeBusy)return;swipeEditing=!swipeEditing;swipeRender();};$('sw-undo').onclick=()=>{if(!swipeBusy&&!swipeEditing)swipeCommit('undo');};$('sw-next').onclick=()=>{if(!swipeBusy)swipeComplete();};
  for(const [id,d] of [['sw-left','a'],['sw-right','b'],['sw-up','skip']])$(id).onclick=()=>swipeChoose(d);
  const card=$('sw-card');card.onpointerdown=e=>{if(swipeBusy||swipeEditing||!swipeCurrent(cr().swipeDraft))return;swipeDrag={x:e.clientX,y:e.clientY,id:e.pointerId};card.setPointerCapture(e.pointerId);card.style.transition='none';};card.onpointermove=e=>{if(!swipeDrag||e.pointerId!==swipeDrag.id)return;const x=e.clientX-swipeDrag.x,y=e.clientY-swipeDrag.y,d=Math.abs(x)>Math.abs(y)?(x<0?'a':'b'):y<0?'skip':null;swipeTint(d,Math.min(1,Math.max(Math.abs(x),-y)/65));card.style.transform=`translate(${x*.45}px,${Math.min(0,y)*.4}px) rotate(${x/35}deg)`;};card.onpointerup=e=>{if(!swipeDrag||e.pointerId!==swipeDrag.id)return;const x=e.clientX-swipeDrag.x,y=e.clientY-swipeDrag.y;swipeDrag=null;card.style.transition='';if(y<-35&&-y>Math.abs(x))swipeChoose('skip');else if(Math.abs(x)>35&&Math.abs(x)>=Math.abs(y))swipeChoose(x<0?'a':'b');else swipeTint(null);};card.onpointercancel=()=>{swipeDrag=null;card.style.transition='';swipeTint(null);};return root;}
 function swipeTint(d,amount=1){const card=$('sw-card');if(!card)return;const rgb={a:'65,111,190',b:'217,166,47',skip:'204,73,96'};card.style.setProperty('--gesture',d?`rgba(${rgb[d]},${amount*.27})`:'transparent');$('sw-direction').textContent=d?{a:'← PLAYER A',b:'PLAYER B →',skip:'↑ SKIP'}[d]:'';if(!d)card.style.transform='';}
-function swipeChoose(d){if(swipeBusy||swipeEditing||!cr()?.swipeDraft||store.home)return;const draft=cr().swipeDraft,id=swipeCurrent(draft);if(!id)return;const msg=d==='skip'?'':swipeProblem(draft,d,cr().pool);if(msg){swipeTint(null);$('sw-warning').textContent=(d==='a'?'A: ':'B: ')+msg;$('sw-warning').title=$('sw-warning').textContent;return;}swipeBusy=true;swipeTint(d);$('sw-card').style.transform=d==='a'?'translateX(-45px) rotate(-5deg)':d==='b'?'translateX(45px) rotate(5deg)':'translateY(-28px)';const owner=state.id;setTimeout(()=>{swipeBusy=false;if(state.id===owner&&cr()?.swipeDraft===draft&&swipeCurrent(draft)===id&&!store.home)swipeCommit(d);else swipeTint(null);},160);}
+function swipeChoose(d){if(swipeBusy||swipeEditing||!cr()?.swipeDraft||store.home)return;const draft=cr().swipeDraft,id=swipeCurrent(draft);if(!id)return;const msg=d==='skip'?'':swipeProblem(draft,d,cr().pool);if(msg){swipeTint(null);$('sw-warning').textContent=(d==='a'?'A: ':'B: ')+msg;$('sw-warning').title=$('sw-warning').textContent;return;}swipeBusy=true;swipeTint(d);$('sw-card').style.transform=d==='a'?'translateX(-45px) rotate(-5deg)':d==='b'?'translateX(45px) rotate(5deg)':'translateY(-28px)';const owner=state.id;const finish=()=>{if(swipePendingFinish!==finish)return;swipePendingFinish=null;swipeBusy=false;if(state.id===owner&&cr()?.swipeDraft===draft&&swipeCurrent(draft)===id&&!store.home)swipeCommit(d);else swipeTint(null);};swipePendingFinish=finish;setTimeout(finish,160);}
 function swipeRender(message=''){const d=cr()?.swipeDraft;if(!d)return;const root=swipeUI();if(swipeOwner!==state.id){swipeOwner=state.id;swipeEditing=false;swipeDrag=null;}root.hidden=false;const pool=cr().pool,get=ids=>ids.map(crPoolById);const ready=['a','b'].every(t=>swipeLegal(get(d[t])));for(const t of ['a','b']){const ps=get(d[t]),valid=swipeLegal(ps),c={BAT:ps.filter(p=>p.role==='BAT'||p.role==='WK').length,BOWL:ps.filter(p=>p.role==='BOWL').length,WK:ps.filter(p=>p.role==='WK').length,AR:ps.filter(p=>p.role==='AR').length,IND:ps.filter(p=>p.country==='India').length,OS:ps.filter(p=>p.country!=='India').length},req={BAT:3,BOWL:2,WK:1,AR:0,IND:5,OS:3};const box=$('sw-'+t);box.replaceChildren();box.append(make('h3','',niceName(state,t)),make('div','sw-count',ps.length+'/15'));const track=make('div','sw-track'),bar=make('i');bar.style.width=ps.length/15*100+'%';track.append(bar);box.append(track);const metrics=make('div','sw-metrics');for(const [r,n] of Object.entries(c))metrics.append(make('span',n>=req[r]?'sw-good':'sw-warn',r+' '+n));box.append(metrics);const status=valid?'✓ Compatible XI':!c.WK?'WK required':ps.length<11?'Need '+(11-ps.length)+' more':c.BAT<3?'BAT/WK required':c.BOWL<2?'BOWL required':c.OS<3?'Overseas required':'XI requirements pending';box.append(make('div','sw-valid '+(valid?'sw-good':'sw-warn'),status));const roster=make('div','sw-roster');for(let i=0;i<15;i++){const p=ps[i],row=make('div','sw-row'+(p?'':' sw-empty'));row.append(make('span','sw-num',String(i+1).padStart(2,'0')+'.'),make('span','sw-name',p?.name||'—'));if(p){row.children[1].title=p.name;if(p.country!=='India')row.append(make('span','sw-os','OS'));row.append(make('span','sw-role',p.role));if(swipeEditing){const btn=make('button','sw-delete','×');btn.type='button';btn.setAttribute('aria-label','Delete '+p.name);btn.onclick=()=>{if(swipeBusy)return;if(confirm('Remove '+p.name+' from '+niceName(state,t)+' and return to normal rotation?'))swipeCommit('delete',p.id);};row.append(btn);}}roster.append(row);}box.append(roster);}
  const p=crPoolById(swipeCurrent(d));$('sw-reviewed').textContent=(48-d.normal.length)+'/48 reviewed';$('sw-remaining').textContent='Available: '+(d.normal.length+d.skipped.length);$('sw-skipped').textContent='Skipped: '+d.skipped.length;$('sw-manage').textContent=swipeEditing?'✓ Save Changes':'✎ Edit / Delete';$('sw-card').classList.toggle('sw-recycled',!d.normal.length&&!!p);$('sw-name').textContent=p?.name||'All players allocated';$('sw-detail').textContent=p?[p.country,p.role,p.age?String(p.age)+' yrs':'',p.type].filter(Boolean).join(' · '):'Continue when both squads are compatible';swipeTint(null);$('sw-warning').textContent=message||(swipeEditing?'Select × to remove an allocated player.':ready?'✓ Both squads compatible — continue or keep drafting':'Both squads need a compatible XI.');
  $('sw-warning').title=$('sw-warning').textContent;for(const [id,t] of [['sw-left','a'],['sw-right','b']]){const btn=$(id),problem=p?swipeProblem(d,t,pool):'No available player.';btn.disabled=swipeEditing||!p;btn.classList.toggle('sw-blocked',!!problem);btn.setAttribute('aria-disabled',String(!!problem||swipeEditing));btn.title=problem;} $('sw-up').disabled=swipeEditing||!p;$('sw-undo').disabled=swipeEditing||!d.undo.length;$('sw-next').disabled=swipeEditing||!ready;}
