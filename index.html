@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATHLIX V41.8 · OWN YOUR GAME</title>
+<title>ATHLIX V41.9.2 · OWN YOUR GAME</title>
 <style>
 :root{
   color-scheme: light;
@@ -3812,6 +3812,64 @@ body #modal-layer .v418-saved-dialog .v418-random{--sv-accent:var(--sv-random);-
 body #modal-layer .v418-saved-dialog .dialog-actions{display:flex!important;justify-content:center!important;flex:none;margin:12px 0 0!important;padding:0!important}
 body #modal-layer .v418-saved-dialog #saved-auction-close{width:auto!important;min-width:0!important;min-height:32px!important;padding:7px 26px!important;margin:0!important;border-radius:999px!important;background:var(--nav-back-bg)!important;color:var(--nav-back-ink)!important;border:1px solid var(--nav-back-edge)!important;box-shadow:inset 0 1px #ffffff35!important;font-size:12px!important}
 </style>
+<style id="v419-style">
+/* V41.9.1 — approved scoped refinements */
+#swipe-page .sw-a .sw-metrics .sw-warn{color:var(--blue)!important}
+#swipe-page .sw-a .sw-metrics .sw-good{color:var(--good)!important}
+body.mobile-dark #swipe-page .sw-card{background:linear-gradient(var(--gesture),var(--gesture)),linear-gradient(var(--recycle),var(--recycle)),linear-gradient(120deg,#34483E,#26332D,#39483E);border-color:#617D6C}
+body.mobile-dark #swipe-page .sw-card .sw-avatar{background:#496052;color:#DCE9DF}body.mobile-dark #swipe-page .sw-card .sw-current strong,body.mobile-dark #swipe-page .sw-card .sw-current span{color:#DCE9DF}
+.v419-dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+#ath30-results-page:has(#ath30-results-detail:not([hidden]) .dd-premium-summary) #ath30-results-back{display:none!important}
+
+.hero .top-actions :is(#dd-home-button,#new-auction){height:46px!important;min-height:46px!important;max-height:46px!important;display:inline-flex;align-items:center;justify-content:center;font-size:13px!important;font-weight:800!important;padding-block:0!important;box-sizing:border-box;line-height:1.2!important}
+@media(min-width:761px){
+ body.mobile-dark .hero-shell.glass{background:linear-gradient(114deg,rgba(248,215,114,.62),rgba(225,198,251,.56) 48%,rgba(195,161,238,.35))!important;border-color:rgba(255,255,255,.8)!important;box-shadow:inset 0 1px rgba(255,255,255,.86),0 18px 35px rgba(41,48,92,.14)!important}
+ body.mobile-dark .hero .eyebrow{color:#8053a2!important}body.mobile-dark .hero .title .shine{background:linear-gradient(100deg,#61408e 0%,#8355b2 39%,#956574 70%,#9b701d 100%)!important;background-clip:text!important;-webkit-background-clip:text!important}
+ body.mobile-dark .hero #dd-home-button{--nav-home-bg:linear-gradient(145deg,#ffffff40,transparent),rgba(105,155,220,.30);--nav-home-ink:#284d80;--nav-home-edge:#94b1d7}
+ #simulation-stage .v419-compact-summary{padding:8px!important}
+ #simulation-stage .v419-compact-summary .dd-series-hero{padding:8px 12px!important}
+ #simulation-stage .v419-compact-summary .dd-gold-title{margin:3px 0 0!important;font-size:20px!important}
+ #simulation-stage .v419-compact-summary .dd-series-caption{margin:2px 0 5px!important}
+ #simulation-stage .v419-compact-summary .dd-score-shell{padding:5px 10px!important}
+ #simulation-stage .v419-compact-summary .dd-score-label{margin-bottom:3px!important}
+ #simulation-stage .v419-compact-summary .dd-score-team{gap:1px!important}
+ #simulation-stage .v419-compact-summary .dd-score-number{font-size:27px!important}
+ #simulation-stage .v419-compact-summary .dd-summary-winner{padding:5px!important}
+ #simulation-stage .v419-compact-summary .dd-summary-tabs{padding:3px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ #simulation-stage .v419-compact-summary .dd-summary-tabs button{padding:5px 2px!important;min-height:0!important}
+ #simulation-stage .v419-compact-summary .dd-summary-body{gap:4px!important;padding:4px 0 0!important;margin:0!important}
+ #simulation-stage .v419-compact-summary .dd-match-card{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'head head' 'winner link' 'location link';align-items:center;gap:1px 10px!important;padding:5px 10px!important;margin:0!important}
+ #simulation-stage .v419-compact-summary .dd-match-head{grid-area:head}#simulation-stage .v419-compact-summary .dd-match-winner{grid-area:winner;line-height:1.2!important}#simulation-stage .v419-compact-summary .dd-match-location{grid-area:location;line-height:1.25!important}#simulation-stage .v419-compact-summary .dd-scorecard-link{grid-area:link;align-self:center!important;padding:4px 8px!important;min-height:0!important;white-space:nowrap}
+ #simulation-stage:has(.v419-compact-summary) .athlix-series-pdf-actions{margin-top:5px!important}#simulation-stage:has(.v419-compact-summary) .athlix-series-pdf-actions button{height:36px!important;min-height:36px!important;max-height:36px!important}
+ #dd-home:has(.v419-compact-summary){margin-block:4px!important;padding:7px!important}#ath30-results-page:has(.v419-compact-summary) .ath30-results-head{margin-bottom:5px!important}
+ body.dd-home .wrap:has(.v419-compact-summary){padding-block:6px!important}
+ body #dd-home:has(.v419-compact-summary) .dd-home-footer{margin-top:8px!important;padding:5px 0 2px!important;flex-direction:row!important;justify-content:center!important;flex-wrap:wrap!important;gap:3px 12px!important;font-size:10px!important}
+
+}
+</style>
+
+<style id="v4191-style">
+/* Scope the light-dialog Cancel appearance to this one dialog in both themes. */
+body #modal-layer .dialog.new-setup-dialog .dialog-actions #new-cancel,
+body.mobile-dark #modal-layer .dialog.new-setup-dialog .dialog-actions #new-cancel{
+ background:#DBC5CE!important;border:1px solid #B98A9F!important;color:#803F54!important;text-shadow:none!important;
+}
+/* Matching shared geometry; native jewel glass with simple line icons. */
+body #cricket-setup #cricket-direct-options button{
+ box-sizing:border-box!important;height:var(--allocation-height,44px)!important;min-height:var(--allocation-height,44px)!important;max-height:var(--allocation-height,44px)!important;border-radius:var(--allocation-radius,14px)!important;
+ display:flex!important;align-items:center;justify-content:center;line-height:1.2!important;
+}
+body #cricket-setup #cricket-direct-options button{
+ --jewel:#365c89;--jewel-deep:#284b75;--jewel-rim:#91b7e4;--jewel-icon:#cfebff;
+ gap:6px;padding:0 5px!important;font-size:clamp(10px,2.7vw,13px)!important;font-weight:850!important;
+ color:#fff!important;background:linear-gradient(155deg,#ffffff28,transparent 48%),linear-gradient(135deg,var(--jewel),var(--jewel-deep))!important;
+ border:1px solid var(--jewel-rim)!important;box-shadow:inset 0 1px #ffffff50,inset 0 -1px #ffffff18,0 5px 12px #152e4922!important;text-shadow:none!important;
+}
+body #cricket-setup #cricket-direct-options #cricket-swipe{--jewel:#276651;--jewel-deep:#205440;--jewel-rim:#83c6aa;--jewel-icon:#c4f2db}
+body #cricket-setup #cricket-direct-options button svg{width:18px;height:18px;flex:none;color:var(--jewel-icon)}
+body #cricket-setup #cricket-direct-options button:hover:not(:disabled){filter:brightness(1.08)}
+body #cricket-setup #cricket-direct-options button:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+</style>
 </head>
 <body>
 <div class="floral-wallpaper" aria-hidden="true">
@@ -3842,7 +3900,7 @@ body #modal-layer .v418-saved-dialog #saved-auction-close{width:auto!important;m
 
 <main class="wrap">
   <section id="dd-home" class="dd-home-panel" aria-label="ATHLIX Home">
-   <div class="v416-top"><span>ATHLIX · V41.8</span><div class="v416-switch" role="group" aria-label="Theme"><button type="button" id="v416-light" aria-pressed="true" aria-label="Light mode"><span aria-hidden="true">☀</span><span class="v418-theme-label">Light</span></button><button type="button" id="v416-dark" aria-pressed="false" aria-label="Dark mode"><span aria-hidden="true">☾</span><span class="v418-theme-label">Dark</span></button></div></div>
+   <div class="v416-top"><span>ATHLIX · V41.9.2</span><button id="home-theme-toggle" class="mobile-theme-switch" type="button" aria-pressed="false" aria-label="Enable mobile dark mode">☾ Dark</button></div>
    <div class="dd-home-hero ath3120-hero">
     <svg class="v416-orb" viewBox="0 0 180 180" aria-hidden="true"><defs><radialGradient id="v416-ball" cx=".3" cy=".25" r=".8"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".42" stop-color="#b9b4e7" stop-opacity=".6"/><stop offset=".8" stop-color="#70baa9" stop-opacity=".4"/><stop offset="1" stop-color="#7666b3" stop-opacity=".2"/></radialGradient></defs><circle cx="90" cy="90" r="77" fill="none" stroke="#fff" opacity=".4"/><circle cx="90" cy="90" r="66" fill="url(#v416-ball)" stroke="#fff" stroke-opacity=".7"/><g transform="rotate(-35 90 90)" fill="none" stroke="#fff" stroke-opacity=".7"><path d="M79 25Q48 90 79 155M86 24Q57 90 86 156M94 24Q65 90 94 156M101 25Q73 90 101 155" stroke-width="1.5" stroke-dasharray="5 3"/></g><ellipse cx="90" cy="90" rx="85" ry="30" transform="rotate(-35 90 90)" fill="none" stroke="#fff" opacity=".45"/></svg>
     <h1>ATHLIX</h1><div class="ath3120-kicker">OWN YOUR GAME</div>
@@ -3857,7 +3915,7 @@ body #modal-layer .v418-saved-dialog #saved-auction-close{width:auto!important;m
    <h2 class="ath3120-label">YOUR ROAD TO GLORY</h2><div class="ath3120-road"><div>Auction</div><span>›</span><div>Squad</div><span>›</span><div>Playing XI</div><span>›</span><div>Match</div><span>›</span><div>Champion</div></div>
    <section id="ath30-results-page" hidden aria-label="Series Results"><div class="ath30-results-head"><button type="button" id="ath30-results-back" class="ath30-back v416-home-nav">← Home</button><h2>Series Results</h2></div><div id="ath30-results-filters" class="ath30-filters" role="group" aria-label="Filter series"></div><div id="ath30-results-list"></div><div id="ath30-results-detail" hidden></div></section>
    <section id="v41-page" hidden aria-label="ATHLIX Records"><header class="v41-hero"><div class="v41-top"><button id="v41-back" type="button" class="v416-home-nav">← Home</button><button id="v41-refresh" type="button" hidden>Retry</button></div><div class="v411-heading"><div><h1>ATHLIX Records</h1><p>All-time cricket achievements</p></div></div><div id="v41-count"></div></header><p id="v41-status" class="v41-status" role="status" aria-live="polite"></p><div id="v41-formats" class="v41-tabs" role="group" aria-label="Format"></div><div id="v41-categories" class="v41-tabs" role="group" aria-label="Record category"></div><p id="v41-note"></p><div id="v41-cards"></div><div class="v41-actions"><button id="v41-export" type="button">↓ Export Records</button><button id="v41-merge" type="button">↑ Merge &amp; Update</button><input id="v41-file" type="file" accept=".json,application/json" hidden></div></section>
-   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V41.8</small></footer>
+   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V41.9.2</small></footer>
   </section>
   <section class="hero">
     <div class="hero-shell glass">
@@ -3953,7 +4011,7 @@ body #modal-layer .v418-saved-dialog #saved-auction-close{width:auto!important;m
       <div class="v40-import-tabs" role="group" aria-label="CSV import method"><button id="v40-upload-tab" type="button" aria-pressed="true">Upload CSV</button><button id="v40-paste-tab" type="button" aria-pressed="false">Paste CSV</button></div><label id="v40-upload-area" for="cricket-upload" class="cricket-upload"><span class="cricket-upload-icon">☁</span><strong>Upload Generated CSV</strong><span>48 players · CSV format</span><span>Required: Name, Age, Country, Role, Player Type</span><span>All five columns mandatory</span></label>
       <input type="file" id="cricket-upload" accept=".csv,text/csv" hidden><div id="v40-paste-area" hidden><textarea id="v40-csv" rows="5" aria-label="Paste player CSV" placeholder="player_name,age,country,role,player_type"></textarea><button id="v40-import" type="button" class="cricket-copy">Validate &amp; Import</button></div><div id="v40-csv-status" role="status" hidden></div>
     </div>
-    <div class="cricket-config glass"><h3>Auction configuration</h3><label class="field-label" for="cricket-title">Auction title</label><input id="cricket-title" maxlength="55" class="dialog-input"><div class="cricket-config-two"><div><label class="field-label" for="cricket-name-a">Team 1</label><input id="cricket-name-a" maxlength="35" class="dialog-input"></div><div><label class="field-label" for="cricket-name-b">Team 2</label><input id="cricket-name-b" maxlength="35" class="dialog-input"></div></div><div class="cricket-start-purse"><label for="cricket-setup-budget">Starting purse per team (₹ Cr) · Auction only</label><input id="cricket-setup-budget" type="number" min="11" max="100000" step="1" inputmode="numeric" aria-label="Starting purse per cricket team"></div><h3>Player pool validation</h3><div id="cricket-validation" class="cricket-validation" aria-live="polite"></div><button id="cricket-restore" class="cricket-secondary" type="button">↻ Restore Default Players</button><button id="cricket-start" class="cricket-primary" type="button" disabled>Start Auction</button><div id="cricket-direct-options"><button id="cricket-direct" class="cricket-secondary" type="button" disabled>Random Allocation</button><button id="cricket-swipe" class="cricket-secondary" type="button" disabled>Swipe Players</button></div></div>
+    <div class="cricket-config glass"><h3>Auction configuration</h3><label class="field-label" for="cricket-title">Auction title</label><input id="cricket-title" maxlength="55" class="dialog-input"><div class="cricket-config-two"><div><label class="field-label" for="cricket-name-a">Team 1</label><input id="cricket-name-a" maxlength="35" class="dialog-input"></div><div><label class="field-label" for="cricket-name-b">Team 2</label><input id="cricket-name-b" maxlength="35" class="dialog-input"></div></div><div class="cricket-start-purse"><label for="cricket-setup-budget">Starting purse per team (₹ Cr) · Auction only</label><input id="cricket-setup-budget" type="number" min="11" max="100000" step="1" inputmode="numeric" aria-label="Starting purse per cricket team"></div><h3>Player pool validation</h3><div id="cricket-validation" class="cricket-validation" aria-live="polite"></div><button id="cricket-restore" class="cricket-secondary" type="button">↻ Restore Default Players</button><button id="cricket-start" class="cricket-primary" type="button" disabled>Start Auction</button><div id="cricket-direct-options"><button id="cricket-direct" class="cricket-secondary" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-4c1-2 2-4 4-4h3m-4-4 4 4-4 4"/></svg><span>Random Allocation</span></button><button id="cricket-swipe" class="cricket-secondary" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18m-4-4 4 4-4 4M21 16H3m4-4-4 4 4 4"/></svg><span>Swipe Players</span></button></div></div>
   </div>
   <div class="cricket-pool-box glass"><div class="cricket-pool-head"><h3>Manage player pool</h3><div class="cricket-pool-tools"><input id="cricket-search" type="search" placeholder="Search a player or country" aria-label="Search player pool"><select id="cricket-role-filter" aria-label="Filter role"><option value="">All roles</option><option>BAT</option><option>WK</option><option>AR</option><option>BOWL</option></select><button id="cricket-add-player" type="button" class="cricket-secondary">＋ Add Player</button></div></div><div class="cricket-pool-scroll"><table class="cricket-pool-table"><thead><tr><th>#</th><th>Player name</th><th>Age</th><th>Country</th><th>Role</th><th>Player type</th><th></th></tr></thead><tbody id="cricket-pool-rows"></tbody></table></div></div>
 </section>
@@ -4242,7 +4300,7 @@ function ath33Malformed(a){const d=ath33Series(a);if(!d||d.synthetic)return fals
 function ath33Catalogue(s){const map=new Map(),conflicts=new Map();for(const a of ath33Rows(s)){if(ath33Placeholder(a))continue;const base=ath33Key(a);if(!conflicts.has(base))conflicts.set(base,ath33Conflicting(s,base));const k=conflicts.get(base)?base+':conflict:'+a.id:base,old=map.get(k);if(!old||Number(ath33Complete(a))>Number(ath33Complete(old))||(ath33Complete(a)===ath33Complete(old)&&ath33Done(a).length>ath33Done(old).length)||(!ath33Tossed(old)&&ath33Tossed(a)))map.set(k,a);}return [...map.values()];}
 function ath33Counters(s){const a=ath33Catalogue(s);return [a.filter(x=>!x.cricket?.direct&&!x.cricket?.swipeDraft).length,a.reduce((n,x)=>n+ath33Done(x).length,0),a.filter(ath33Complete).length];}
 function ath33Snapshot(a){const b=JSON.parse(JSON.stringify(a));b.entries=[];b.audit=[];b.nextNumber=1;b.cricket.series.complete=true;b.cricket.series.locked=true;b.cricket={...(a.cricket.direct?{direct:true,...(swipeMode(a)?{allocationMethod:"swipe"}:{})}:{}),pool:[],started:true,complete:true,series:b.cricket.series,simulation:b.cricket.simulation};return b;}
-function ath33Normalize(n){if(!n.auctions.length)n.auctions=[{...fresh(uid(),'Auction 1'),autoPlaceholder:true}];if(!n.auctions.some(a=>a.id===n.activeId))n.activeId=n.auctions[0].id;return n;}
+function ath33Normalize(n){const placeholder=n.auctions.find(ath33Placeholder);n.auctions=n.auctions.filter(a=>!ath33Placeholder(a));if(!n.auctions.length){n.auctions=[placeholder||{...fresh(uid(),'Auction 1'),autoPlaceholder:true}];n.home=true;}if(!n.auctions.some(a=>a.id===n.activeId))n.activeId=n.auctions[0].id;return n;}
 function ath33PlanAuction(s,id){const a=s.auctions.find(x=>x.id===id);if(!a||ath33Malformed(a)||ath33Conflicting(s,ath33Key(a)))return null;const n=JSON.parse(JSON.stringify(s));n.retained=n.retained||[];if(ath33Complete(a)&&!n.retained.some(x=>ath33Key(x)===ath33Key(a)))n.retained.push(ath33Snapshot(a));n.auctions=n.auctions.filter(x=>x.id!==id);return ath33Normalize(n);}
 function ath33PlanResult(s,k,ack){if(ack!==true||ath33Conflicting(s,k)||ath33Rows(s).some(a=>ath33Key(a)===k&&ath33Malformed(a))||!ath33Catalogue(s).some(a=>ath33Key(a)===k&&ath33Complete(a)))return null;const n=JSON.parse(JSON.stringify(s));n.auctions=n.auctions.filter(a=>ath33Key(a)!==k);n.retained=(n.retained||[]).filter(a=>ath33Key(a)!==k);return ath33Normalize(n);}
 function ath33ValidateStorage(raw){if(raw?.venueHistory!==undefined&&!Array.isArray(raw.venueHistory))throw Error("Invalid venue history.");if(!ath33Obj(raw)||!Array.isArray(raw.auctions)||!raw.auctions.length||(raw.retained!==undefined&&!Array.isArray(raw.retained)))throw Error('Invalid Results storage.');const ids=new Set();for(const a of raw.auctions){if(!ath33Obj(a)||typeof a.id!=='string'||!a.id||ids.has(a.id)||!Array.isArray(a.entries)||!a.entries.every(ath33Obj)||!Array.isArray(a.audit??[])||!(a.audit??[]).every(ath33Obj))throw Error('Invalid auction record.');ids.add(a.id);}for(const a of raw.retained||[]){if(!ath33Obj(a)||!ath33Complete(a)||ath33Malformed(a)||!Array.isArray(a.entries)||!a.entries.every(ath33Obj)||!Array.isArray(a.audit)||!a.audit.every(ath33Obj))throw Error('Invalid retained result.');}}
@@ -4432,6 +4490,7 @@ try{const raw=JSON.parse(localStorage.getItem(KEY));if(raw){ath33ValidateStorage
   let old=null;try{old=JSON.parse(localStorage.getItem(LEGACY_KEY));}catch{}
   store={activeId:'auction-1',home:true,retained:[],auctions:[cleanAuction({id:'auction-1',title:'Auction 1',...(!old?.names?{autoPlaceholder:true}:{}),...(old&&old.names?old:{})})]};
 }
+store=ath33Normalize(store);
 let state=store.auctions.find(a=>a.id===store.activeId)||store.auctions[0];
 let hoveredTeam=null,manageOn=false,modalCallback=null;
 const cards={a:document.querySelector('.card.a'),b:document.querySelector('.card.b')};
@@ -4469,7 +4528,7 @@ function syncCompletionLock(){
   }
 }
 function suggestions(){const cricket=$('cricketer-suggestions');$('purchase').setAttribute('list',state.mode==='cricket'?'cricketer-suggestions':'footballer-suggestions');$('purchase-label').textContent=(state.mode==='cricket'?'Cricketer':'Footballer')+' / player bought';$('purchase').placeholder=state.mode==='cricket'?'Start typing Kohli, Dhoni, Bumrah…':'Start typing Messi, Ronaldo, Kane…';$('mode-chip').textContent=state.mode==='cricket'?'🏏 Cricket':'⚽ Football';$('current-budget-note').textContent='Starting budget: '+usd(state.budget)+' per team';}
-function renderTabs(){const area=$('auction-switcher');area.replaceChildren();for(const a of store.auctions){const b=make('button','auction-tab'+(a.id===store.activeId?' active':''),a.title+(swipeMode(a)?' · Swipe':a.cricket?.direct?' · Random':''));b.type='button';b.setAttribute('aria-pressed',String(a.id===store.activeId));b.onclick=()=>{if(a.id===store.activeId)return;store.activeId=a.id;state=a;manageOn=false;hoveredTeam=null;clearEntry();save();render();syncHover();};area.append(b);}}
+function renderTabs(){const area=$('auction-switcher');area.replaceChildren();for(const a of store.auctions.filter(a=>!ath33Placeholder(a))){const b=make('button','auction-tab'+(a.id===store.activeId?' active':''),a.title+(swipeMode(a)?' · Swipe':a.cricket?.direct?' · Random':''));b.type='button';b.setAttribute('aria-pressed',String(a.id===store.activeId));b.onclick=()=>{if(a.id===store.activeId)return;store.activeId=a.id;state=a;manageOn=false;hoveredTeam=null;clearEntry();save();render();syncHover();};area.append(b);}}
 function render(){ddHomeApply();renderTabs();suggestions();syncEditLock();$('manage-toggle').setAttribute('aria-pressed',String(manageOn));$('manage-toggle').classList.toggle('chosen',manageOn);$('manage-toggle').textContent=manageOn?'✔ Save Changes':'✎ Edit / Delete Signing';
   for(const p of ['a','b']){
     const list=teamEntries(p),total=spent(p),remain=state.budget-total,best=list.reduce((m,e)=>!m||e.cents>m.cents?e:m,null);
@@ -4656,7 +4715,7 @@ function showAudit(){
 }
 
 function startNewAuction(){
- const next=Math.max(0,...store.auctions.map(a=>Number(a.title.match(/^Auction (\d+)$/)?.[1]||0)))+1;
+ const next=Math.max(0,...store.auctions.filter(a=>!ath33Placeholder(a)).map(a=>Number(a.title.match(/^Auction (\d+)$/)?.[1]||0)))+1;
  showDialog('Create New Auction',`<div class="new-setup-step">Step 1 · Choose auction mode</div>
  <div class="new-mode-tiles" role="radiogroup" aria-label="Auction mode">
   <label class="new-mode-tile"><input type="radio" name="new-mode" value="football"><span class="new-mode-emoji">⚽</span><strong>Football</strong><small>Default $700</small></label>
@@ -4693,17 +4752,17 @@ function startNewAuction(){
    let auction=fresh(uid(),name,units,mode);auction.names={a:teamA.slice(0,35),b:teamB.slice(0,35)};
    if(file){try{const data=JSON.parse(await file.text());if(data.fullAthlix)throw Error('Use Restore Full Backup on Home for this file.');const source=Array.isArray(data.auctions)?data.auctions.find(a=>a.id===data.activeId)||data.auctions[0]:data;if(!source||!source.names||!Array.isArray(source.entries))throw Error('File does not contain auction data.');v402ImportCheck(cleanAuction(source),ath33Rows(store));auction=v41ResetImported(cleanAuction({...source,id:auction.id,title:(typeof source.title==='string'&&source.title.trim()?source.title:name)}));await v41CheckImported(auction);}catch(err){modalError('Import failed: '+err.message);return;}}
    if(mode==='cricket'&&!file){auction.cricket=freshCricket();}
-   store.auctions.push(auction);state=auction;store.activeId=auction.id;store.home=false;hoveredTeam=null;manageOn=false;save();clearEntry();render();syncHover();closeDialog();
+   store.auctions=store.auctions.filter(a=>!ath33Placeholder(a));store.auctions.push(auction);state=auction;store.activeId=auction.id;store.home=false;hoveredTeam=null;manageOn=false;save();clearEntry();render();syncHover();closeDialog();
  };
 }
 
 function v402ImportCheck(a,rows){if(ath33Malformed(a))throw Error('Series data is inconsistent.');const k=ath33Key(a),matches=rows.filter(x=>ath33Key(x)===k);if(matches.some(x=>ath33Conflict(x,a)))throw Error('Conflicting historical scorecards or awards. Existing records were preserved.');if(matches.some(x=>!ath33Complete(x)||!ath33Complete(a)))throw Error('This series already exists. Resume the existing auction instead.');}
 function v402MergeFull(incoming){const next=JSON.parse(JSON.stringify(store));const existing=()=>ath33Rows(next);for(const a of incoming.auctions){if(ath33Placeholder(a))continue;const matches=existing().filter(x=>ath33Key(x)===ath33Key(a));if(matches.some(x=>ath33Conflict(x,a)))throw Error('Conflicting historical records: '+a.title);if(matches.length){if(matches.some(x=>!ath33Complete(x)||!ath33Complete(a)))throw Error('Existing active series: '+a.title+'. Delete the existing copy before restoring its backup.');continue;}const copy={...a,id:uid()};next.auctions.push(copy);next.activeId=copy.id;}for(const a of incoming.retained||[]){const matches=existing().filter(x=>ath33Key(x)===ath33Key(a));if(matches.some(x=>ath33Conflict(x,a)))throw Error('Conflicting retained result: '+a.title);if(matches.some(x=>!ath33Complete(x)))throw Error('Existing active series: '+a.title);if(!matches.length)next.retained.push(a);}
- const history=new Map((next.venueHistory||[]).map(g=>[ath34GroupKey(g),g]));for(const g of incoming.venueHistory||[]){if(!ath34GroupValid(g))throw Error('Invalid venue history in full backup.');const k=ath34GroupKey(g),prev=history.get(k);if(prev&&(prev.venue!==g.venue||prev.format!==g.format||prev.limit!==g.limit||prev.rows.slice(0,Math.min(prev.rows.length,g.rows.length)).some((r,i)=>JSON.stringify(r)!==JSON.stringify(g.rows[i]))))throw Error('Conflicting venue history.');if(!prev||g.rows.length>prev.rows.length)history.set(k,g);}next.venueHistory=[...history.values()];const best=next.v40VenueBest||{};for(const [k,v] of Object.entries(incoming.v40VenueBest||{})){if(!Number.isSafeInteger(v?.runs)||v.runs<0||!Array.isArray(v.players)||!v.players.every(p=>typeof p.name==='string'&&typeof p.notOut==='boolean'))throw Error('Invalid venue best record.');if(!best[k]||v.runs>best[k].runs)best[k]=v;else if(v.runs===best[k].runs){for(const p of v.players){const old=best[k].players.find(q=>q.name===p.name);if(old)old.notOut=old.notOut||p.notOut;else best[k].players.push(p);}}}next.v40VenueBest=best;next.home=true;return next;}
+ const history=new Map((next.venueHistory||[]).map(g=>[ath34GroupKey(g),g]));for(const g of incoming.venueHistory||[]){if(!ath34GroupValid(g))throw Error('Invalid venue history in full backup.');const k=ath34GroupKey(g),prev=history.get(k);if(prev&&(prev.venue!==g.venue||prev.format!==g.format||prev.limit!==g.limit||prev.rows.slice(0,Math.min(prev.rows.length,g.rows.length)).some((r,i)=>JSON.stringify(r)!==JSON.stringify(g.rows[i]))))throw Error('Conflicting venue history.');if(!prev||g.rows.length>prev.rows.length)history.set(k,g);}next.venueHistory=[...history.values()];const best=next.v40VenueBest||{};for(const [k,v] of Object.entries(incoming.v40VenueBest||{})){if(!Number.isSafeInteger(v?.runs)||v.runs<0||!Array.isArray(v.players)||!v.players.every(p=>typeof p.name==='string'&&typeof p.notOut==='boolean'))throw Error('Invalid venue best record.');if(!best[k]||v.runs>best[k].runs)best[k]=v;else if(v.runs===best[k].runs){for(const p of v.players){const old=best[k].players.find(q=>q.name===p.name);if(old)old.notOut=old.notOut||p.notOut;else best[k].players.push(p);}}}next.v40VenueBest=best;next.home=true;return ath33Normalize(next);}
 function v402ExportFull(){return v41FullExport();}
 async function importAll(file){
  if(!file)return;try{const raw=JSON.parse(await file.text()),incoming=cleanStore(raw);if(raw.fullAthlix===true){if(!confirm('Restore full ATHLIX backup? Existing history will be retained; conflicting active series will be rejected.'))return;await v41RestoreFull(raw,incoming);return;}
- const rows=ath33Rows(store),restored=[];for(const a of incoming.auctions){v402ImportCheck(a,[...rows,...restored]);await v41CheckImported(a);restored.push(v41ResetImported({...a,id:uid()}));}if(!confirm('Import '+restored.length+' auction(s)? Existing auctions will be kept.'))return;store.auctions.push(...restored);state=restored[0];store.activeId=state.id;store.home=false;hoveredTeam=null;manageOn=false;save();clearEntry();render();syncHover();}catch(err){alert('Import failed: '+err.message);}
+ const rows=ath33Rows(store),restored=[];for(const a of incoming.auctions){if(ath33Placeholder(a))continue;v402ImportCheck(a,[...rows,...restored]);await v41CheckImported(a);restored.push(v41ResetImported({...a,id:uid()}));}if(!confirm('Import '+restored.length+' auction(s)? Existing auctions will be kept.'))return;if(!restored.length)return;store.auctions=store.auctions.filter(a=>!ath33Placeholder(a));store.auctions.push(...restored);state=restored[0];store.activeId=state.id;store.home=false;hoveredTeam=null;manageOn=false;save();clearEntry();render();syncHover();}catch(err){alert('Import failed: '+err.message);}
 }
 function deleteAuction(){const title=state.title;
   promptAction('Delete Auction','This removes '+crEscape(title)+' and its edit/delete history. '+(ath33Complete(state)?'Completed series results and historical counters will be retained.':'Any incomplete series progress will be removed.')+' Other auctions will stay intact.',()=>{
@@ -7011,7 +7070,7 @@ function ath30ExitResultDetail(){if(!ath30Browse)return;const ctx=ath30Browse,st
 
 function ddHomeApply(){document.body.classList.toggle('dd-home',!!store.home);if(store.home)ath3120Home();swipeApply();}
 function ath3120Home(){
- const auctions=store.auctions||[],series=a=>a.cricket?.series,done=a=>(series(a)?.matches||[]).filter(m=>m.status==='completed'&&!m.devSample).length;
+ const auctions=(store.auctions||[]).filter(a=>!ath33Placeholder(a)),series=a=>a.cricket?.series,done=a=>(series(a)?.matches||[]).filter(m=>m.status==='completed'&&!m.devSample).length;
  const totals=ath33Counters(store);$('ath3120-auctions').textContent=totals[0];$('ath3120-matches').textContent=totals[1];$('ath3120-series').textContent=totals[2];
  const active=auctions.filter(a=>!ath33Complete(a)&&!series(a)?.complete&&(a.cricket?!a.cricket.complete||!series(a)?.complete:true)).sort((a,b)=>(store.homeActivity?.[b.id]||0)-(store.homeActivity?.[a.id]||0)||(a.id===store.activeId?-1:b.id===store.activeId?1:0));
  const cards=$('ath3120-cards');cards.replaceChildren();$('ath3120-continue').hidden=!active.length;$('ath3120-count').textContent=active.length+' active';$('ath3120-swipe').hidden=active.length<2;cards.classList.toggle('single',active.length===1);
@@ -7304,7 +7363,7 @@ function ath28Starline(matches){
 function ath28RenderStarline(box,done){const grid=simEl('div','ath28-starline');for(const cat of ath28Starline(done)){const card=simEl('div','ath28-star-card');card.append(simEl('h3','',cat.label));if(!cat.rows.length)card.append(simEl('small','ath28-star-empty','No records yet'));cat.rows.forEach((p,i)=>{const row=simEl('div','ath28-star-row'),name=simEl('div','ath28-star-name'),bar=simEl('div','ath28-star-track'),fill=simEl('span');fill.style.width=(100*p.value/cat.rows[0].value)+'%';fill.style.background=cat.color;bar.append(fill);name.append(simEl('span','',p.name),bar);const value=simEl('div','ath28-star-value');value.append(simEl('strong','',p.display));if(p.innings)value.append(simEl('small','',p.innings+' Inn'));row.append(simEl('span','ath28-star-rank',String(i+1)),name,value);card.append(row);});grid.append(card);}box.append(grid);}
 function ddRenderSummary(root){
  const d=ddSeries(),done=d.matches.filter(m=>m.status==='completed'),wins=ddSeriesWins(d);
- const holder=simEl('div','dd-premium-summary');holder.append(ddScoreHero(d,d.complete));
+ const holder=simEl('div','dd-premium-summary');if(ddScoreTab==='matches'&&d.length<=5)holder.classList.add('v419-compact-summary');holder.append(ddScoreHero(d,d.complete));
  if(d.complete){const title=wins.a===wins.b?'Series Drawn':'🏆 '+niceName(state,wins.a>wins.b?'a':'b')+' · Champions';holder.append(simEl('div','dd-summary-winner',title));}
  const tabs=simEl('div','dd-summary-tabs');for(const [key,label] of [['matches','Matches'],['awards','Awards'],['batting','Batting'],['bowling','Bowling'],['starline','Starline']])tabs.append(ddMiniButton(label,()=>{ddScoreTab=key;simRender();},'dd-small-button'+(ddScoreTab===key?' chosen':'')));
  holder.append(tabs);const box=simEl('div','dd-summary-body');if(ddScoreTab!=='matches'){holder.classList.add('ath28-records');box.classList.add('ath28-record-body');}
@@ -7553,10 +7612,12 @@ function swipeUI(){let root=$('swipe-page');if(root)return root;root=make('secti
  const card=$('sw-card');card.onpointerdown=e=>{if(swipeBusy||swipeEditing||!swipeCurrent(cr().swipeDraft))return;swipeDrag={x:e.clientX,y:e.clientY,id:e.pointerId};card.setPointerCapture(e.pointerId);card.style.transition='none';};card.onpointermove=e=>{if(!swipeDrag||e.pointerId!==swipeDrag.id)return;const x=e.clientX-swipeDrag.x,y=e.clientY-swipeDrag.y,d=Math.abs(x)>Math.abs(y)?(x<0?'a':'b'):null;swipeTint(d,Math.min(1,Math.abs(x)/65));if(d)card.style.transform=`translateX(${x*.45}px) rotate(${x/35}deg)`;};card.onpointerup=e=>{if(!swipeDrag||e.pointerId!==swipeDrag.id)return;const x=e.clientX-swipeDrag.x,y=e.clientY-swipeDrag.y;swipeDrag=null;card.style.transition='';if(Math.abs(x)>35&&Math.abs(x)>Math.abs(y))swipeChoose(x<0?'a':'b');else swipeTint(null);};card.onpointercancel=()=>{swipeDrag=null;card.style.transition='';swipeTint(null);};return root;}
 function swipeTint(d,amount=1){const card=$('sw-card');if(!card)return;const dark=document.body.classList.contains('mobile-dark'),strength=Math.max(0,Math.min(1,amount));const rgb={a:dark?'47,100,174':'65,111,190',b:'217,166,47',skip:'204,73,96'};const sapphire=dark&&d==='a';card.style.setProperty('--gesture',d?`rgba(${rgb[d]},${strength*(sapphire?.65:dark?.27:.35)})`:'transparent');card.style.borderColor=sapphire?`rgba(114,159,232,${strength})`:'';const direction=$('sw-direction');direction.textContent=d?{a:'← PLAYER A',b:'PLAYER B →',skip:'↑ SKIP'}[d]:'';direction.style.color=sapphire?'#D3E6FF':'';if(!d)card.style.transform='';}
 function swipeChoose(d){if(swipeBusy||swipeEditing||!cr()?.swipeDraft||store.home||!['a','b','skip'].includes(d))return;const draft=cr().swipeDraft,id=swipeCurrent(draft);if(!id)return;const msg=d==='skip'?'':swipeProblem(draft,d,cr().pool);if(msg){swipeTint(null);$('sw-warning').textContent=(d==='a'?'A: ':'B: ')+msg;$('sw-warning').title=$('sw-warning').textContent;return;}
- swipeBusy=true;swipeDrag=null;const card=$('sw-card'),root=$('swipe-page'),owner=state.id;card.style.transition='';swipeTint(d);const dx=d==='a'?-45:d==='b'?45:0,dy=d==='skip'?-28:0;card.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/9}deg)`;let timer=null,breakTimer=null,layer=null;
- const finish=()=>{if(swipePendingFinish!==finish)return;swipePendingFinish=null;clearTimeout(timer);clearTimeout(breakTimer);layer?.remove();card.style.opacity='';card.style.transform='';swipeBusy=false;if(state.id===owner&&cr()?.swipeDraft===draft&&swipeCurrent(draft)===id&&!store.home){swipeCommit(d);if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&card.animate)card.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:150,easing:'ease-out'});}else swipeTint(null);};swipePendingFinish=finish;
+ swipeBusy=true;swipeDrag=null;const card=$('sw-card'),owner=state.id;card.style.transition='';swipeTint(d);let timer=null,raf=0,canvas=null,fade=null;
+ const finish=()=>{if(swipePendingFinish!==finish)return;swipePendingFinish=null;clearTimeout(timer);cancelAnimationFrame(raf);canvas?.remove();fade?.cancel();card.style.opacity='';card.style.transform='';swipeBusy=false;if(state.id===owner&&cr()?.swipeDraft===draft&&swipeCurrent(draft)===id&&!store.home){swipeCommit(d);if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&card.animate)card.animate([{opacity:.25,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:70,easing:'ease-out'});}else swipeTint(null);};swipePendingFinish=finish;
  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!card.animate){finish();return;}
- breakTimer=setTimeout(()=>{if(swipePendingFinish!==finish)return;try{const r=card.getBoundingClientRect(),p=root.getBoundingClientRect(),dark=document.body.classList.contains('mobile-dark'),color=d==='a'?(dark?'#2B5489':'#CDDDF5'):d==='b'?(dark?'#69572e':'#F2E4B9'):(dark?'#71384d':'#F1CDD4'),edge=d==='a'?'#729FE8':d==='b'?'#D8BE77':'#D89BA9';layer=make('div','sw-break-layer');layer.setAttribute('aria-hidden','true');root.append(layer);card.style.opacity='0';for(let i=0;i<15;i++){const col=i%5,row=Math.floor(i/5),piece=make('div','sw-fragment');Object.assign(piece.style,{left:(r.left-p.left+col*r.width/5)+'px',top:(r.top-p.top+row*r.height/3)+'px',width:(r.width/5)+'px',height:(r.height/3)+'px',background:`linear-gradient(145deg,${edge},${color})`,clipPath:i%2?'polygon(0 0,100% 12%,78% 100%,8% 82%)':'polygon(12% 0,100% 0,92% 80%,0 100%)'});layer.append(piece);piece.animate([{opacity:.9,transform:'translate(0,0) rotate(0deg)'},{opacity:0,transform:`translate(${dx*2+(col-2)*18}px,${dy*2+(row-1)*22-12}px) rotate(${(i-7)*12}deg) scale(.55)`}],{duration:330,easing:'ease-out',fill:'forwards'});}}catch(e){finish();}},160);timer=setTimeout(finish,500);
+ timer=setTimeout(finish,230);
+ try{const r=card.getBoundingClientRect(),target=(d==='skip'?$('sw-up'):$('sw-'+d)).getBoundingClientRect(),tx=target.left+target.width/2,ty=d==='skip'?r.top-80:target.bottom-12,dx=d==='a'?-1:d==='b'?1:0;canvas=document.createElement('canvas');canvas.className='v419-dust';canvas.setAttribute('aria-hidden','true');document.body.append(canvas);const scale=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.ceil(innerWidth*scale);canvas.height=Math.ceil(innerHeight*scale);const ctx=canvas.getContext('2d');if(!ctx){finish();return;}ctx.scale(scale,scale);const colors=d==='a'?['#70B5FF','#C5E9FF','#3B83E9']:d==='b'?['#E1B75C','#FFF1BD','#BD9039']:['#F47799','#FFD2DC','#D14367'];const particles=Array.from({length:100},(_,i)=>({x:r.left+r.width*(i%20+.5)/20,y:r.top+r.height*(Math.floor(i/20)+.5)/5,j:(Math.random()-.5)*60,k:(Math.random()-.5)*35,z:.6+Math.random()*1.8,c:colors[i%3],delay:Math.random()*.17}));const start=performance.now();fade=card.animate([{opacity:1},{opacity:.8,offset:.17},{opacity:0}],{duration:160,fill:'forwards',easing:'ease-in'});const draw=now=>{if(swipePendingFinish!==finish)return;const t=Math.min(1,(now-start)/220);ctx.clearRect(0,0,innerWidth,innerHeight);for(const p of particles){const q=Math.max(0,Math.min(1,(t-p.delay)/(1-p.delay))),e=q*q*(3-2*q);const x=p.x+(tx-p.x)*e+Math.sin(q*Math.PI)*(p.j+dx*35),y=p.y+(ty-p.y)*e+Math.sin(q*Math.PI)*p.k;ctx.globalAlpha=Math.sin(Math.PI*Math.min(1,q+.12))*.9;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(x,y,p.z*(1-.55*q),0,Math.PI*2);ctx.fill();}if(t<1)raf=requestAnimationFrame(draw);};raf=requestAnimationFrame(draw);}catch(e){finish();}
+
 }
 function swipeRender(message=''){const d=cr()?.swipeDraft;if(!d)return;const root=swipeUI();if(swipeOwner!==state.id){swipeOwner=state.id;swipeEditing=false;swipeDrag=null;}root.hidden=false;const pool=cr().pool,get=ids=>ids.map(crPoolById);const ready=['a','b'].every(t=>swipeLegal(get(d[t])));for(const t of ['a','b']){const ps=get(d[t]),valid=swipeLegal(ps),c={BAT:ps.filter(p=>p.role==='BAT').length,BOWL:ps.filter(p=>p.role==='BOWL').length,WK:ps.filter(p=>p.role==='WK').length,AR:ps.filter(p=>p.role==='AR').length,IND:ps.filter(p=>p.country==='India').length,OS:ps.filter(p=>p.country!=='India').length},req={BAT:3,BOWL:3,WK:1,AR:1,IND:5,OS:3};const box=$('sw-'+t);box.replaceChildren();box.append(make('h3','',niceName(state,t)),make('div','sw-count',ps.length+'/15'));const track=make('div','sw-track'),bar=make('i');bar.style.width=ps.length/15*100+'%';track.append(bar);box.append(track);const metrics=make('div','sw-metrics');for(const [r,n] of Object.entries(c))metrics.append(make('span',n>=req[r]?'sw-good':'sw-warn',r+' '+n));box.append(metrics);const status=valid?'✓ Compatible XI':!c.WK?'WK required':ps.length<11?'Need '+(11-ps.length)+' more':c.BAT<3?'BAT required':c.BOWL<3?'BOWL required':c.AR<1?'AR required':c.IND<5?'Indian players required':c.OS<3?'Overseas required':'Squad requirements pending';box.append(make('div','sw-valid '+(valid?'sw-good':'sw-warn'),status));const roster=make('div','sw-roster');for(let i=0;i<15;i++){const p=ps[i],row=make('div','sw-row'+(p?'':' sw-empty'));row.append(make('span','sw-num',String(i+1).padStart(2,'0')+'.'),make('span','sw-name',p?.name||'—'));if(p){row.children[1].title=p.name;if(p.country!=='India')row.append(make('span','sw-os','OS'));row.append(make('span','sw-role',p.role));if(swipeEditing){const btn=make('button','sw-delete','×');btn.type='button';btn.setAttribute('aria-label','Delete '+p.name);btn.onclick=()=>{if(swipeBusy)return;if(confirm('Remove '+p.name+' from '+niceName(state,t)+' and return to normal rotation?'))swipeCommit('delete',p.id);};row.append(btn);}}roster.append(row);}box.append(roster);}
  const p=crPoolById(swipeCurrent(d));$('sw-reviewed').textContent=(48-d.normal.length)+'/48 reviewed';$('sw-remaining').textContent='Available: '+(d.normal.length+d.skipped.length);$('sw-skipped').textContent='Skipped: '+d.skipped.length;$('sw-manage').textContent=swipeEditing?'✓ Save Changes':'Delete';$('sw-card').classList.toggle('sw-recycled',!d.normal.length&&!!p);$('sw-name').textContent=p?.name||'All players allocated';$('sw-detail').textContent=p?[p.country,p.role,p.age?String(p.age)+' yrs':'',p.type].filter(Boolean).join(' · '):'Continue when both squads are compatible';swipeTint(null);$('sw-warning').textContent=message||(swipeEditing?'Select × to remove an allocated player.':ready?'✓ Both squads compatible — continue or keep drafting':!swipeJoint(get(d.a),get(d.b),get([...d.normal,...d.skipped]))?'Delete or undo to restore squad compatibility.':'Both squads need a compatible XI.');
@@ -7678,34 +7739,43 @@ $('dd-home-button').onclick=ddGoHome;
 $('dd-create').onclick=()=>{startNewAuction();};
 $('dd-results').onclick=ath30ShowResults;
 $('ath30-results-back').onclick=ath30CloseResults;
-$('dd-existing').onclick=()=>{showDialog('Existing Auctions','<p class="v418-saved-count"></p><div id="saved-auction-list" class="saved-auction-list"></div><div class="dialog-actions"><button id="saved-auction-close">Cancel</button></div>',()=>{});$('saved-auction-close').onclick=closeDialog;const list=$('saved-auction-list');document.querySelector('.v418-saved-count').textContent=store.auctions.length+' saved auction'+(store.auctions.length===1?'':'s');if(!store.auctions.length)list.append(make('p','v418-saved-empty','No saved auctions yet.'));for(const a of store.auctions){const c=a.cricket;const b=make('button','saved-auction-choice');b.type='button';const swipe=swipeMode(a),random=!swipe&&!!c?.direct;const kind=swipe?'Swipe Players':random?'Random Allocation':a.mode==='cricket'?'Normal Auction':'Football Auction';b.classList.add(swipe?'v418-swipe':random?'v418-random':'v418-normal');const info=make('span','v418-saved-info');info.append(make('strong','',a.title),make('small','v418-saved-type',kind));const meta=make('span','v418-saved-meta');const completed=!!c?.series?.complete||ath33Complete(a);const status=completed?'Series completed':c?.swipeDraft?'Allocation in progress':c?.series?.format?'Series in progress':c?.complete?'Squad ready':'Auction in progress';meta.append(make('span',completed?'v418-saved-status complete':'v418-saved-status',status));const activity=Number(store.homeActivity?.[a.id]||0);if(activity>0&&Number.isFinite(activity)&&!isNaN(new Date(activity).getTime()))meta.append(make('small','v418-saved-date',new Date(activity).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})));else if(c?.swipeDraft)meta.append(make('small','v418-saved-date',c.swipeDraft.a.length+'/'+c.swipeDraft.b.length+' allocated'));const arrow=make('span','v418-saved-arrow','›');arrow.setAttribute('aria-hidden','true');b.append(make('span','v418-saved-strip'),info,meta,arrow);b.onclick=()=>{if(v41Busy)return;const previous=state,previousId=store.activeId,previousHome=store.home,activity=JSON.parse(JSON.stringify(store.homeActivity||{}));ddLiveStop();athInsightStop();ddLiveRestoreChecked=false;state=a;store.activeId=a.id;store.home=false;if(!save()){state=previous;store.activeId=previousId;store.home=previousHome;store.homeActivity=activity;return;}manageOn=false;hoveredTeam=null;clearEntry();closeDialog();render();syncHover();window.scrollTo(0,0);};list.append(b);}};
+$('dd-existing').onclick=()=>{showDialog('Existing Auctions','<p class="v418-saved-count"></p><div id="saved-auction-list" class="saved-auction-list"></div><div class="dialog-actions"><button id="saved-auction-close">Cancel</button></div>',()=>{});$('saved-auction-close').onclick=closeDialog;const list=$('saved-auction-list');const saved=store.auctions.filter(a=>!ath33Placeholder(a));document.querySelector('.v418-saved-count').textContent=saved.length+' saved auction'+(saved.length===1?'':'s');if(!saved.length)list.append(make('p','v418-saved-empty','No saved auctions yet.'));for(const a of saved){const c=a.cricket;const b=make('button','saved-auction-choice');b.type='button';const swipe=swipeMode(a),random=!swipe&&!!c?.direct;const kind=swipe?'Swipe Players':random?'Random Allocation':a.mode==='cricket'?'Normal Auction':'Football Auction';b.classList.add(swipe?'v418-swipe':random?'v418-random':'v418-normal');const info=make('span','v418-saved-info');info.append(make('strong','',a.title),make('small','v418-saved-type',kind));const meta=make('span','v418-saved-meta');const completed=!!c?.series?.complete||ath33Complete(a);const status=completed?'Series completed':c?.swipeDraft?'Allocation in progress':c?.series?.format?'Series in progress':c?.complete?'Squad ready':'Auction in progress';meta.append(make('span',completed?'v418-saved-status complete':'v418-saved-status',status));const activity=Number(store.homeActivity?.[a.id]||0);if(activity>0&&Number.isFinite(activity)&&!isNaN(new Date(activity).getTime()))meta.append(make('small','v418-saved-date',new Date(activity).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})));else if(c?.swipeDraft)meta.append(make('small','v418-saved-date',c.swipeDraft.a.length+'/'+c.swipeDraft.b.length+' allocated'));const arrow=make('span','v418-saved-arrow','›');arrow.setAttribute('aria-hidden','true');b.append(make('span','v418-saved-strip'),info,meta,arrow);b.onclick=()=>{if(v41Busy)return;const previous=state,previousId=store.activeId,previousHome=store.home,activity=JSON.parse(JSON.stringify(store.homeActivity||{}));ddLiveStop();athInsightStop();ddLiveRestoreChecked=false;state=a;store.activeId=a.id;store.home=false;if(!save()){state=previous;store.activeId=previousId;store.home=previousHome;store.homeActivity=activity;return;}manageOn=false;hoveredTeam=null;clearEntry();closeDialog();render();syncHover();window.scrollTo(0,0);};list.append(b);}};
 render();syncHover();ddHomeApply();v41Init();
 if(ath33LoadBlocked)alert('Saved ATHLIX data is invalid or unavailable. The original browser storage has been preserved and writes are blocked. Reload or recover your backup before continuing.');
 })();
 
 </script>
 <script>
-/* V29.4 mobile-only theme switch; local preference is independent from auction data. */
+/* V41.9.2: shared mobile preference, independent desktop Swipe preference. */
 (function(){
- const themeButton=document.getElementById('mobile-theme-toggle');
- if(!themeButton)return;
- let active=false;
- try{active=localStorage.getItem('dream-draft-mobile-dark')==='1';}catch(e){}
+ const header=document.getElementById('mobile-theme-toggle');
+ const home=document.getElementById('home-theme-toggle');
+ const mobile=window.matchMedia('(max-width:760px)');
+ const mobileKey='dream-draft-mobile-dark', swipeKey='athlix-desktop-swipe-dark';
+ function read(key){try{return localStorage.getItem(key)==='1';}catch(e){return false;}}
+ let mobileDark=read(mobileKey), desktopSwipeDark=read(swipeKey);
+ function inSwipe(){return document.body.classList.contains('swipe-active')&&!document.body.classList.contains('dd-home');}
  function applyTheme(){
-   document.body.classList.toggle('mobile-dark',active);
-   themeButton.textContent=active?'☀ Light':'☾ Dark';
-   themeButton.setAttribute('aria-pressed',String(active));
-   document.getElementById('v416-light')?.setAttribute('aria-pressed',String(!active));
-   document.getElementById('v416-dark')?.setAttribute('aria-pressed',String(active));
-   themeButton.setAttribute('aria-label',active?'Enable mobile light mode':'Enable mobile dark mode');
+   const active=mobile.matches?mobileDark:inSwipe()&&desktopSwipeDark;
+   if(document.body.classList.contains('mobile-dark')!==active)document.body.classList.toggle('mobile-dark',active);
+   for(const button of [header,home]){
+     button.textContent=mobileDark?'☀ Light':'☾ Dark';
+     button.setAttribute('aria-pressed',String(mobileDark));
+     button.setAttribute('aria-label',mobileDark?'Enable mobile light mode':'Enable mobile dark mode');
+   }
+   const swipe=document.getElementById('sw-theme');
+   if(swipe){swipe.setAttribute('aria-pressed',String(active));swipe.setAttribute('aria-label',active?'Enable light mode':'Enable dark mode');}
  }
- document.getElementById('v416-light')?.addEventListener('click',()=>{if(active)themeButton.click();});
- document.getElementById('v416-dark')?.addEventListener('click',()=>{if(!active)themeButton.click();});
+ function toggle(){
+   if(mobile.matches){mobileDark=!mobileDark;try{localStorage.setItem(mobileKey,mobileDark?'1':'0');}catch(e){}}
+   else if(inSwipe()){desktopSwipeDark=!desktopSwipeDark;try{localStorage.setItem(swipeKey,desktopSwipeDark?'1':'0');}catch(e){}}
+   applyTheme();
+ }
+ header.addEventListener('click',toggle);
+ home.addEventListener('click',toggle);
+ if(mobile.addEventListener)mobile.addEventListener('change',applyTheme);else mobile.addListener(applyTheme);
+ new MutationObserver(applyTheme).observe(document.body,{attributes:true,attributeFilter:['class']});
  applyTheme();
- themeButton.addEventListener('click',function(){
-   active=!active;applyTheme();
-   try{localStorage.setItem('dream-draft-mobile-dark',active?'1':'0');}catch(e){}
- });
 })();
 </script>
 <script>
@@ -7714,6 +7784,9 @@ function ddV314WhiteHeadings(){const root=document.getElementById('cricket-final
 const ddV314Observer=new MutationObserver(()=>ddV314WhiteHeadings());
 const ddV314Final=document.getElementById('cricket-final');if(ddV314Final)ddV314Observer.observe(ddV314Final,{childList:true,subtree:true});
 ddV314WhiteHeadings();
+</script>
+<script>
+(function(){const start=document.getElementById('cricket-start'),options=document.getElementById('cricket-direct-options');if(!start||!options)return;function sync(){const h=start.getBoundingClientRect().height;if(h>0){options.style.setProperty('--allocation-height',h+'px');options.style.setProperty('--allocation-radius',getComputedStyle(start).borderRadius);}}if(typeof ResizeObserver==='function')new ResizeObserver(sync).observe(start);window.addEventListener('resize',sync);sync();})();
 </script>
 </body>
 </html>
