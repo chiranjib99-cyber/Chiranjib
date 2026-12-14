@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATHLIX V41.9.3 · OWN YOUR GAME</title>
+<title>ATHLIX V41.9.4 · OWN YOUR GAME</title>
 <style>
 :root{
   color-scheme: light;
@@ -3877,6 +3877,13 @@ body #cricket-setup #cricket-direct-options button:disabled{opacity:.45;cursor:n
 }
 @media(min-width:761px){body #dd-home .v416-top #home-theme-toggle{display:none!important;}}
 </style>
+<style id="v4194-header-style">
+@media(max-width:760px){
+ body .hero .top-actions :is(#dd-home-button,#new-auction,#mobile-theme-toggle){height:37px!important;min-height:37px!important;max-height:37px!important;box-sizing:border-box!important;border-radius:999px!important;padding-block:0!important;align-items:center;justify-content:center;white-space:nowrap;}
+ body #dd-home .v416-top #home-theme-toggle{height:37px!important;min-height:37px!important;max-height:37px!important;}
+ #home-theme-toggle svg,#mobile-theme-toggle svg{width:13px;height:13px;flex:none;vertical-align:middle;}
+}
+</style>
 </head>
 <body>
 <div class="floral-wallpaper" aria-hidden="true">
@@ -3907,7 +3914,7 @@ body #cricket-setup #cricket-direct-options button:disabled{opacity:.45;cursor:n
 
 <main class="wrap">
   <section id="dd-home" class="dd-home-panel" aria-label="ATHLIX Home">
-   <div class="v416-top"><span>ATHLIX · V41.9.3</span><button id="home-theme-toggle" class="mobile-theme-switch" type="button" aria-pressed="false" aria-label="Enable mobile dark mode">☾ Dark</button></div>
+   <div class="v416-top"><span>ATHLIX · V41.9.4</span><button id="home-theme-toggle" class="mobile-theme-switch" type="button" aria-pressed="false" aria-label="Enable mobile dark mode">☾ Dark</button></div>
    <div class="dd-home-hero ath3120-hero">
     <svg class="v416-orb" viewBox="0 0 180 180" aria-hidden="true"><defs><radialGradient id="v416-ball" cx=".3" cy=".25" r=".8"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".42" stop-color="#b9b4e7" stop-opacity=".6"/><stop offset=".8" stop-color="#70baa9" stop-opacity=".4"/><stop offset="1" stop-color="#7666b3" stop-opacity=".2"/></radialGradient></defs><circle cx="90" cy="90" r="77" fill="none" stroke="#fff" opacity=".4"/><circle cx="90" cy="90" r="66" fill="url(#v416-ball)" stroke="#fff" stroke-opacity=".7"/><g transform="rotate(-35 90 90)" fill="none" stroke="#fff" stroke-opacity=".7"><path d="M79 25Q48 90 79 155M86 24Q57 90 86 156M94 24Q65 90 94 156M101 25Q73 90 101 155" stroke-width="1.5" stroke-dasharray="5 3"/></g><ellipse cx="90" cy="90" rx="85" ry="30" transform="rotate(-35 90 90)" fill="none" stroke="#fff" opacity=".45"/></svg>
     <h1>ATHLIX</h1><div class="ath3120-kicker">OWN YOUR GAME</div>
@@ -3922,7 +3929,7 @@ body #cricket-setup #cricket-direct-options button:disabled{opacity:.45;cursor:n
    <h2 class="ath3120-label">YOUR ROAD TO GLORY</h2><div class="ath3120-road"><div>Auction</div><span>›</span><div>Squad</div><span>›</span><div>Playing XI</div><span>›</span><div>Match</div><span>›</span><div>Champion</div></div>
    <section id="ath30-results-page" hidden aria-label="Series Results"><div class="ath30-results-head"><button type="button" id="ath30-results-back" class="ath30-back v416-home-nav">← Home</button><h2>Series Results</h2></div><div id="ath30-results-filters" class="ath30-filters" role="group" aria-label="Filter series"></div><div id="ath30-results-list"></div><div id="ath30-results-detail" hidden></div></section>
    <section id="v41-page" hidden aria-label="ATHLIX Records"><header class="v41-hero"><div class="v41-top"><button id="v41-back" type="button" class="v416-home-nav">← Home</button><button id="v41-refresh" type="button" hidden>Retry</button></div><div class="v411-heading"><div><h1>ATHLIX Records</h1><p>All-time cricket achievements</p></div></div><div id="v41-count"></div></header><p id="v41-status" class="v41-status" role="status" aria-live="polite"></p><div id="v41-formats" class="v41-tabs" role="group" aria-label="Format"></div><div id="v41-categories" class="v41-tabs" role="group" aria-label="Record category"></div><p id="v41-note"></p><div id="v41-cards"></div><div class="v41-actions"><button id="v41-export" type="button">↓ Export Records</button><button id="v41-merge" type="button">↑ Merge &amp; Update</button><input id="v41-file" type="file" accept=".json,application/json" hidden></div></section>
-   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V41.9.3</small></footer>
+   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V41.9.4</small></footer>
   </section>
   <section class="hero">
     <div class="hero-shell glass">
@@ -7766,7 +7773,7 @@ if(ath33LoadBlocked)alert('Saved ATHLIX data is invalid or unavailable. The orig
    const active=mobile.matches?mobileDark:inSwipe()&&desktopSwipeDark;
    if(document.body.classList.contains('mobile-dark')!==active)document.body.classList.toggle('mobile-dark',active);
    for(const button of [header,home]){
-     button.textContent=mobileDark?'☀ Light':'☾ Dark';
+     if(mobileDark){button.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg><span>Light</span>';}else{button.textContent='☾ Dark';}
      button.setAttribute('aria-pressed',String(mobileDark));
      button.setAttribute('aria-label',mobileDark?'Enable mobile light mode':'Enable mobile dark mode');
    }
