@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATHLIX V41.9.2 · OWN YOUR GAME</title>
+<title>ATHLIX V41.9.3 · OWN YOUR GAME</title>
 <style>
 :root{
   color-scheme: light;
@@ -3870,6 +3870,13 @@ body #cricket-setup #cricket-direct-options button svg{width:18px;height:18px;fl
 body #cricket-setup #cricket-direct-options button:hover:not(:disabled){filter:brightness(1.08)}
 body #cricket-setup #cricket-direct-options button:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
 </style>
+<style>
+/* V41.9.3: constrain Home theme capsule only; preserve header and Swipe styles. */
+@media(max-width:760px){
+ body #dd-home .v416-top #home-theme-toggle{display:inline-flex!important;flex:0 0 68px!important;width:68px!important;min-width:68px!important;max-width:68px!important;height:30px!important;min-height:30px!important;max-height:30px!important;padding:0 5px!important;margin:0!important;border-radius:999px!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;font-size:11px!important;line-height:1.1!important;letter-spacing:0!important;white-space:nowrap!important;transform:none!important;}
+}
+@media(min-width:761px){body #dd-home .v416-top #home-theme-toggle{display:none!important;}}
+</style>
 </head>
 <body>
 <div class="floral-wallpaper" aria-hidden="true">
@@ -3900,7 +3907,7 @@ body #cricket-setup #cricket-direct-options button:disabled{opacity:.45;cursor:n
 
 <main class="wrap">
   <section id="dd-home" class="dd-home-panel" aria-label="ATHLIX Home">
-   <div class="v416-top"><span>ATHLIX · V41.9.2</span><button id="home-theme-toggle" class="mobile-theme-switch" type="button" aria-pressed="false" aria-label="Enable mobile dark mode">☾ Dark</button></div>
+   <div class="v416-top"><span>ATHLIX · V41.9.3</span><button id="home-theme-toggle" class="mobile-theme-switch" type="button" aria-pressed="false" aria-label="Enable mobile dark mode">☾ Dark</button></div>
    <div class="dd-home-hero ath3120-hero">
     <svg class="v416-orb" viewBox="0 0 180 180" aria-hidden="true"><defs><radialGradient id="v416-ball" cx=".3" cy=".25" r=".8"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".42" stop-color="#b9b4e7" stop-opacity=".6"/><stop offset=".8" stop-color="#70baa9" stop-opacity=".4"/><stop offset="1" stop-color="#7666b3" stop-opacity=".2"/></radialGradient></defs><circle cx="90" cy="90" r="77" fill="none" stroke="#fff" opacity=".4"/><circle cx="90" cy="90" r="66" fill="url(#v416-ball)" stroke="#fff" stroke-opacity=".7"/><g transform="rotate(-35 90 90)" fill="none" stroke="#fff" stroke-opacity=".7"><path d="M79 25Q48 90 79 155M86 24Q57 90 86 156M94 24Q65 90 94 156M101 25Q73 90 101 155" stroke-width="1.5" stroke-dasharray="5 3"/></g><ellipse cx="90" cy="90" rx="85" ry="30" transform="rotate(-35 90 90)" fill="none" stroke="#fff" opacity=".45"/></svg>
     <h1>ATHLIX</h1><div class="ath3120-kicker">OWN YOUR GAME</div>
@@ -3915,7 +3922,7 @@ body #cricket-setup #cricket-direct-options button:disabled{opacity:.45;cursor:n
    <h2 class="ath3120-label">YOUR ROAD TO GLORY</h2><div class="ath3120-road"><div>Auction</div><span>›</span><div>Squad</div><span>›</span><div>Playing XI</div><span>›</span><div>Match</div><span>›</span><div>Champion</div></div>
    <section id="ath30-results-page" hidden aria-label="Series Results"><div class="ath30-results-head"><button type="button" id="ath30-results-back" class="ath30-back v416-home-nav">← Home</button><h2>Series Results</h2></div><div id="ath30-results-filters" class="ath30-filters" role="group" aria-label="Filter series"></div><div id="ath30-results-list"></div><div id="ath30-results-detail" hidden></div></section>
    <section id="v41-page" hidden aria-label="ATHLIX Records"><header class="v41-hero"><div class="v41-top"><button id="v41-back" type="button" class="v416-home-nav">← Home</button><button id="v41-refresh" type="button" hidden>Retry</button></div><div class="v411-heading"><div><h1>ATHLIX Records</h1><p>All-time cricket achievements</p></div></div><div id="v41-count"></div></header><p id="v41-status" class="v41-status" role="status" aria-live="polite"></p><div id="v41-formats" class="v41-tabs" role="group" aria-label="Format"></div><div id="v41-categories" class="v41-tabs" role="group" aria-label="Record category"></div><p id="v41-note"></p><div id="v41-cards"></div><div class="v41-actions"><button id="v41-export" type="button">↓ Export Records</button><button id="v41-merge" type="button">↑ Merge &amp; Update</button><input id="v41-file" type="file" accept=".json,application/json" hidden></div></section>
-   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V41.9.2</small></footer>
+   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V41.9.3</small></footer>
   </section>
   <section class="hero">
     <div class="hero-shell glass">
@@ -4207,8 +4214,8 @@ body #cricket-setup #cricket-direct-options button:disabled{opacity:.45;cursor:n
     </div>
   </section>
 
-  <section class="manage glass" aria-label="Auction management">
-    <h2>Auction Management</h2>
+  <section class="manage glass" aria-label="Action management">
+    <h2>Action Management</h2>
     <div class="management-actions">
       <button type="button" id="manage-toggle">✎ Edit / Delete Signing</button>
       <button type="button" id="audit-btn">◷ Edit / Delete History</button>
@@ -4301,7 +4308,7 @@ function ath33Catalogue(s){const map=new Map(),conflicts=new Map();for(const a o
 function ath33Counters(s){const a=ath33Catalogue(s);return [a.filter(x=>!x.cricket?.direct&&!x.cricket?.swipeDraft).length,a.reduce((n,x)=>n+ath33Done(x).length,0),a.filter(ath33Complete).length];}
 function ath33Snapshot(a){const b=JSON.parse(JSON.stringify(a));b.entries=[];b.audit=[];b.nextNumber=1;b.cricket.series.complete=true;b.cricket.series.locked=true;b.cricket={...(a.cricket.direct?{direct:true,...(swipeMode(a)?{allocationMethod:"swipe"}:{})}:{}),pool:[],started:true,complete:true,series:b.cricket.series,simulation:b.cricket.simulation};return b;}
 function ath33Normalize(n){const placeholder=n.auctions.find(ath33Placeholder);n.auctions=n.auctions.filter(a=>!ath33Placeholder(a));if(!n.auctions.length){n.auctions=[placeholder||{...fresh(uid(),'Auction 1'),autoPlaceholder:true}];n.home=true;}if(!n.auctions.some(a=>a.id===n.activeId))n.activeId=n.auctions[0].id;return n;}
-function ath33PlanAuction(s,id){const a=s.auctions.find(x=>x.id===id);if(!a||ath33Malformed(a)||ath33Conflicting(s,ath33Key(a)))return null;const n=JSON.parse(JSON.stringify(s));n.retained=n.retained||[];if(ath33Complete(a)&&!n.retained.some(x=>ath33Key(x)===ath33Key(a)))n.retained.push(ath33Snapshot(a));n.auctions=n.auctions.filter(x=>x.id!==id);return ath33Normalize(n);}
+function ath33PlanAuction(s,id){const a=s.auctions.find(x=>x.id===id);if(!a||ath33Malformed(a)||ath33Conflicting(s,ath33Key(a)))return null;const n=JSON.parse(JSON.stringify(s));n.retained=n.retained||[];if(ath33Complete(a)&&!n.retained.some(x=>ath33Key(x)===ath33Key(a)))n.retained.push(ath33Snapshot(a));if(n.activeId===id){const ordered=n.auctions.filter(x=>!ath33Placeholder(x));const index=ordered.findIndex(x=>x.id===id);const neighbor=index>=0?(ordered[index-1]||ordered[index+1]):null;if(neighbor){n.activeId=neighbor.id;n.home=false;}}n.auctions=n.auctions.filter(x=>x.id!==id);return ath33Normalize(n);}
 function ath33PlanResult(s,k,ack){if(ack!==true||ath33Conflicting(s,k)||ath33Rows(s).some(a=>ath33Key(a)===k&&ath33Malformed(a))||!ath33Catalogue(s).some(a=>ath33Key(a)===k&&ath33Complete(a)))return null;const n=JSON.parse(JSON.stringify(s));n.auctions=n.auctions.filter(a=>ath33Key(a)!==k);n.retained=(n.retained||[]).filter(a=>ath33Key(a)!==k);return ath33Normalize(n);}
 function ath33ValidateStorage(raw){if(raw?.venueHistory!==undefined&&!Array.isArray(raw.venueHistory))throw Error("Invalid venue history.");if(!ath33Obj(raw)||!Array.isArray(raw.auctions)||!raw.auctions.length||(raw.retained!==undefined&&!Array.isArray(raw.retained)))throw Error('Invalid Results storage.');const ids=new Set();for(const a of raw.auctions){if(!ath33Obj(a)||typeof a.id!=='string'||!a.id||ids.has(a.id)||!Array.isArray(a.entries)||!a.entries.every(ath33Obj)||!Array.isArray(a.audit??[])||!(a.audit??[]).every(ath33Obj))throw Error('Invalid auction record.');ids.add(a.id);}for(const a of raw.retained||[]){if(!ath33Obj(a)||!ath33Complete(a)||ath33Malformed(a)||!Array.isArray(a.entries)||!a.entries.every(ath33Obj)||!Array.isArray(a.audit)||!a.audit.every(ath33Obj))throw Error('Invalid retained result.');}}
 async function ath33Commit(next){if(!next||ath30Browse||v41Busy)return false;if(ath33LoadBlocked){alert('Deletion cancelled. Saved data is invalid or unavailable; the original storage has not been overwritten.');return false;}try{const original=JSON.stringify({...store,recordsPending:undefined});await v41VerifyDeletion(next);if(JSON.stringify({...store,recordsPending:undefined})!==original)throw Error("Playable data changed during deletion. Retry.");next.recordsPending=store.recordsPending||[];ath33ValidateStorage(next);if(localStorage.getItem(KEY)!==simLastStored)throw Error('Storage changed in another tab. Reload first.');next.venueHistory=ath34Capture(store);next.v40VenueBest=v40CaptureBest(store);const snapshot=JSON.stringify(next);localStorage.setItem(KEY,snapshot);simLastStored=snapshot;}catch(e){alert('Deletion cancelled. Nothing was removed. '+e.message);return false;}ddLiveStop();athInsightStop();store=next;state=store.auctions.find(a=>a.id===store.activeId)||store.auctions[0];hoveredTeam=null;manageOn=false;ddLiveRestoreChecked=false;clearEntry();render();syncHover();return true;}
