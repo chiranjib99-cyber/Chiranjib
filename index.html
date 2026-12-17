@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATHLIX V43.2 League · OWN YOUR GAME</title>
+<title>ATHLIX V43.3 League · OWN YOUR GAME</title>
 <style>
 :root{
   color-scheme: light;
@@ -4408,7 +4408,7 @@ body.mobile-dark #lg-root .lg-v431-result{background:linear-gradient(135deg,#393
 /* Fixed viewport layout; no content-based expansion of franchise grid. */
 #lg-root:is([data-page=dashboard],[data-page=team]):not(.lg-engine-view){padding:max(6px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));overflow:hidden;}
 #lg-root:is([data-page=dashboard],[data-page=team]):not(.lg-swipe):not(.lg-engine-view) .lg-shell{height:100%;min-height:0;max-height:100%;max-width:1600px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:clamp(4px,.85dvh,9px);padding:0;}
-#lg-root:is([data-page=dashboard],[data-page=team]) .lg-shell>*{flex:none;min-width:0;}
+#lg-root:is([data-page=dashboard],[data-page=team]):not(.lg-engine-view) .lg-shell>*{flex:none;min-width:0;}
 #lg-root:is([data-page=dashboard],[data-page=team]) .lg-head{position:static;}
 #lg-root[data-page=dashboard] .lg-hero{padding:clamp(5px,1dvh,12px) 10px;gap:2px 8px;}
 #lg-root[data-page=dashboard] .lg-hero h1{font-size:clamp(19px,3vw,30px);}
@@ -8454,7 +8454,7 @@ function lgRemoveJournal(a){if(!a)return;try{localStorage.removeItem(lgJournalKe
 async function lgOpenMatch(){if(lgBusy||lgFrame)return;const s=lg.current,f=lgCurrentFixture(s);if(!s||s.stage!=='playing'||!f)return;if(lgLegacyTest(s)){lgNavigate('dashboard');return;}if(f.no>=31&&!s.playoffReady){lgNavigate('playoff-setup');return;}if(s.active){try{const m=lgReadJournal(s.active)?.auctions[0]?.cricket?.series?.matches?.[0];if(m?.live?.completed&&m.status==='completed'){await lgAcceptMatch(s.active.token);return;}}catch(e){alert('Unable to read saved fixture: '+e.message);return;}await lgStartMatchEngine();return;}lgNavigate('match-details');}
 async function lgStartMatchEngine(){if(lgBusy||lgFrame)return;const s=lg.current,f=lgCurrentFixture(s);if(!s||s.stage!=='playing'||!f||lgLegacyTest(s))return;if(f.no>=31&&!s.playoffReady){lgNavigate('playoff-setup');return;}if(!s.active){const ok=await lgChange(d=>{const q=lgCurrentFixture(d.current),isSuper=q.status==='tiebreak';d.current.active={token:v41UUID(),fixtureNo:q.no,superOver:isSuper,test:false,seed:lgMatchSeed(d,q,isSuper)};},false);if(!ok)return;}const active=lg.current.active;try{const seed=lgReadJournal(active),key=lgJournalKey(active);if(localStorage.getItem(key)===null)localStorage.setItem(key,JSON.stringify(seed));lgEngineReturn='dashboard';lgLaunchEngine({key,fixtureNo:f.no,token:active.token,superOver:active.superOver,readOnly:false,testSetup:false,season:s.number,stage:f.stage,fixtureLabel:'Season '+s.number+' · '+f.stage+' · Match '+f.no+'/34'});}catch(e){alert('Unable to open saved fixture: '+e.message);lgRender();}}
 function lgCloseEngine(){if(!lgFrame)return;const info=lgEngineInfo;try{lgFrame.contentWindow.__athLeaguePause?.();}catch{}lgFrame.remove();lgFrame=null;lgEngineInfo=null;lgPage=lgEngineReturn||'dashboard';lgEngineReturn='dashboard';lgRender();if(info&&!info.readOnly&&lg.current?.active?.token===info.token){try{const m=lgReadJournal(lg.current.active)?.auctions[0]?.cricket?.series?.matches?.[0];if(m?.status==='completed'&&m.live?.completed)lgAcceptMatch(info.token);}catch(e){console.warn('League checkpoint read failed',e);}}}
-function lgLaunchEngine(info){lgAssert(!lgFrame,'Close the existing fixture first.');lgEngineInfo=info;lgRoot().classList.add('lg-engine-view');lgShell.replaceChildren();const bar=lgE('div','lg-head');bar.append(lgBtn('‹ League',lgCloseEngine,'lg-back'),lgE('strong','lg-grow',info.fixtureLabel));lgShell.append(bar);const frame=lgE('iframe','lg-engine-frame');frame.title=info.fixtureLabel;frame.setAttribute('allow','clipboard-write; web-share');const source=document.getElementById('lg-engine-source').textContent.trim(),bytes=Uint8Array.from(atob(source),c=>c.charCodeAt(0)),html=new TextDecoder().decode(bytes);const config=JSON.stringify(info).replace(/</g,'\\u003c');frame.srcdoc=html.replace(/<head[^>]*>/i,m=>m+'<script>window.__ATHLIX_LEAGUE_CONFIG='+config+';<\/script>');lgFrame=frame;lgShell.append(frame);}
+function lgLaunchEngine(info){lgAssert(!lgFrame,'Close the existing fixture first.');lgEngineInfo=info;lgRoot().classList.add('lg-engine-view');lgRoot().dataset.page='engine';lgShell.replaceChildren();const bar=lgE('div','lg-head');bar.append(lgBtn('‹ League',lgCloseEngine,'lg-back'),lgE('strong','lg-grow',info.fixtureLabel));lgShell.append(bar);const frame=lgE('iframe','lg-engine-frame');frame.title=info.fixtureLabel;frame.setAttribute('allow','clipboard-write; web-share');const source=document.getElementById('lg-engine-source').textContent.trim(),bytes=Uint8Array.from(atob(source),c=>c.charCodeAt(0)),html=new TextDecoder().decode(bytes);const config=JSON.stringify(info).replace(/</g,'\\u003c');frame.srcdoc=html.replace(/<head[^>]*>/i,m=>m+'<script>window.__ATHLIX_LEAGUE_CONFIG='+config+';<\/script>');lgFrame=frame;lgShell.append(frame);}
 
 
 async function lgAcceptMatch(token){if(!lg.current?.active||lg.current.active.token!==token)return false;const active=lg.current.active;if(lgLegacyTest(lg.current)){alert('This old test season must be restarted before playing official matches.');return false;}let result;try{result=lgReadJournal(active);const auction=result.auctions[0],m=auction.cricket.series.matches[0];lgAssert(m.status==='completed'&&m.live?.completed&&!m.devSample&&m.live.innings.length===2&&m.live.sequence>0,'Only a genuinely completed ball-by-ball match can be saved.');lgAssert(m.live.innings.every(i=>i.status==='completed'&&i.legal>=0),'Incomplete innings cannot be saved.');if(!active.superOver){lgAssert(ath33Complete(auction)&&ath33ReportValid(m),'Match scorecard validation failed.');v41Extract(auction);}else{lgAssert(m.live.innings.every(i=>i.legal<=6&&i.wickets<=2),'Invalid Super Over score.');}}catch(e){alert('Match not accepted: '+e.message);return false;}
@@ -8646,5 +8646,16 @@ ddV314WhiteHeadings();
 <script>
 (function(){const start=document.getElementById('cricket-start'),options=document.getElementById('cricket-direct-options');if(!start||!options)return;function sync(){const h=start.getBoundingClientRect().height;if(h>0){options.style.setProperty('--allocation-height',h+'px');options.style.setProperty('--allocation-radius',getComputedStyle(start).borderRadius);}}if(typeof ResizeObserver==='function')new ResizeObserver(sync).observe(start);window.addEventListener('resize',sync);sync();})();
 </script>
+
+<style id="lg-v433-fix">
+#lg-root.lg-engine-view{padding:0;overflow:hidden;}
+#lg-root.lg-engine-view>.lg-shell{display:flex;flex-direction:column;box-sizing:border-box;width:100%;height:100%;min-height:0;max-height:100%;max-width:none;padding:0;margin:0;gap:0;}
+#lg-root.lg-engine-view>.lg-shell>.lg-head{flex:0 0 auto;position:static;}
+#lg-root.lg-engine-view>.lg-shell>.lg-engine-frame{display:block;flex:1 1 0%;width:100%;height:0;min-height:0;max-height:none;min-width:0;border:0;}
+@media(max-width:760px){
+#lg-root[data-page=dashboard]:not(.lg-engine-view) .lg-shell>.lg-dashboard-action{margin-top:3px;}
+#lg-root[data-page=dashboard]:not(.lg-engine-view) .lg-shell>.lg-menu-ribbon{margin-top:2px;}
+}
+</style>
 </body>
 </html>
