@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATHLIX V44.1 League · OWN YOUR GAME</title>
+<title>ATHLIX V44.2 League · OWN YOUR GAME</title>
 <style>
 :root{
   color-scheme: light;
@@ -4504,7 +4504,7 @@ body.mobile-dark #lg-root .lg-profile-badge{color:#c5d8f4;}body.mobile-dark #lg-
 
 <main class="wrap">
   <section id="dd-home" class="dd-home-panel" aria-label="ATHLIX Home">
-   <div class="v416-top"><span>ATHLIX · V44.1 LEAGUE</span><button id="home-theme-toggle" class="mobile-theme-switch" type="button" aria-pressed="false" aria-label="Enable mobile dark mode">☾ Dark</button></div>
+   <div class="v416-top"><span>ATHLIX · V44.2 LEAGUE</span><button id="home-theme-toggle" class="mobile-theme-switch" type="button" aria-pressed="false" aria-label="Enable mobile dark mode">☾ Dark</button></div>
    <div class="dd-home-hero ath3120-hero">
     <svg class="v416-orb" viewBox="0 0 180 180" aria-hidden="true"><defs><radialGradient id="v416-ball" cx=".3" cy=".25" r=".8"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".42" stop-color="#b9b4e7" stop-opacity=".6"/><stop offset=".8" stop-color="#70baa9" stop-opacity=".4"/><stop offset="1" stop-color="#7666b3" stop-opacity=".2"/></radialGradient></defs><circle cx="90" cy="90" r="77" fill="none" stroke="#fff" opacity=".4"/><circle cx="90" cy="90" r="66" fill="url(#v416-ball)" stroke="#fff" stroke-opacity=".7"/><g transform="rotate(-35 90 90)" fill="none" stroke="#fff" stroke-opacity=".7"><path d="M79 25Q48 90 79 155M86 24Q57 90 86 156M94 24Q65 90 94 156M101 25Q73 90 101 155" stroke-width="1.5" stroke-dasharray="5 3"/></g><ellipse cx="90" cy="90" rx="85" ry="30" transform="rotate(-35 90 90)" fill="none" stroke="#fff" opacity=".45"/></svg>
     <h1>ATHLIX</h1><div class="ath3120-kicker">OWN YOUR GAME</div>
@@ -4519,7 +4519,7 @@ body.mobile-dark #lg-root .lg-profile-badge{color:#c5d8f4;}body.mobile-dark #lg-
    <h2 class="ath3120-label">YOUR ROAD TO GLORY</h2><div class="ath3120-road"><div>Auction</div><span>›</span><div>Squad</div><span>›</span><div>Playing XI</div><span>›</span><div>Match</div><span>›</span><div>Champion</div></div>
    <section id="ath30-results-page" hidden aria-label="Series Results"><div class="ath30-results-head"><button type="button" id="ath30-results-back" class="ath30-back v416-home-nav">← Home</button><h2>Series Results</h2></div><div id="ath30-results-filters" class="ath30-filters" role="group" aria-label="Filter series"></div><div id="ath30-results-list"></div><div id="ath30-results-detail" hidden></div></section>
    <section id="v41-page" hidden aria-label="ATHLIX Records"><header class="v41-hero"><div class="v41-top"><button id="v41-back" type="button" class="v416-home-nav">← Home</button><button id="v41-refresh" type="button" hidden>Retry</button></div><div class="v411-heading"><div><h1>ATHLIX Records</h1><p>All-time cricket achievements</p></div></div><div id="v41-count"></div></header><p id="v41-status" class="v41-status" role="status" aria-live="polite"></p><div id="v41-formats" class="v41-tabs" role="group" aria-label="Format"></div><div id="v41-categories" class="v41-tabs" role="group" aria-label="Record category"></div><p id="v41-note"></p><div id="v41-cards"></div><div class="v41-actions"><button id="v41-export" type="button">↓ Export Records</button><button id="v41-merge" type="button">↑ Merge &amp; Update</button><input id="v41-file" type="file" accept=".json,application/json" hidden></div></section>
-   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V44.1 LEAGUE</small></footer>
+   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V44.2 LEAGUE</small></footer>
   </section>
   <section class="hero">
     <div class="hero-shell glass">
@@ -8669,7 +8669,7 @@ function lgTeamUI(){
  const composition=lgE('div','lg-profile-composition');for(const [label,value] of [...['BAT','WK','AR','BOWL'].map(r=>[r,t.squad.filter(p=>p.role===r).length]),['IND',t.squad.filter(p=>p.country==='India').length],['OS',t.squad.filter(p=>p.country!=='India').length]]){const cell=lgE('span');cell.append(lgSmall(label),lgE('strong','',String(value)));composition.append(cell);}lgShell.append(composition);
  const roster=lgE('section','lg-profile-roster');roster.style.setProperty('--profile-accent',accent);roster.append(lgRow(lgE('h3','lg-grow','SQUAD ROSTER'),lgSmall(t.squad.length+' Players')));const cols=lgE('div','lg-profile-columns'),cut=Math.ceil(t.squad.length/2);for(const group of [t.squad.slice(0,cut),t.squad.slice(cut)]){const col=lgE('div','lg-profile-column');for(const p of group){const c=t.core.findIndex(x=>x?.playerId===p.id),row=lgE('div','lg-profile-player'),name=lgE('div','lg-profile-player-name'),badges=lgE('div','lg-profile-badges');name.append(lgE('strong','',p.name),lgSmall(p.country+' · Age '+p.age));const badge=(text,kind)=>{const b=lgE('span','lg-profile-badge',text);b.dataset.kind=kind;badges.append(b);};badge(p.role,p.role);if(p.country!=='India')badge('OS','OS');if(c>=0)badge(['C','VC','Elite I','Elite II'][c],c<2?['C','VC'][c]:'elite');row.append(name,badges);col.append(row);}cols.append(col);}if(!t.squad.length)roster.append(lgSmall('No players allocated yet.'));else roster.append(cols);lgShell.append(roster);
 }
-function lgPointsCard(s){const panel=lgPanel('League Standings · Season '+s.number),rows=lgStanding(s),q=lgQualification(s,rows),table=lgE('table','lg-table');const hr=lgE('tr');for(const h of ['#','Team','P','W','L','T','Pts','NRR'])hr.append(lgE('th','',h));table.append(hr);rows.forEach((r,i)=>{const tr=lgE('tr');tr.append(lgE('td',q.get(r.id)==='Q'?'lg-good':q.get(r.id)==='E'?'lg-bad':'',String(i+1)+(q.get(r.id)?' '+q.get(r.id):'')));const td=lgE('td','lg-team-cell'),team=lgE('div','lg-row');team.style.gap='3px';const squad=(s.squads||s.setupSquads)?.find(t=>t.id===r.id),source=squad||lg.teams[r.id],ps=source.players||source.squad||[];const holder=lgE('div','lg-standing-name');holder.append(lgE('strong','',lgTeamName(r.id,s)));for(const [j,label] of ['c','vc'].entries())holder.append(lgSmall(label+': '+(ps.find(p=>p.id===source.core?.[j]?.playerId)?.name||'—')));td.append(holder);if(i===4)tr.classList.add('lg-cutoff');tr.append(td);for(const n of [r.p,r.w,r.l,r.t,r.pts])tr.append(lgE('td','',String(n)));tr.append(lgE('td',lgNrr(r)>0?'lg-good':lgNrr(r)<0?'lg-bad':'',r.p?(lgNrr(r)>0?'+':'')+lgNrr(r).toFixed(3):'—'));table.append(tr);});table.classList.add('lg-dual-table');panel.append(table,lgSmall('Q: Qualified · E: Eliminated · NRR uses full quota for all-out innings.'));const details=lgE('details');details.open=lgRecentOpen;details.ontoggle=()=>lgRecentOpen=details.open;details.append(lgE('summary','','Recent Form · Last 5 matches'));for(const r of rows){const line=lgE('div','lg-form-line'),team=lgE('span','',lgTeamName(r.id,s)),f=lgE('div','lg-form');for(const x of r.form.slice(-5))f.append(lgE('span',x,x));if(!r.form.length)f.append(lgSmall('—'));line.append(team,f);details.append(line);}details.append(lgSmall('Oldest → Newest'));panel.append(details);return panel;}
+function lgPointsCard(s){const panel=lgPanel('League Standings · Season '+s.number),rows=lgStanding(s),q=lgQualification(s,rows),table=lgE('table','lg-table');const hr=lgE('tr');for(const h of ['#','Team','P','W','L','T','Pts','NRR'])hr.append(lgE('th','',h));table.append(hr);rows.forEach((r,i)=>{const tr=lgE('tr');tr.append(lgE('td',q.get(r.id)==='Q'?'lg-good':q.get(r.id)==='E'?'lg-bad':'',String(i+1)+(q.get(r.id)?' '+q.get(r.id):'')));const td=lgE('td','lg-team-cell'),team=lgE('div','lg-row');team.style.gap='3px';const squad=(s.squads||s.setupSquads)?.find(t=>t.id===r.id),source=squad||lg.teams[r.id],ps=source.players||source.squad||[];const holder=lgE('div','lg-standing-name');holder.append(lgE('strong','',lgTeamName(r.id,s)));for(const [j,label] of ['c','vc'].entries())holder.append(lgSmall(label+': '+(ps.find(p=>p.id===source.core?.[j]?.playerId)?.name||'—')));td.append(holder);if(i===4)tr.classList.add('lg-cutoff');tr.append(td);for(const n of [r.p,r.w,r.l,r.t,r.pts])tr.append(lgE('td','',String(n)));tr.append(lgE('td',lgNrr(r)>0?'lg-good':lgNrr(r)<0?'lg-bad':'',r.p?(lgNrr(r)>0?'+':'')+lgNrr(r).toFixed(3):'—'));table.append(tr);});table.classList.add('lg-dual-table','v442-standing-table');panel.append(table,lgSmall('Q: Qualified · E: Eliminated · NRR uses full quota for all-out innings.'));const details=lgE('details');details.open=lgRecentOpen;details.ontoggle=()=>lgRecentOpen=details.open;details.append(lgE('summary','','Recent Form · Last 5 matches'));for(const r of rows){const line=lgE('div','lg-form-line'),team=lgE('span','',lgTeamName(r.id,s)),f=lgE('div','lg-form');for(const x of r.form.slice(-5))f.append(lgE('span',x,x));if(!r.form.length)f.append(lgSmall('—'));line.append(team,f);details.append(line);}details.append(lgSmall('Oldest → Newest'));panel.append(details);return panel;}
 function lgStandingsUI(){const s=lg.current||lg.seasons.at(-1);lgShell.append(s?.fixtures.length?lgPointsCard(s):lgPanel('No matches yet'));if(lgResultMatch)lgShell.append(lgBtn('‹ Match Result',()=>lgNavigate('match-result'),'lg-back lg-center-action'));}
 function lgFixtureCard(f,s){const box=lgE('div','lg-fixture'),head=lgRow(lgSmall(f.stage+' · Match '+f.no),lgSmall(f.status==='skipped'?'TEST SKIP — NO RESULT':f.status==='tiebreak'?'Super Over required':f.status==='completed'?'Completed':f.home===null?'Neutral':'Scheduled'));box.append(head,lgRow(lgLogo(f.a,true),lgE('strong','lg-grow',lgTeamName(f.a,s)+' vs '+lgTeamName(f.b,s)),lgLogo(f.b,true)),lgSmall(lgVenue(f.venue)?.name+' · '+lgVenue(f.venue)?.country));if(lgIsReal(f)||f.status==='tiebreak'){const m=lgReg(f);for(const i of m.live.innings)box.append(lgSmall(f.auction.names[i.team]+' '+i.total+'/'+i.wickets+' ('+ddOvers(i.legal)+')'));box.append(lgE('strong','',f.superOvers?.length&&f.status==='completed'?lgTeamName(f.winner,s)+' won Super Over':m.result),lgBtn('View Match Scorecard',()=>lgReview(f,s)));}return box;}
 function lgFixturesUI(){const s=lg.current||lg.seasons.at(-1);if(!s?.fixtures.length){lgShell.append(lgPanel('No fixtures yet'));return;}lgShell.append(lgFixtureStage(s));}
@@ -8713,7 +8713,7 @@ function lgRecordsUI(){const seasons=lg.seasons.filter(s=>lgRecordFormat==='all'
 /* V42.4 production-path controls and legacy test-session recovery. */
 let lgPoolMode='paste',lgEngineReturn='dashboard',lgResultMatch=null;
 let v440HistoryOrigin='dashboard',v440Squad=0,v440AwardTab='runs',v440CompareSlot=0,v440StarSeason=null;
-const v440Stage=n=>['Qualifier 1','Eliminator','Qualifier 2','Grand Final'][n-31]||'';
+const v440Stage=n=>['Qualifier 1','Eliminator','Qualifier 2','Final'][n-31]||'';
 const v440StageClass=n=>n===34?'v440-final':n===31?'v440-q1':'v440-rust';
 function v440MatchCard(s,f,box,resume){
  if(f.no<31)return box;
@@ -8733,12 +8733,12 @@ function lgBracket(s){
  const p=lgE('section','v440-journey');p.append(lgRow(lgE('h2','','Playoff Journey'),lgSmall('Season '+s.number+' · '+s.format)));
  const graph=lgE('div','v440-graph'),nodes=[];
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('class','v440-wires');svg.setAttribute('viewBox','0 0 1000 1000');svg.setAttribute('preserveAspectRatio','none');
- svg.innerHTML='<defs><marker id="v440-green" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#4bb495"/></marker><marker id="v440-gold" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#c4a052"/></marker></defs><g fill="none" stroke-width="3" vector-effect="non-scaling-stroke"><path stroke="#4bb495" marker-end="url(#v440-green)" d="M38 160 H12 V850 H170"/><path stroke="#c4a052" marker-end="url(#v440-gold)" d="M260 290 V330 H430 V370"/><path stroke="#4bb495" marker-end="url(#v440-green)" d="M755 290 V330 H570 V370"/><path stroke="#4bb495" marker-end="url(#v440-green)" d="M500 630 V710"/></g>';graph.append(svg);
+ svg.innerHTML='<defs><marker id="v440-green" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#00ba79"/></marker><marker id="v442-red" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ef3448"/></marker></defs><g fill="none" stroke-width="3" vector-effect="non-scaling-stroke"><path stroke="#00ba79" marker-end="url(#v440-green)" d="M38 160 H12 V850 H170"/><path stroke="#ef3448" marker-end="url(#v442-red)" d="M260 290 V330 H430 V370"/><path stroke="#00ba79" marker-end="url(#v440-green)" d="M755 290 V330 H570 V370"/><path stroke="#00ba79" marker-end="url(#v440-green)" d="M500 630 V710"/></g>';graph.append(svg);
  const known=n=>s.fixtures.find(f=>f.no===n),q=known(31),e=known(32),q2=known(33),win=f=>f?.status==='completed'&&Number.isInteger(f.winner)?f.winner:null,lose=f=>win(f)===null?null:f.a===f.winner?f.b:f.a;
  const slots=[[null,null],[null,null],[lose(q),win(e)],[win(q),win(q2)]],labels=[['Rank 1','Rank 2'],['Rank 3','Rank 4'],['Q1 loser','Eliminator winner'],['Q1 winner','Q2 winner']];
  for(let k=0;k<4;k++){const n=k+31,f=known(n),ids=[f?.a??slots[k][0],f?.b??slots[k][1]],node=lgE('article','v440-node v440-node-'+k+' '+v440StageClass(n));nodes.push(node);node.append(lgRow(lgE('strong','v440-stage-title',v440Stage(n).toUpperCase()),lgSmall('M'+n)));const stripe=lgE('div','v440-stripe');stripe.style.background='linear-gradient(90deg,'+(LG_PALETTE[ids[0]]?.[0]||'#8290a4')+','+(LG_PALETTE[ids[1]]?.[0]||'#b69c60')+')';node.append(stripe);
  const m=f?.auction?lgReg(f):null;for(let i=0;i<2;i++){const id=ids[i],inn=m?.live?.innings?.find(x=>x.team===(i?'b':'a')),row=lgE('div','v440-bracket-team'),name=lgE('div','v440-bracket-name');if(Number.isInteger(id))name.append(lgLogo(id,true));name.append(lgE('strong','',Number.isInteger(id)?lgTeamName(id,s):labels[k][i]));row.append(name,lgE('strong',win(f)===id&&id!==null?'lg-good':'',inn?inn.total+'/'+inn.wickets:'—'));node.append(row);}
- const venue=lgVenue(f?.venue??s.playoffVenues?.[k]);const stadium=lgE('small','v441-stadium',venue?.name||'Venue pending');stadium.title=venue?.name||'Venue pending';node.append(stadium);node.append(lgSmall(win(f)!==null?'✓ '+lgTeamName(win(f),s)+' won'+(f.superOvers?.length?' · Super Over':''):f?.status==='tiebreak'?'Super Over required':lgCurrentFixture(s)?.no===n?'Next match':ids.every(Number.isInteger)?'Scheduled':k===3?'Awaiting finalists':k===2?'Awaiting qualifiers':'Awaiting league standings'));
+ const venue=lgVenue(f?.venue??s.playoffVenues?.[k]);const stadium=lgE('small','v441-stadium',venue?.name||'Venue pending');stadium.title=venue?.name||'Venue pending';node.append(stadium);node.append(lgSmall(win(f)!==null?lgTeamName(win(f),s)+' won'+(f.superOvers?.length?' · Super Over':''):f?.status==='tiebreak'?'Super Over required':lgCurrentFixture(s)?.no===n?'Next match':ids.every(Number.isInteger)?'Scheduled':k===3?'Awaiting finalists':k===2?'Awaiting qualifiers':'Awaiting league standings'));
  if(f?.auction){node.tabIndex=0;node.setAttribute('role','button');node.onclick=()=>lgReview(f,s);node.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();lgReview(f,s);}};}graph.append(node);
  }
  const draw=()=>{const g=graph.getBoundingClientRect();if(!g.width||!g.height)return;const r=nodes.map(n=>{const b=n.getBoundingClientRect();return {l:(b.left-g.left)*1000/g.width,r:(b.right-g.left)*1000/g.width,t:(b.top-g.top)*1000/g.height,b:(b.bottom-g.top)*1000/g.height};}),cx=b=>(b.l+b.r)/2,mid=(a,b)=>(a+b)/2,y=mid(r[0].b,r[2].t),z=mid(r[2].b,r[3].t),p0=Math.max(3,r[0].l-16),q2left=cx(r[2])-60,q2right=cx(r[2])+60;const d=[`M${r[0].l} ${mid(r[0].t,r[0].b)} H${p0} V${mid(r[3].t,r[3].b)} H${r[3].l-4}`,`M${cx(r[0])} ${r[0].b} V${y} H${q2left} V${r[2].t-3}`,`M${cx(r[1])} ${r[1].b} V${y} H${q2right} V${r[2].t-3}`,`M${cx(r[2])} ${r[2].b} V${z} H${cx(r[3])} V${r[3].t-3}`];svg.querySelectorAll('g > path').forEach((x,i)=>x.setAttribute('d',d[i]));};if(typeof requestAnimationFrame==='function')requestAnimationFrame(draw);if(typeof ResizeObserver==='function'){const ro=new ResizeObserver(()=>{if(!graph.isConnected){ro.disconnect();return;}draw();});ro.observe(graph);}
@@ -8748,7 +8748,7 @@ function v440ArchiveOpen(s,key){lgHistorySeason=s.number;lgHistorySection=key;v4
 function lgHistoryUI(){
  const s=lg.seasons.find(x=>x.number===lgHistorySeason);
  if(s){const section=lgHistorySection||'results';if(section==='fixtures'){lgShell.append(lgFixtureStage(s));return;}if(section==='standings'){const p=lgPointsCard(s);p.classList.add('v440-standings');lgShell.append(p);return;}if(section==='squads'){lgRoot().dataset.v440Fit='squads';lgShell.append(lgHistorySquads(s));return;}if(section==='awards'){lgRoot().dataset.v440Fit='awards';lgShell.append(lgHistoryAwards(s));return;}
- lgRoot().dataset.v440Fit='results';const p=lgE('section','v440-result-hero'),t=lgE('div','v440-champion'),name=lgE('div','lg-grow');name.append(lgSmall('SEASON '+s.number+' · '+s.format+' CHAMPION'),lgE('h2','',lgTeamName(s.champion,s)));t.append(lgLogo(s.champion),name,lgIcon(LG_TROPHY));const runner=lgE('div','v441-runner');runner.append(lgLogo(s.runnerUp,true),lgSmall('Runner-up'),lgE('strong','lg-grow',lgTeamName(s.runnerUp,s)));const footer=lgE('div','v441-result-footer'),pot=lgE('div','lg-grow');pot.append(lgSmall('Player of the Tournament'),lgE('strong','',s.awards?.pots?.name||'—'));footer.append(pot,lgBtn('Export PDF',()=>lgSeasonPDF(s),'lg-sapphire'));p.append(t,runner,footer);if(s.archiveStatus!=='credited')p.append(lgSmall(s.archiveMessage||'Career records contribution pending'),lgBtn('Retry career Records contribution',()=>lgChange(d=>{d.seasons.find(x=>x.number===s.number).archiveStatus='pending';},false).then(lgCreditPending)));lgShell.append(p,lgBracket(s));return;}
+ lgRoot().dataset.v440Fit='results';const p=lgE('section','v440-result-hero'),t=lgE('div','v440-champion'),name=lgE('div','lg-grow');name.append(lgSmall('SEASON '+s.number+' · '+s.format+' CHAMPION'),lgE('h2','',lgTeamName(s.champion,s)));t.append(lgLogo(s.champion),name,lgIcon(LG_TROPHY));const runner=lgE('div','v441-runner'),runnerName=lgE('div','lg-grow v442-runner-name');runnerName.append(lgSmall('RUNNER-UP'),lgE('strong','',lgTeamName(s.runnerUp,s)));runner.append(lgLogo(s.runnerUp,true),runnerName);const footer=lgE('div','v441-result-footer'),pot=lgE('div','lg-grow');pot.append(lgSmall('Player of the Tournament'),lgE('strong','',s.awards?.pots?.name||'—'));footer.append(pot,lgBtn('Export PDF',()=>lgSeasonPDF(s),'lg-sapphire'));p.append(t,runner,footer);if(s.archiveStatus!=='credited')p.append(lgSmall(s.archiveMessage||'Career records contribution pending'),lgBtn('Retry career Records contribution',()=>lgChange(d=>{d.seasons.find(x=>x.number===s.number).archiveStatus='pending';},false).then(lgCreditPending)));lgShell.append(p,lgBracket(s));return;}
  const list=lg.seasons.filter(x=>lgArchiveFormat==='all'||x.format===lgArchiveFormat).slice().reverse(),p=lgE('section','v440-history');p.append(lgE('h2','','Season History'));
  const summary=lgE('div','lg-summary-ribbon');for(const [label,val] of [['Seasons',list.length],['Matches',list.reduce((n,x)=>n+x.fixtures.filter(lgIsReal).length,0)],['Champions',new Set(list.map(x=>x.champion)).size]]){const c=lgE('div');c.append(lgE('strong','',String(val)),lgSmall(label));summary.append(c);}p.append(summary,lgPills([['all','All'],['T10','T10'],['T20','T20']],lgArchiveFormat,v=>{lgArchiveFormat=v;lgArchiveSelected=null;lgRender();}));
  for(const a of list){const box=lgE('article','v440-archive'),open=lgArchiveSelected===a.number,b=lgBtn('',()=>{lgArchiveSelected=open?null:a.number;lgRender();},'v440-archive-toggle');b.setAttribute('aria-expanded',String(open));const no=lgE('div','v440-season-no');no.append(lgSmall('SEASON'),lgE('strong','',String(a.number).padStart(2,'0')),lgSmall(a.format));const sides=lgE('div','v441-season-pair');for(const [id,label] of [[a.champion,'Champion'],[a.runnerUp,'Runner-up']]){const side=lgE('div','v441-season-side'),info=lgE('div','lg-grow');side.dataset.tint=String(id);side.style.setProperty('--accent',LG_PALETTE[id][0]);info.append(lgE('strong','',lgTeamName(id,a)),lgSmall(label));side.append(lgLogo(id,true),info);sides.append(side);}b.append(no,sides,lgE('span','',open?'⌃':'⌄'));box.append(b);
@@ -9091,6 +9091,140 @@ body.mobile-dark #lg-root:not(.lg-swipe) .lg-fixture-compact .lg-mini-team[data-
 #lg-root .v440-history .v441-season-side small{font-weight:600;}
 #lg-root .v440-history .v441-season-side:first-child small{color:#8b652a;}
 body.mobile-dark #lg-root .v440-history .v441-season-side:first-child small{color:#e9c77d;}
+
+</style><style id="lg-v442-style">
+
+/* V44.2 – approved League-only light liquid-glass pill treatment.
+   Surface gradients are translucent so the actual underlying card shows through.
+   The sapphire reference is the locked Export PDF preview, including its exact stops. */
+body:not(.mobile-dark) #lg-root{
+ --v442-glass-top:#eef9ff90;--v442-glass-mid:#a7d6f76e;--v442-glass-low:#669ed59e;
+ --v442-glass-edge:#527da2;--v442-glass-ink:#163d64;--v442-glass-shade:#34649a50;
+}
+body:not(.mobile-dark) #lg-root :is(button,select){
+ --v442-glass-top:#eef9ff90;--v442-glass-mid:#a7d6f76e;--v442-glass-low:#669ed59e;
+ --v442-glass-edge:#527da2;--v442-glass-ink:#163d64;--v442-glass-shade:#34649a50;
+}
+body:not(.mobile-dark) #lg-root :is(button.lg-orange,button.lg-test,button.lg-mobile-theme,button.lg-v436-theme){
+ --v442-glass-top:#fff3cb90;--v442-glass-mid:#edca806e;--v442-glass-low:#ba90469e;--v442-glass-edge:#a7894d;--v442-glass-ink:#644619;--v442-glass-shade:#976b3250;
+}
+body:not(.mobile-dark) #lg-root :is(button.lg-primary,button.lg-chosen){
+ --v442-glass-top:#e3fff090;--v442-glass-mid:#9ed9bf6e;--v442-glass-low:#4b9f809e;--v442-glass-edge:#609e85;--v442-glass-ink:#174d38;--v442-glass-shade:#32775a50;
+}
+body:not(.mobile-dark) #lg-root :is(button.lg-danger,button.lg-delete,button.lg-cancel-nav,button.lg-back:not(.v441-home)){
+ --v442-glass-top:#ffedf490;--v442-glass-mid:#e9abc46e;--v442-glass-low:#bb77909e;--v442-glass-edge:#b8919f;--v442-glass-ink:#803f54;--v442-glass-shade:#964f6c50;
+}
+body:not(.mobile-dark) #lg-root :is(button.v441-starline){
+ --v442-glass-top:#ede3fb90;--v442-glass-mid:#cbb5e66e;--v442-glass-low:#a08bc89e;--v442-glass-edge:#a292c0;--v442-glass-ink:#4c3c79;--v442-glass-shade:#775e9e50;
+}
+body:not(.mobile-dark) #lg-root .lg-menu-ribbon button.lg-nav{
+ --v442-glass-top:color-mix(in srgb,var(--nav-edge) 15%,#ffffff90);
+ --v442-glass-mid:color-mix(in srgb,var(--nav-edge) 43%,transparent);
+ --v442-glass-low:color-mix(in srgb,var(--nav-edge) 62%,transparent);
+ --v442-glass-edge:var(--nav-edge);--v442-glass-ink:var(--nav-ink);--v442-glass-shade:color-mix(in srgb,var(--nav-edge) 32%,transparent);
+}
+body:not(.mobile-dark) #lg-root .lg-menu-ribbon button.lg-cancel-nav{
+ --v442-glass-edge:#b8919f;--v442-glass-ink:#803f54;
+}
+body:not(.mobile-dark) #lg-root :is(.lg-v423-pills .lg-pill-selected,.lg-format .lg-chosen,.lg-v424-import-tabs button[aria-pressed=true]){
+ --v442-glass-top:#fff0d890;--v442-glass-mid:#f5c58d6e;--v442-glass-low:#d58b459e;--v442-glass-edge:#d1924c;--v442-glass-ink:#94501d;--v442-glass-shade:#b7743650;
+}
+body:not(.mobile-dark) #lg-root .v440-playoff :is(button.lg-primary,button.lg-monaco-resume){
+ --v442-glass-top:color-mix(in srgb,var(--stage) 12%,#ffffff90);
+ --v442-glass-mid:color-mix(in srgb,var(--stage) 43%,transparent);
+ --v442-glass-low:color-mix(in srgb,var(--stage) 62%,transparent);
+ --v442-glass-edge:var(--stage);--v442-glass-ink:var(--stage-ink);
+}
+body:not(.mobile-dark) #lg-root button.v440-team-select{
+ --v442-glass-top:color-mix(in srgb,var(--accent) 15%,#ffffff90);
+ --v442-glass-mid:color-mix(in srgb,var(--accent) 43%,transparent);
+ --v442-glass-low:color-mix(in srgb,var(--accent) 62%,transparent);
+ --v442-glass-edge:color-mix(in srgb,var(--accent) 65%,#71839b);
+ --v442-glass-ink:#25354b;
+}
+body:not(.mobile-dark) #lg-root.lg-swipe .lg-head .lg-back{
+ --v442-glass-top:#eef9ff90;--v442-glass-mid:#a7d6f76e;--v442-glass-low:#669ed59e;--v442-glass-edge:#527da2;--v442-glass-ink:#163d64;--v442-glass-shade:#34649a50;
+}
+body:not(.mobile-dark) #lg-root button.lg-delete.active{
+ --v442-glass-top:#e3fff090;--v442-glass-mid:#9ed9bf6e;--v442-glass-low:#4b9f809e;--v442-glass-edge:#609e85;--v442-glass-ink:#174d38;--v442-glass-shade:#32775a50;
+}
+/* Content cards are not pill controls; retain archive/record card surfaces and team colors.
+   Repetition of id raises specificity beyond older important declarations without changing selectors elsewhere. */
+body:not(.mobile-dark) #lg-root#lg-root#lg-root:not(.lg-swipe-dark) :is(button:not(.v440-archive-toggle):not(.lg-archive-card):not(.v440-award-record):not(.lg-roster-card):not(.lg-edit):not(.lg-rivalry-pick),select){
+ background:linear-gradient(165deg,var(--v442-glass-top) 0%,var(--v442-glass-mid) 44%,var(--v442-glass-low) 100%)!important;
+ border:1px solid var(--v442-glass-edge)!important;color:var(--v442-glass-ink)!important;
+ box-shadow:inset 0 1px 1px #f8fdffdc,inset 0 -1px 2px var(--v442-glass-shade),0 3px 8px #25394d2e!important;
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+/* Existing button dimensions, shapes and focus/disabled behavior are preserved. */
+body:not(.mobile-dark) #lg-root#lg-root#lg-root:not(.lg-swipe-dark) button:focus-visible{outline:2px solid var(--v442-glass-edge)!important;outline-offset:2px;}
+/* Header: restore sapphire glass in dark mode; gold mode control both modes.
+   Do not affect the main ATHLIX app or embedded scoreboard itself. */
+body.mobile-dark #lg-root#lg-root .lg-head,#lg-root#lg-root.lg-swipe-dark .lg-head{
+ background:linear-gradient(150deg,#305676bd,#18354ebd 55%,#13273be0)!important;
+ border-color:#527b9c!important;box-shadow:inset 0 1px 1px #8ab5d855,0 3px 9px #0004!important;
+}
+body.mobile-dark #lg-root#lg-root .lg-head :is(.lg-mobile-theme,.lg-v436-theme),#lg-root#lg-root.lg-swipe-dark .lg-head .lg-mobile-theme{
+ background:linear-gradient(165deg,#fff1b523,#b48e4226 44%,#8b66332b)!important;
+ color:#f8e4b5!important;border-color:#b39a63!important;box-shadow:inset 0 1px 1px #e8d2a160,0 3px 8px #0004!important;
+}
+body.mobile-dark #lg-root#lg-root[data-page=dashboard] .lg-head .v441-home{
+ background:linear-gradient(145deg,#ffffff26,transparent),rgba(66,114,173,.34)!important;color:#c4dcfa!important;border-color:#698fbb!important;
+}
+/* Standings only; preserve distinct NRR sign colors, qualifiers and gold points. */
+body.mobile-dark #lg-root#lg-root .v442-standing-table th{background:linear-gradient(125deg,#284e77,#183651)!important;color:#e6f0ff!important;}
+body.mobile-dark #lg-root#lg-root .v442-standing-table td.lg-good{color:#73e1a9!important;}
+body.mobile-dark #lg-root#lg-root .v442-standing-table td.lg-bad{color:#ff8491!important;}
+body.mobile-dark #lg-root#lg-root .v442-standing-table td:nth-child(7){color:#f1c568!important;font-weight:850;}
+#lg-root .v440-award-rows[data-award-tab="runs"] .v441-award-track span{background:linear-gradient(90deg,#428b80,#8fcbbe);}
+#lg-root[data-page=records] .lg-records-v423{margin:0 auto!important;width:100%;max-width:850px;align-self:flex-start;}
+#lg-root[data-v440-fit=legacy]{overflow:auto;}
+/* Team name and primary logo only, not the achievements, trophies or card fill. */
+#lg-root[data-page=dashboard] .lg-franchise[data-tint="2"]{--v442-franchise-ink:#ffb4c2;}
+#lg-root[data-page=dashboard] .lg-franchise[data-tint="3"]{--v442-franchise-ink:#b7ffd3;}
+#lg-root[data-page=dashboard] .lg-franchise[data-tint="4"]{--v442-franchise-ink:#efd0ff;}
+#lg-root[data-page=dashboard] .lg-franchise[data-tint="5"]{--v442-franchise-ink:#ffcb9f;}
+body:not(.mobile-dark) #lg-root[data-page=dashboard] .lg-franchise[data-tint="2"]{--v442-franchise-ink:#ffc2ca;}
+body:not(.mobile-dark) #lg-root[data-page=dashboard] .lg-franchise[data-tint="3"]{--v442-franchise-ink:#d2ffd5;}
+body:not(.mobile-dark) #lg-root[data-page=dashboard] .lg-franchise[data-tint="4"]{--v442-franchise-ink:#3b0757;}
+body:not(.mobile-dark) #lg-root[data-page=dashboard] .lg-franchise[data-tint="5"]{--v442-franchise-ink:#ffdaac;}
+#lg-root#lg-root[data-page=dashboard] .lg-franchise:is([data-tint="2"],[data-tint="3"],[data-tint="4"],[data-tint="5"]) :is(.lg-name,svg.lg-logo:not(.lg-mini-logo)){
+ color:var(--v442-franchise-ink)!important;
+}
+body:not(.mobile-dark) #lg-root[data-page=dashboard] .lg-franchise[data-tint="4"] .lg-name{text-shadow:0 1px 1px #ffffff25;}
+/* Locked season result card. Match both logo columns, keep original sizes of Export PDF control. */
+body:not(.mobile-dark) #lg-root#lg-root .v440-result-hero{
+ background:linear-gradient(155deg,rgba(255,233,172,.42),transparent 43%),radial-gradient(ellipse at 95% 100%,#d4ac57b8,transparent 80%),linear-gradient(110deg,#886037ed,#b58b45e8 52%,#c9a45cc9)!important;
+ border-color:#bc9757!important;box-shadow:inset 0 1px 2px #fff3cfb0,inset 0 -1px 2px #6e4d3760,0 8px 20px #79603b24!important;
+}
+#lg-root .v440-result-hero .v441-runner{gap:8px;}
+#lg-root .v440-result-hero .v441-runner .lg-logo{width:34px;height:34px;flex:none;}
+#lg-root .v442-runner-name{display:grid;gap:2px;min-width:0;line-height:1.15;}
+#lg-root .v442-runner-name strong{font-size:clamp(15px,4vw,20px);}
+#lg-root .v440-result-hero .v441-result-footer strong{font-size:clamp(15px,4vw,20px);}
+body:not(.mobile-dark) #lg-root#lg-root .v440-result-hero .v440-champion h2{color:#583500!important;}
+body:not(.mobile-dark) #lg-root#lg-root .v440-result-hero :is(.v442-runner-name strong,.v441-result-footer strong){color:#302212!important;}
+body:not(.mobile-dark) #lg-root#lg-root .v440-result-hero small{color:#44311e!important;}
+body:not(.mobile-dark) #lg-root .v440-result-hero .v440-champion svg:not(.lg-logo){color:#65451b;}
+body.mobile-dark #lg-root#lg-root .v440-result-hero .v440-champion h2{color:#f6cf73!important;}
+body.mobile-dark #lg-root#lg-root .v440-result-hero :is(.v442-runner-name strong,.v441-result-footer strong){color:#f5ead8!important;}
+body.mobile-dark #lg-root#lg-root .v440-result-hero small{color:#e0d6c2!important;}
+body.mobile-dark #lg-root .v440-result-hero .v440-champion svg:not(.lg-logo){color:#f6cf73;}
+/* Bracket top pair: reserve the same header, team and venue tracks.
+   Preserve existing stage fills, team score colors, card dimensions wherever space permits. */
+#lg-root .v440-graph :is(.v440-node-0,.v440-node-1){display:grid;grid-template-rows:1.2em 3px repeat(2,minmax(2.55em,1fr)) minmax(2.3em,1fr) auto;align-content:start;justify-content:stretch;align-items:center;gap:3px;font-size:clamp(9px,2.7vw,14px);}
+#lg-root .v440-graph :is(.v440-node-0,.v440-node-1) .lg-row{justify-content:space-between;align-items:start;}
+#lg-root .v440-graph :is(.v440-node-0,.v440-node-1) .v440-bracket-team{align-self:stretch;min-height:0;}
+#lg-root .v440-graph :is(.v440-node-0,.v440-node-1) .v441-stadium{align-self:start;min-height:2.3em;}
+#lg-root .v440-bracket-team>strong{white-space:nowrap;flex:none;}
+#lg-root .v440-legend small:first-child{color:#008457!important;}
+#lg-root .v440-legend small:last-child{color:#c52438!important;}
+body.mobile-dark #lg-root .v440-legend small:first-child{color:#34e7a1!important;}
+body.mobile-dark #lg-root .v440-legend small:last-child{color:#ff6475!important;}
+@media(max-width:760px){
+ #lg-root .v440-graph{grid-template-rows:minmax(142px,29fr) minmax(21px,7fr) minmax(123px,26fr) minmax(21px,7fr) minmax(123px,29fr);}
+ #lg-root[data-v440-fit=results] .v440-graph{grid-template-rows:minmax(142px,29fr) minmax(21px,7fr) minmax(115px,26fr) minmax(21px,7fr) minmax(115px,29fr);min-height:414px;flex-shrink:0;}
+}
 
 </style></body>
 </html>
