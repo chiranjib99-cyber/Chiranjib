@@ -8998,7 +8998,7 @@ async function lgStartMatchEngine(){if(lgBusy||lgFrame)return;const s=lg.current
 function lgCloseEngine(){if(!lgFrame)return;const info=lgEngineInfo;try{lgFrame.contentWindow.__athLeaguePause?.();}catch{}lgFrame.remove();lgFrame=null;lgEngineInfo=null;window.__athLeagueOuterTheme?.(null);lgPage=lgEngineReturn||'dashboard';lgEngineReturn='dashboard';lgRender();if(info&&!info.readOnly&&lg.current?.active?.token===info.token){try{const m=lgReadJournal(lg.current.active)?.auctions[0]?.cricket?.series?.matches?.[0];if(m?.status==='completed'&&m.live?.completed)lgAcceptMatch(info.token);}catch(e){console.warn('League checkpoint read failed',e);}}}
 function lgSeasonBatAverages(season){const totals=Object.create(null);for(const f of season?.fixtures||[]){if(!lgIsReal(f))continue;for(const inn of lgReg(f)?.live?.innings||[])for(const b of inn.bat||[]){if(!b.entered)continue;const key=String(b.id);const q=totals[key]||(totals[key]={runs:0,outs:0});q.runs+=Number(b.runs)||0;q.outs+=Number(!!b.out);}}return Object.fromEntries(Object.entries(totals).map(([id,q])=>[id,q.outs?(q.runs/q.outs).toFixed(2):null]));}
 function lgSetRibbonTheme(dark){if(!matchMedia('(max-width:760px)').matches){try{localStorage.setItem('athlix-league-desktop-live-theme',dark?'1':'0');}catch{}}window.__athLeagueOuterTheme?.(!!dark);const b=lgShell.querySelector('.lg-v436-theme');if(b){b.textContent=dark?'◐ Light':'☾ Dark';b.setAttribute('aria-pressed',String(dark));}try{lgFrame?.contentWindow.__athLeagueSetTheme?.(!!dark);}catch{}}
-function lgLaunchEngine(info){if(!info.readOnly){const season=lg.current,fixture=season?.fixtures?.find(f=>f.no===info.fixtureNo);info={...info,batAverages:lgSeasonBatAverages(season),xiVisual:fixture?Object.fromEntries(['a','b'].map(t=>[t,{color:LG_PALETTE[fixture[t]][0],logo:lgLogo(fixture[t],true).outerHTML}])):{}};}lgAssert(!lgFrame,'Close the existing fixture first.');lgEngineInfo=info;lgRoot().classList.remove('v446-playoff-screen');lgRoot().classList.add('lg-engine-view');lgRoot().dataset.page='engine';lgShell.replaceChildren();const bar=lgE('div','lg-head lg-v436-ribbon');info.dark=document.body.classList.contains('mobile-dark');if(!matchMedia('(max-width:760px)').matches){try{const saved=localStorage.getItem('athlix-league-desktop-live-theme');if(saved!==null)info.dark=saved==='1';}catch{}}window.__athLeagueOuterTheme?.(info.dark);const theme=lgBtn(info.dark?'◐ Light':'☾ Dark',()=>lgSetRibbonTheme(!document.body.classList.contains('mobile-dark')),'lg-v436-theme');bar.append(lgBtn(info.readOnly?'‹ Back':'‹ League',lgCloseEngine,'lg-back'),lgE('strong','lg-grow',info.readOnly?info.fixtureLabel:'Season '+info.season+' · Match '+info.fixtureNo+'/34'),theme);lgShell.append(bar);const frame=lgE('iframe','lg-engine-frame');frame.title=info.fixtureLabel;frame.setAttribute('allow','clipboard-write; web-share');const source=document.getElementById('lg-engine-source').textContent.trim(),bytes=Uint8Array.from(atob(source),c=>c.charCodeAt(0)),html=new TextDecoder().decode(bytes);const config=JSON.stringify(info).replace(/</g,'\\u003c');frame.srcdoc=html.replace(/<head[^>]*>/i,m=>m+'<script>window.__ATHLIX_LEAGUE_CONFIG='+config+';<\/script>');lgFrame=frame;frame.addEventListener('load',()=>{if(lgFrame===frame)lgSetRibbonTheme(document.body.classList.contains('mobile-dark'));},{once:true});lgShell.append(frame);}
+function lgLaunchEngine(info){if(!info.readOnly){const season=lg.current,fixture=season?.fixtures?.find(f=>f.no===info.fixtureNo);info={...info,batAverages:lgSeasonBatAverages(season),xiVisual:fixture?Object.fromEntries(['a','b'].map(t=>[t,{color:LG_PALETTE[fixture[t]][0],logo:lgLogo(fixture[t],true).outerHTML}])):{}};}lgAssert(!lgFrame,'Close the existing fixture first.');lgEngineInfo=info;lgRoot().classList.remove('v446-playoff-screen');delete lgRoot().dataset.v440Fit;lgRoot().classList.add('lg-engine-view');lgRoot().dataset.page='engine';lgShell.replaceChildren();const bar=lgE('div','lg-head lg-v436-ribbon');info.dark=document.body.classList.contains('mobile-dark');if(!matchMedia('(max-width:760px)').matches){try{const saved=localStorage.getItem('athlix-league-desktop-live-theme');if(saved!==null)info.dark=saved==='1';}catch{}}window.__athLeagueOuterTheme?.(info.dark);const theme=lgBtn(info.dark?'◐ Light':'☾ Dark',()=>lgSetRibbonTheme(!document.body.classList.contains('mobile-dark')),'lg-v436-theme');bar.append(lgBtn(info.readOnly?'‹ Back':'‹ League',lgCloseEngine,'lg-back'),lgE('strong','lg-grow',info.readOnly?info.fixtureLabel:'Season '+info.season+' · Match '+info.fixtureNo+'/34'),theme);lgShell.append(bar);const frame=lgE('iframe','lg-engine-frame');frame.title=info.fixtureLabel;frame.setAttribute('allow','clipboard-write; web-share');const source=document.getElementById('lg-engine-source').textContent.trim(),bytes=Uint8Array.from(atob(source),c=>c.charCodeAt(0)),html=new TextDecoder().decode(bytes);const config=JSON.stringify(info).replace(/</g,'\\u003c');frame.srcdoc=html.replace(/<head[^>]*>/i,m=>m+'<script>window.__ATHLIX_LEAGUE_CONFIG='+config+';<\/script>');lgFrame=frame;frame.addEventListener('load',()=>{if(lgFrame===frame)lgSetRibbonTheme(document.body.classList.contains('mobile-dark'));},{once:true});lgShell.append(frame);}
 
 
 async function lgAcceptMatch(token){if(!lg.current?.active||lg.current.active.token!==token)return false;const active=lg.current.active;if(lgLegacyTest(lg.current)){alert('This old test season must be restarted before playing official matches.');return false;}let result;try{result=lgReadJournal(active);const auction=result.auctions[0],m=auction.cricket.series.matches[0];lgAssert(m.status==='completed'&&m.live?.completed&&!m.devSample&&m.live.innings.length===2&&m.live.sequence>0,'Only a genuinely completed ball-by-ball match can be saved.');lgAssert(m.live.innings.every(i=>i.status==='completed'&&i.legal>=0),'Incomplete innings cannot be saved.');if(!active.superOver){lgAssert(ath33Complete(auction)&&ath33ReportValid(m),'Match scorecard validation failed.');v41Extract(auction);}else{lgAssert(m.live.innings.every(i=>i.legal<=6&&i.wickets<=2),'Invalid Super Over score.');}}catch(e){alert('Match not accepted: '+e.message);return false;}
@@ -9367,7 +9367,7 @@ function vRemoved(next){
 function vQueue(){if((live46.enabled&&!live46.held)||!vPlayer||!vReady||live46.blocked||live46.applying||live46.starting)return;clearTimeout(vTimer);vStatus='Sync pending';if(vLink)a46Paint();vTimer=setTimeout(()=>vSync(false).catch(vFail),650)}
 function vFail(e){if(live46.blocked)return a46Warn(e);if(v461Conflict(e)&&live46.ready){live46.problem='Refreshing saved games';setTimeout(v461Refresh,400);return}vStatus=e.message||String(e);if(vLink&&vPlayer)a46Paint();const o=vDialog?.querySelector('output');if(o)o.textContent=vStatus}
 function vScreen(title,desc=''){
- const box=document.createElement('section');vDialog.replaceChildren(box);
+ const box=document.createElement('section');vDialog.replaceChildren(box);vDialog.scrollTop=0;
  const text=(t,tag='p')=>{const el=document.createElement(tag);el.textContent=t;box.append(el);return el};
  text('ATHLIX   /   OWN YOUR GAME','b');text(title,'h2');if(desc)text(desc,'small');
  const btn=(t,fn,cls='')=>{const el=text(t,'button');el.type='button';el.className=cls;el.onclick=async()=>{if(el.disabled)return;el.disabled=true;try{await fn()}catch(e){vFail(e)}finally{el.disabled=false}};return el};
@@ -10057,10 +10057,13 @@ async function vInspect(uid,after='',expanded=false){
  }
  text('Last active · '+date463(m.lastActive),'small');
  btn('← Back to users',()=>vAdmin(after),'back463');
- if(uid!==vWho.uid)btn(m.blocked?'Reactivate':'Suspend cloud access',async()=>{if(!confirm('Change cloud access for '+m.email+'?'))return;await vCall('admin/block',{uid,blocked:!m.blocked});await vInspect(uid,after,expanded)},m.blocked?"primary":"warn463");
+ const isOwner=uid===vWho.uid;
+ const suspend=btn(m.blocked?'Reactivate cloud access':'Suspend cloud access',async()=>{if(isOwner||!confirm('Change cloud access for '+(m.email||uid)+'?'))return;await vCall('admin/block',{uid,blocked:!m.blocked});await vInspect(uid,after,expanded)},m.blocked?'primary':'warn463');
+ suspend.disabled=isOwner;
+ if(isOwner)text('The administrator account cannot be suspended.','small').className='guard464';
  const del=async(kind,id,name)=>{
  if(!confirm('Remove '+name+' from '+m.email+'?'))return;
- if(kind==='clear'&&prompt('This permanently clears cloud data. Type the account email to confirm.')!==m.email)return;
+ if(kind==='clear'){const key=m.email||uid;if(prompt('This permanently clears cloud data. Type '+key+' to confirm.')!==key)return;}
  await vCall('admin/remove',{uid,kind,id,rev:m.rev,epoch:m.epoch});await vInspect(uid,after,true);
  };
  const d=text('','details');d.className='history463';d.open=expanded;
@@ -10069,11 +10072,15 @@ async function vInspect(uid,after='',expanded=false){
  for(const [id,t,date] of results.slice().sort((a,b)=>(b[2]||0)-(a[2]||0))){
   const row=lgE('article'),remove=btn('Delete',()=>del('series',id,t),'danger del463');
   remove.setAttribute('aria-label','Delete '+t);
-  row.append(lgE('strong','',t),lgE('small','ok463','Completed'),lgE('small','',date463(date)),remove);
+  row.append(lgE('strong','',t),lgE('small','ok463 completed464','Completed'),lgE('small','',date463(date)),remove);
   d.append(row);
  }
  const seasonsRow=text('League seasons','div');seasonsRow.className='count463';seasonsRow.append(lgE('strong','',seasons.length));
- if(!m.leagueId&&!m.liveLeague&&!m.seasons){text('','hr');btn('Clear all cloud data',()=>del('clear','','all cloud data'),'danger')}
+ const protectedLeague=!!(m.leagueId||m.liveLeague||m.leagueCount||m.seasons||seasons.length);
+ text('','hr');
+ const clear=btn('Clear all cloud data',()=>{if(!protectedLeague)return del('clear','','all cloud data')},'danger clear464');
+ clear.disabled=protectedLeague;
+ if(protectedLeague)text('League data is protected. Individual series can still be deleted.','small').className='guard464';
 }
 async function vBoot(){
  vDialog=document.createElement('dialog');vDialog.id='v45-panel';document.body.append(vDialog);
@@ -10725,5 +10732,49 @@ body.mobile-dark #lg-root#lg-root .s463-table .lg-profile-badge[data-kind=elite]
 #lg-root#lg-root#lg-root:is([data-v440-fit=squads],[data-page=team]){padding-top:max(3px,env(safe-area-inset-top))!important;padding-bottom:max(4px,env(safe-area-inset-bottom))!important}
 
 </style>
+<style id="v464-ui-fixes">
+/* Archived fixtures open in the same viewport-sized engine as live fixtures. */
+#lg-root#lg-root.lg-engine-view{overflow:hidden!important;padding:0!important}
+#lg-root#lg-root.lg-engine-view>.lg-shell{width:100%!important;max-width:none!important;height:100%!important;max-height:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;margin:0!important;padding:0!important;gap:0!important}
+#lg-root#lg-root.lg-engine-view>.lg-shell>.lg-engine-frame{flex:1 1 0%;min-width:0;min-height:0;width:100%;height:0;border:0}
+/* Archived squad title: neutral glass, a restrained franchise accent, readable emblems. */
+#lg-root#lg-root#lg-root[data-v440-fit=squads] .v440-roster-head{
+ background:linear-gradient(145deg,#ffffffed,color-mix(in srgb,var(--accent) 13%,#e8edf5))!important;
+ border:1px solid color-mix(in srgb,var(--accent) 44%,#a6b6c9)!important;
+ border-left:3px solid var(--accent)!important;
+ box-shadow:inset 0 1px 1px #fff,0 3px 8px #263c5614!important;
+ --emblem464:#174b9b;
+}
+#lg-root#lg-root#lg-root[data-v440-fit=squads] .v440-roster-head[data-tint="1"]{--emblem464:#795719}
+#lg-root#lg-root#lg-root[data-v440-fit=squads] .v440-roster-head[data-tint="2"]{--emblem464:#a61d3a}
+#lg-root#lg-root#lg-root[data-v440-fit=squads] .v440-roster-head[data-tint="3"]{--emblem464:#12683e}
+#lg-root#lg-root#lg-root[data-v440-fit=squads] .v440-roster-head[data-tint="4"]{--emblem464:#682d91}
+#lg-root#lg-root#lg-root[data-v440-fit=squads] .v440-roster-head[data-tint="5"]{--emblem464:#87452d}
+#lg-root#lg-root#lg-root[data-v440-fit=squads] .v440-roster-head :is(h2,strong,small){color:#20364c!important;text-shadow:none!important}
+#lg-root#lg-root#lg-root[data-v440-fit=squads] .v440-roster-head .lg-logo{color:var(--emblem464)!important;opacity:1!important;filter:none!important;flex:none;stroke:currentColor}
+body.mobile-dark #lg-root#lg-root#lg-root[data-v440-fit=squads] .v440-roster-head{background:linear-gradient(145deg,#26374b,color-mix(in srgb,var(--accent) 14%,#182638))!important;box-shadow:inset 0 1px #ffffff25,0 3px 8px #0003!important}
+body.mobile-dark #lg-root#lg-root#lg-root[data-v440-fit=squads] .v440-roster-head :is(h2,strong,small){color:#eaf1fc!important}
+body.mobile-dark #lg-root#lg-root#lg-root[data-v440-fit=squads] .v440-roster-head .lg-logo{color:color-mix(in srgb,var(--accent) 42%,#fff)!important}
+/* The administration dialog keeps a consistent width regardless of account permissions. */
+body #v45-panel.admin463{width:min(500px,94vw);max-height:88dvh;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#8da6be transparent}
+body.mobile-dark #v45-panel.admin463{scrollbar-color:#647d96 transparent}
+body #v45-panel.admin463::-webkit-scrollbar{width:5px;height:5px}
+body #v45-panel.admin463::-webkit-scrollbar-track{background:transparent}
+body #v45-panel.admin463::-webkit-scrollbar-thumb{background:#8da6be;border-radius:9px}
+body.mobile-dark #v45-panel.admin463::-webkit-scrollbar-thumb{background:#647d96}
+body #v45-panel.admin463 section{padding:18px;gap:9px;min-width:0}
+body #v45-panel.admin463 section .completed464{display:inline-flex;align-items:center;justify-content:center;justify-self:start;white-space:nowrap;font-weight:700;font-size:11px;padding:3px 9px;border-radius:999px;color:#135c42!important;background:linear-gradient(145deg,#ebfff4,#b8e8cd);border:1px solid #8ac7a3;box-shadow:inset 0 1px 1px #fff9}
+body.mobile-dark #v45-panel.admin463 section .completed464{color:#b2f6cc!important;background:linear-gradient(145deg,#295845,#173c30);border-color:#548d71;box-shadow:inset 0 1px #ffffff21}
+body #v45-panel.admin463 section button.warn463{background:linear-gradient(145deg,#fff9e6,#f4e2b9)!important;border:1px solid #bf9a56!important;color:#785010!important}
+body #v45-panel.admin463 section button.clear464{background:linear-gradient(145deg,#fff0f3,#f1d6df)!important;border:1px solid #bb7d90!important;color:#912b48!important}
+body.mobile-dark #v45-panel.admin463 section button.warn463{background:linear-gradient(145deg,#4d3d28,#342a20)!important;color:#ffdb9a!important}
+body.mobile-dark #v45-panel.admin463 section button.clear464{background:linear-gradient(145deg,#4d2e3d,#34232f)!important;color:#ffb8c7!important}
+body #v45-panel.admin463 section button:disabled{opacity:.6;cursor:not-allowed}
+body #v45-panel.admin463 section .guard464{font-size:11px;color:var(--secondary)!important;margin-top:-5px}
+body #v45-panel.admin463 .history463 article{grid-template-columns:auto minmax(0,1fr) auto;min-width:0;background:var(--wash)}
+body #v45-panel.admin463 .history463 article .del463{width:auto;white-space:nowrap}
+@media(max-width:360px){body #v45-panel.admin463 section{padding:12px}body #v45-panel.admin463 .history463 article{gap:5px;padding:7px}}
+</style>
+
 </body>
 </html>
