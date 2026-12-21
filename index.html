@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATHLIX V46.2 League · OWN YOUR GAME</title>
+<title>ATHLIX V46.3 League · OWN YOUR GAME</title>
 <style>
 :root{
   color-scheme: light;
@@ -4573,7 +4573,7 @@ body #v45-panel section button:disabled{opacity:.65}
 
 <main class="wrap">
   <section id="dd-home" class="dd-home-panel" aria-label="ATHLIX Home">
-   <div class="v416-top"><span>ATHLIX · V46.2 LEAGUE</span><button id="home-theme-toggle" class="mobile-theme-switch" type="button" aria-pressed="false" aria-label="Enable mobile dark mode">☾ Dark</button></div>
+   <div class="v416-top"><span>ATHLIX · V46.3 LEAGUE</span><button id="home-theme-toggle" class="mobile-theme-switch" type="button" aria-pressed="false" aria-label="Enable mobile dark mode">☾ Dark</button></div>
    <div class="dd-home-hero ath3120-hero">
     <svg class="v416-orb" viewBox="0 0 180 180" aria-hidden="true"><defs><radialGradient id="v416-ball" cx=".3" cy=".25" r=".8"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".42" stop-color="#b9b4e7" stop-opacity=".6"/><stop offset=".8" stop-color="#70baa9" stop-opacity=".4"/><stop offset="1" stop-color="#7666b3" stop-opacity=".2"/></radialGradient></defs><circle cx="90" cy="90" r="77" fill="none" stroke="#fff" opacity=".4"/><circle cx="90" cy="90" r="66" fill="url(#v416-ball)" stroke="#fff" stroke-opacity=".7"/><g transform="rotate(-35 90 90)" fill="none" stroke="#fff" stroke-opacity=".7"><path d="M79 25Q48 90 79 155M86 24Q57 90 86 156M94 24Q65 90 94 156M101 25Q73 90 101 155" stroke-width="1.5" stroke-dasharray="5 3"/></g><ellipse cx="90" cy="90" rx="85" ry="30" transform="rotate(-35 90 90)" fill="none" stroke="#fff" opacity=".45"/></svg>
     <h1>ATHLIX</h1><div class="ath3120-kicker">OWN YOUR GAME</div>
@@ -4588,7 +4588,7 @@ body #v45-panel section button:disabled{opacity:.65}
    <h2 class="ath3120-label">YOUR ROAD TO GLORY</h2><div class="ath3120-road"><div>Auction</div><span>›</span><div>Squad</div><span>›</span><div>Playing XI</div><span>›</span><div>Match</div><span>›</span><div>Champion</div></div>
    <section id="ath30-results-page" hidden aria-label="Series Results"><div class="ath30-results-head"><button type="button" id="ath30-results-back" class="ath30-back v416-home-nav">← Home</button><h2>Series Results</h2></div><div id="ath30-results-filters" class="ath30-filters" role="group" aria-label="Filter series"></div><div id="ath30-results-list"></div><div id="ath30-results-detail" hidden></div></section>
    <section id="v41-page" hidden aria-label="ATHLIX Records"><header class="v41-hero"><div class="v41-top"><button id="v41-back" type="button" class="v416-home-nav">← Home</button><button id="v41-refresh" type="button" hidden>Retry</button></div><div class="v411-heading"><div><h1>ATHLIX Records</h1><p>All-time cricket achievements</p></div></div><div id="v41-count"></div></header><p id="v41-status" class="v41-status" role="status" aria-live="polite"></p><div id="v41-formats" class="v41-tabs" role="group" aria-label="Format"></div><div id="v41-categories" class="v41-tabs" role="group" aria-label="Record category"></div><p id="v41-note"></p><div id="v41-cards"></div><div hidden></div></section>
-   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V46.2 LEAGUE</small></footer>
+   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V46.3 LEAGUE</small></footer>
   </section>
   <section class="hero">
     <div class="hero-shell glass">
@@ -4917,7 +4917,7 @@ const vGet=(k,d)=>JSON.parse(vLocal(vScope+k,JSON.stringify(d))),vPut=(k,v)=>loc
 const vUnique=a=>[...new Set(a)];
 
 const KEY=vScope+'dream-draft-multiple-auctions-v1',LEGACY_KEY=vScope+'two-player-tracker-v1',FORMAT='dream-draft-v5',DEFAULT_BUDGET=100000;
-// V46.2. Keep guest and legacy JSON readable. Compress only large player snapshots.
+// V46.3. Keep guest and legacy JSON readable. Compress only large player snapshots.
 const vPackTag='ATH45:L1:';
 let vLastPack=null;
 // Release a signed-in checkpoint only after that exact revision and its archive are safe.
@@ -9100,7 +9100,7 @@ function v441SeasonStrip(s,last){
  else p.append(title);
  return p;
 }
-function lgDashboard(){const s=lg.current,last=lg.seasons.at(-1),hero=lgE('section','lg-hero');hero.append(lgIcon(LG_TROPHY),lgE('h1','','ATHLIX LEAGUE'),lgSmall('SIX TEAMS. ONE LEGACY.'));if(!s&&last){const win=lgE('div','lg-hero-winner','Season '+last.number+' Winner · '+lgTeamName(last.champion,last));hero.append(win);}lgShell.append(hero);const h=v441SeasonStrip(s,last);if(h)lgShell.append(h);lgShell.append(lgFranchises());const action=lgPanel();if(!s){if(last?.archivedOnly){action.append(lgBtn('Start Season '+(last.number+1),()=>lgNavigate('retention'),'lg-primary lg-full'));}else if(last){action.append(lgBtn('View Season '+last.number+' Results',()=>{v440HistoryOrigin='dashboard';lgHistorySeason=last.number;lgHistorySection='results';lgNavigate('history');},'lg-orange lg-full'),lgBtn('Start Season '+(last.number+1),()=>lgNavigate('retention'),'lg-primary lg-full'));}else action.append(lgBtn('Start Season 1',async()=>{if(await lgChange(lgStartSetup,false))lgNavigate('setup');},'lg-primary lg-full'));}else if(['setup','pool','allocation','core'].includes(s.stage)){action.append(lgBtn({setup:'Continue Season Setup',pool:'Generate / Upload Player Pool',allocation:'Resume Swipe Players',core:'Select Core Players'}[s.stage],()=>lgNavigate(s.stage),'lg-primary lg-full'));}else if(s.stage==='test-end'){action.append(lgE('h3','','Test season reached the final screen'),lgSmall('No champion is declared. Restart this season from setup; current-season allocations and results will be discarded.'),lgBtn('Restart current season',lgCancelSeason,'lg-primary lg-full'));}else{const f=lgCurrentFixture(s);if(f){action.append(lgMatchPreview(s,f,!!s.active));let finished=false;if(s.active){try{finished=!!lgReadJournal(s.active)?.auctions[0]?.cricket?.series?.matches?.[0]?.live?.completed;}catch{}}if(s.active){const card=action.querySelector('.lg-monaco');card.querySelector('.lg-monaco-footer').append(lgBtn(finished?'View Result':'Resume Match →',lgOpenMatch,'lg-monaco-resume'));action.classList.add('lg-monaco-action');}else {action.querySelector('.lg-monaco-footer').append(lgBtn(f.status==='tiebreak'?'Play Super Over':f.no>=31&&!s.playoffReady?'Set Playoff Venues':'Start Match '+f.no,lgOpenMatch,'lg-monaco-resume lg-monaco-start'));action.classList.add('lg-monaco-action');}}}action.classList.add('lg-dashboard-action');lgShell.append(action);const nav=lgE('nav','lg-menu-ribbon');nav.setAttribute('aria-label','League menu');for(const [label,key,symbol] of [['Points Table','standings','points'],['Fixtures','fixtures','calendar'],['League Records','records','trophy'],['Season History','history','history'],['Compare Teams','compare','compare'],['Starline','starline','trophy']]){if(!s&&['standings','fixtures','starline'].includes(key))continue;const b=lgBtn('',()=>{if(key==='history'){lgHistorySeason=null;v440HistoryOrigin='history';}if(key==='starline')v440StarSeason=null;lgNavigate(key);},'lg-nav');b.dataset.nav=key;b.setAttribute('aria-label',label);b.append(lgE('span','',({standings:'Points Table',fixtures:'Fixtures',records:'Records',history:'History',compare:'Compare',starline:'Starline'})[key]));nav.append(b);}if(s&&s.stage!=='completed'){nav.classList.add('lg-eight');nav.append(lgBtn('Cancel / Restart Season',lgCancelSeason,'lg-nav lg-cancel-nav'));}nav.classList.add('lg-star-menu');nav.style.setProperty('grid-template-columns','repeat('+(!s?3:matchMedia('(max-width:760px)').matches?3:7)+',minmax(0,1fr))','important');if(s&&matchMedia('(max-width:760px)').matches)nav.lastElementChild.style.setProperty('grid-column','1/-1','important');if(!s)nav.classList.add('v440-four');lgShell.append(nav,lgSmall('ATHLIX · OWN YOUR GAME'));}
+function lgDashboard(){const s=lg.current,last=lg.seasons.at(-1),hero=lgE('section','lg-hero');hero.append(lgIcon(LG_TROPHY),lgE('h1','','ATHLIX LEAGUE'),lgSmall('SIX TEAMS. ONE LEGACY.'));if(!s&&last){const win=lgE('div','lg-hero-winner','Season '+last.number+' Winner · '+lgTeamName(last.champion,last));hero.append(win);}lgShell.append(hero);const h=v441SeasonStrip(s,last);if(h)lgShell.append(h);lgShell.append(lgFranchises());const action=lgPanel();if(!s){if(last?.archivedOnly){action.append(lgBtn('Start Season '+(last.number+1),()=>lgNavigate('retention'),'lg-primary lg-full'));}else if(last){action.append(lgBtn('View Season '+last.number+' Results',()=>{v440HistoryOrigin='dashboard';lgHistorySeason=last.number;lgHistorySection='results';lgNavigate('history');},'lg-orange lg-full'),lgBtn('Start Season '+(last.number+1),()=>lgNavigate('retention'),'lg-primary lg-full'));}else action.append(lgBtn('Start Season 1',async()=>{if(await lgChange(lgStartSetup,false))lgNavigate('setup');},'lg-primary lg-full'));}else if(['setup','pool','allocation','core'].includes(s.stage)){action.append(lgBtn({setup:'Continue Season Setup',pool:'Generate / Upload Player Pool',allocation:'Resume Swipe Players',core:'Select Core Players'}[s.stage],()=>lgNavigate(s.stage),'lg-primary lg-full'));}else if(s.stage==='test-end'){action.append(lgE('h3','','Test season reached the final screen'),lgSmall('No champion is declared. Restart this season from setup; current-season allocations and results will be discarded.'),lgBtn('Restart current season',lgCancelSeason,'lg-primary lg-full'));}else{const f=lgCurrentFixture(s);if(f){action.append(lgMatchPreview(s,f,!!s.active));let finished=false;if(s.active){try{finished=!!lgReadJournal(s.active)?.auctions[0]?.cricket?.series?.matches?.[0]?.live?.completed;}catch{}}if(s.active){const card=action.querySelector('.lg-monaco');card.querySelector('.lg-monaco-footer').append(lgBtn(finished?'View Result':'Resume Match →',lgOpenMatch,'lg-monaco-resume'));action.classList.add('lg-monaco-action');}else {action.querySelector('.lg-monaco-footer').append(lgBtn(f.status==='tiebreak'?'Play Super Over':f.no>=31&&!s.playoffReady?'Set Playoff Venues':'Start Match '+f.no,lgOpenMatch,'lg-monaco-resume lg-monaco-start'));action.classList.add('lg-monaco-action');}}}action.classList.add('lg-dashboard-action');lgShell.append(action);const nav=lgE('nav','lg-menu-ribbon');nav.setAttribute('aria-label','League menu');for(const [label,key,symbol] of [['Points Table','standings','points'],['Fixtures','fixtures','calendar'],['League Records','records','trophy'],['Season History','history','history'],['Compare Teams','compare','compare'],['Starline','starline','trophy']]){if(!s&&['standings','fixtures','starline'].includes(key))continue;const b=lgBtn('',()=>{if(key==='history'){lgArchiveSelected=null;lgHistorySeason=null;v440HistoryOrigin='history';}if(key==='starline')v440StarSeason=null;lgNavigate(key);},'lg-nav');b.dataset.nav=key;b.setAttribute('aria-label',label);b.append(lgE('span','',({standings:'Points Table',fixtures:'Fixtures',records:'Records',history:'History',compare:'Compare',starline:'Starline'})[key]));nav.append(b);}if(s&&s.stage!=='completed'){nav.classList.add('lg-eight');nav.append(lgBtn('Cancel / Restart Season',lgCancelSeason,'lg-nav lg-cancel-nav'));}nav.classList.add('lg-star-menu');nav.style.setProperty('grid-template-columns','repeat('+(!s?3:matchMedia('(max-width:760px)').matches?3:7)+',minmax(0,1fr))','important');if(s&&matchMedia('(max-width:760px)').matches)nav.lastElementChild.style.setProperty('grid-column','1/-1','important');if(!s)nav.classList.add('v440-four');lgShell.append(nav,lgSmall('ATHLIX · OWN YOUR GAME'));}
 let lgStarScope='latest',lgStarFormat='all';
 function lgStarlineData(done){const base=ath28Starline(done),fast=new Map(),awards=new Map();for(const m of done){if(m.status!=='completed'||!m.live?.completed||m.devSample)continue;for(const i of m.live.innings||[])for(const b of i.bat||[]){const n=b.v41Fifty;if(!b.entered||b.runs<50||!Number.isInteger(n)||n<=0||n>b.balls)continue;const k=b.name,old=fast.get(k);if(!old||n<old.value)fast.set(k,{name:b.name,value:n,display:n+' balls'});}if(m.potm?.name){const k=m.potm.name;awards.set(k,(awards.get(k)||0)+1);}}return [...base,{label:'FASTEST FIFTY',color:'#C77D45',lower:true,rows:[...fast.values()].sort((a,b)=>a.value-b.value||a.name.localeCompare(b.name)).slice(0,5)},{label:'PLAYER OF THE MATCH',color:'#B76A92',rows:[...awards].map(([name,value])=>({name,value,display:String(value)})).sort((a,b)=>b.value-a.value||a.name.localeCompare(b.name)).slice(0,5)}];}
 function lgRenderStarline(box,done){const grid=simEl('div','ath28-starline');for(const cat of lgStarlineData(done)){const card=simEl('div','ath28-star-card');card.append(simEl('h3','',cat.label));if(!cat.rows.length)card.append(simEl('small','ath28-star-empty','No records yet'));cat.rows.forEach((p,i)=>{const row=simEl('div','ath28-star-row'),name=simEl('div','ath28-star-name'),bar=simEl('div','ath28-star-track'),fill=simEl('span');fill.style.width=(100*(cat.lower?cat.rows[0].value/p.value:p.value/cat.rows[0].value))+'%';fill.style.background=cat.color;bar.append(fill);name.append(simEl('span','',p.name),bar);const value=simEl('div','ath28-star-value');value.append(v445StarScore(cat,p));if(p.innings)value.append(simEl('small','',p.innings+' Inn'));row.append(simEl('span','ath28-star-rank',String(i+1)),name,value);card.append(row);});grid.append(card);}box.append(grid);}
@@ -9136,7 +9136,9 @@ function lgTeamUI(){
  const t=lg.teams[lgFocusTeam],hero=lgE('section','lg-team-profile'),accent=LG_PALETTE[t.id][0];hero.style.setProperty('--profile-accent',accent);const title=lgE('div','lg-grow');title.append(lgE('h2','',t.name),lgSmall(t.home?[lgVenue(t.home)?.name,lgVenue(t.home)?.country].filter(Boolean).join(' · '):'Home ground not set'));hero.append(lgRow(lgLogo(t.id),title,lgBtn('Rename',()=>lgRename(t.id))));
  const details=()=>{const p=lgPanel(),stats=lgFranchiseStats(t.id);p.append(lgE('h3','','Franchise career'),lgSmall(stats.champ+' championships · '+stats.runner+' runner-up · '+stats.playoffs+' playoff appearances'),lgSmall(stats.p+' matches · '+stats.w+' wins · '+stats.l+' losses · '+stats.t+' ties'),lgE('h3','','Core player history'));for(const x of t.coreHistory)p.append(lgSmall(LG_ROLES[x.slot]+' · '+(x.player?.name||'Player')+' · S'+x.start+'–S'+x.end+' · '+x.reason));if(!t.coreHistory.length)p.append(lgSmall('No previous core contracts.'));lgModal(t.name+' · History',p);};hero.append(lgRow(lgE('strong','lg-grow','Squad · '+t.squad.length+'/15'),lgBtn('Franchise History',details)));lgShell.append(hero);
  const composition=lgE('div','lg-profile-composition');for(const [label,value] of [...['BAT','WK','AR','BOWL'].map(r=>[r,t.squad.filter(p=>p.role===r).length]),['IND',t.squad.filter(p=>p.country==='India').length],['OS',t.squad.filter(p=>p.country!=='India').length]]){const cell=lgE('span');cell.append(lgSmall(label),lgE('strong','',String(value)));composition.append(cell);}lgShell.append(composition);
- const roster=lgE('section','lg-profile-roster');roster.style.setProperty('--profile-accent',accent);roster.append(lgRow(lgE('h3','lg-grow','SQUAD ROSTER'),lgSmall(t.squad.length+' Players')));const cols=lgE('div','lg-profile-columns'),cut=Math.ceil(t.squad.length/2);for(const group of [t.squad.slice(0,cut),t.squad.slice(cut)]){const col=lgE('div','lg-profile-column');for(const p of group){const c=t.core.findIndex(x=>x?.playerId===p.id),row=lgE('div','lg-profile-player'),name=lgE('div','lg-profile-player-name'),badges=lgE('div','lg-profile-badges');name.append(lgE('strong','',p.name),lgSmall(p.country+' · Age '+p.age));const badge=(text,kind)=>{const b=lgE('span','lg-profile-badge',text);b.dataset.kind=kind;badges.append(b);};badge(p.role,p.role);if(p.country!=='India')badge('OS','OS');if(c>=0)badge(['C','VC','Elite I','Elite II'][c],c<2?['C','VC'][c]:'elite');row.append(name,badges);col.append(row);}cols.append(col);}if(!t.squad.length)roster.append(lgSmall('No players allocated yet.'));else roster.append(cols);lgShell.append(roster);
+ const season=lg.current||lg.seasons.at(-1)||{fixtures:[]};
+ const roster=t.squad.length?squadTable463(season,{...t,players:t.squad},true):lgSmall('No players allocated yet.');
+ lgShell.append(roster);
 }
 function lgPointsCard(s){const panel=lgPanel('League Standings · Season '+s.number),rows=lgStanding(s),q=lgQualification(s,rows),table=lgE('table','lg-table');const hr=lgE('tr');for(const h of ['#','Team','P','W','L','T','Pts','NRR'])hr.append(lgE('th','',h));table.append(hr);rows.forEach((r,i)=>{const tr=lgE('tr');tr.append(lgE('td',q.get(r.id)==='Q'?'lg-good':q.get(r.id)==='E'?'lg-bad':'',String(i+1)+(q.get(r.id)?' '+q.get(r.id):'')));const td=lgE('td','lg-team-cell'),team=lgE('div','lg-row');team.style.gap='3px';const squad=(s.squads||s.setupSquads)?.find(t=>t.id===r.id),source=squad||lg.teams[r.id],ps=source.players||source.squad||[];const holder=lgE('div','lg-standing-name');holder.append(lgE('strong','',lgTeamName(r.id,s)));for(const [j,label] of ['c','vc'].entries())holder.append(lgSmall(label+': '+(ps.find(p=>p.id===source.core?.[j]?.playerId)?.name||'—')));td.append(holder);if(i===4)tr.classList.add('lg-cutoff');tr.append(td);for(const n of [r.p,r.w,r.l,r.t,r.pts])tr.append(lgE('td','',String(n)));tr.append(lgE('td',lgNrr(r)>0?'lg-good':lgNrr(r)<0?'lg-bad':'',r.p?(lgNrr(r)>0?'+':'')+lgNrr(r).toFixed(3):'—'));table.append(tr);});table.classList.add('lg-dual-table','v442-standing-table');panel.append(table,lgSmall('Q: Qualified · E: Eliminated · NRR uses full quota for all-out innings.'));const details=lgE('details');details.open=lgRecentOpen;details.ontoggle=()=>lgRecentOpen=details.open;details.append(lgE('summary','','Recent Form · Last 5 matches'));for(const r of rows){const line=lgE('div','lg-form-line'),team=lgE('span','',lgTeamName(r.id,s)),f=lgE('div','lg-form');for(const x of r.form.slice(-5))f.append(lgE('span',x,x));if(!r.form.length)f.append(lgSmall('—'));line.append(team,f);details.append(line);}details.append(lgSmall('Oldest → Newest'));panel.append(details);return panel;}
 function lgStandingsUI(){const s=lg.current||lg.seasons.filter(x=>!x.archivedOnly).at(-1);lgShell.append(s?.fixtures.length?lgPointsCard(s):lgPanel('No matches yet'));if(lgResultMatch)lgShell.append(lgBtn('‹ Match Result',()=>lgNavigate('match-result'),'lg-back lg-center-action'));}
@@ -9146,7 +9148,7 @@ function lgFixturesUI(){const s=lg.current||lg.seasons.filter(x=>!x.archivedOnly
 
 
 function lgPlayoffSetupUI(){const s=lg.current;if(!s||s.fixtures.length<31||s.playoffReady){lgNavigate('dashboard');return;}const p=lgPanel('Playoff venues');if(s.fixtures.some(f=>f.status==='skipped'))p.append(lgSmall('Test bracket only. Qualification slots are placeholders, not official results.'));const grid=lgE('div','lg-six-grid lg-playoff-grid');for(const [i,name] of ['Qualifier 1','Eliminator','Qualifier 2','Final'].entries()){const tile=lgE('div','lg-team-tile');tile.append(lgSmall(name),lgVenueSelector(s.playoffVenues[i],s.format,v=>lgChange(d=>{lgAssert(!d.current.homes.includes(v),'Playoff venue cannot be a franchise home ground.');d.current.playoffVenues[i]=v;if(d.current.fixtures[30+i])d.current.fixtures[30+i].venue=v;}),s.homes));grid.append(tile);}p.append(grid,lgBtn('Confirm Playoff Venues',async()=>{if(await lgChange(d=>{d.current.playoffReady=true;},false))lgNavigate('dashboard');},'lg-primary lg-full'));lgShell.append(p);}
-function lgReview(f,s){if(!f.auction)return;lgEngineReturn=lgPage;const a=lgClone(f.auction);a.cricket.simulation.page='match-scorecard';a.cricket.simulation.view=true;a.cricket.series.viewMatch=0;const seed={activeId:a.id,auctions:[a],home:false,retained:[],venueHistory:[],v40VenueBest:{},recordsPending:[]};lgLaunchEngine({readOnly:true,seed,key:'athlix-league-review-'+v41UUID(),fixtureLabel:'Season '+s.number+' · Match '+f.no+' Scorecard',fixtureNo:f.no,season:s.number,stage:f.stage});}
+function lgReview(f,s){if(!f.auction)return;lgClosePopover();lgModalNode?.remove();lgModalNode=null;lgEngineReturn=lgPage;const a=lgClone(f.auction);a.cricket.simulation.page='match-scorecard';a.cricket.simulation.view=true;a.cricket.series.viewMatch=0;const seed={activeId:a.id,auctions:[a],home:false,retained:[],venueHistory:[],v40VenueBest:{},recordsPending:[]};lgLaunchEngine({readOnly:true,seed,key:'athlix-league-review-'+v41UUID(),fixtureLabel:'Season '+s.number+' · Match '+f.no+' Scorecard',fixtureNo:f.no,season:s.number,stage:f.stage});}
 function lgFranchiseStats(id,filter=lg.seasons){const out={champ:0,runner:0,playoffs:0,p:0,w:0,l:0,t:0,high:null,low:null,bigRuns:0,bigWickets:0,streak:0};let streak=0;for(const s of filter){if(s.champion===id)out.champ++;if(s.runnerUp===id)out.runner++;if(s.qualifiers?.includes(id))out.playoffs++;for(const f of s.fixtures){if(!lgIsReal(f)||![f.a,f.b].includes(id))continue;out.p++;if(f.winner===id){out.w++;streak++;out.streak=Math.max(out.streak,streak);}else{streak=0;if(f.winner===null)out.t++;else out.l++;}const m=lgReg(f),team=f.a===id?'a':'b',inn=m.live.innings.find(i=>i.team===team),opp=m.live.innings.find(i=>i.team!==team);out.high=out.high===null?inn.total:Math.max(out.high,inn.total);out.low=out.low===null?inn.total:Math.min(out.low,inn.total);if(m.winner===team){if(inn.reason==='chased')out.bigWickets=Math.max(out.bigWickets,10-inn.wickets);else out.bigRuns=Math.max(out.bigRuns,inn.total-opp.total);}}}return out;}
 function lgHistoryOriginal(){if(lgHistorySeason===null){const p=lgPanel('Season History');if(!lg.seasons.length)p.append(lgSmall('No completed seasons yet.'));for(const s of lg.seasons.slice().reverse())p.append(lgBtn('Season '+s.number+' · '+s.format+' · '+lgTeamName(s.champion,s)+' Champion',()=>{lgHistorySeason=s.number;lgRender();}));lgShell.append(p);return;}const s=lg.seasons.find(x=>x.number===lgHistorySeason);if(!s){lgHistorySeason=null;lgHistoryOriginal();return;}const p=lgPanel('Season '+s.number+' · Results'),banner=lgE('div','lg-banner');banner.append(lgIcon(LG_TROPHY),lgSmall('CHAMPION'),lgE('h2','',lgTeamName(s.champion,s)),lgSmall('Runner-up: '+lgTeamName(s.runnerUp,s)));p.append(lgBtn('‹ All seasons',()=>{lgHistorySeason=null;lgRender();}),banner,lgSmall('Player of the Tournament: '+(s.awards?.pots?.name||'—')),lgSmall('Permanent career contribution: '+(s.archiveStatus||'pending')+(s.archiveMessage?' · '+s.archiveMessage:'')),lgBtn('Export Season PDF',()=>lgSeasonPDF(s),'lg-primary'));if(s.archiveStatus!=='credited')p.append(lgBtn('Retry career Records contribution',()=>{lgChange(d=>{d.seasons.find(x=>x.number===s.number).archiveStatus='pending';},false).then(lgCreditPending);}));lgShell.append(p,lgPointsCard(s),lgBracket(s));const awards=lgPanel('Season awards');for(const [key,label] of [['runs','Top 5 run scorers'],['wickets','Top 5 wicket takers']]){awards.append(lgE('h3','',label));for(const [i,x] of (s.awards?.[key]||[]).entries())awards.append(lgRow(lgSmall((i+1)+'. '+x.name),lgE('strong','',String(x[key]))));}for(const rows of Object.values(s.awards?.records||{}))for(const [label,val] of rows)awards.append(lgRow(lgSmall(label),lgE('strong','',val)));lgShell.append(awards);const squads=lgPanel('Historical squads & retention');for(const t of s.squads||[]){const d=lgE('details');d.append(lgE('summary','',lgTeamName(t.id,s)+' · '+t.players.length+' players'));for(const pl of t.players){const c=t.core.findIndex(x=>x?.playerId===pl.id);d.append(lgSmall(pl.name+' · '+pl.role+' · '+pl.country+' · Age '+pl.age+(c>=0?' · '+LG_ROLES[c]:'')));}for(const x of t.coreHistory||[])d.append(lgSmall((x.player?.name||'Player')+' · S'+x.start+'–S'+x.end+' · '+x.reason));squads.append(d);}lgShell.append(squads);const matches=lgPanel('All match results');for(const f of s.fixtures)matches.append(lgFixtureCard(f,s));lgShell.append(matches);}
 function lgHeadToHead(a,b,seasons){let p=0,wa=0,wb=0,t=0,ha=null,hb=null,ca=null,cb=null,pa=0,pb=0,playoffs=0;for(const s of seasons)for(const f of s.fixtures){if(!lgIsReal(f)||!([f.a,f.b].includes(a)&&[f.a,f.b].includes(b)))continue;p++;if(f.winner===a)wa++;else if(f.winner===b)wb++;else t++;if(f.no>30){playoffs++;if(f.winner===a)pa++;if(f.winner===b)pb++;}const inns=lgReg(f).live.innings;for(const i of inns){const id=f[i.team];if(id===a&&(!ha||i.total>ha.total))ha={total:i.total,wickets:i.wickets};else if(id===b&&(!hb||i.total>hb.total))hb={total:i.total,wickets:i.wickets};}const chase=inns[1];if(chase&&chase.total>inns[0].total&&f[chase.team]===f.winner){if(f.winner===a)ca=Math.max(ca??0,chase.total);if(f.winner===b)cb=Math.max(cb??0,chase.total);}}return {p,wa,wb,t,ha,hb,ca,cb,pa,pb,playoffs};}
@@ -9243,12 +9245,52 @@ function lgHistoryUI(){
  if(!list.length)p.append(lgSmall('No completed seasons yet.'));lgShell.append(p);
 }
 function v440PlayerStats(s,id){const map=new Map(),get=p=>{if(!map.has(p))map.set(p,{m:0,r:0,o:0,batted:false,bowled:false,w:0,c:0,l:0});return map.get(p);};for(const f of s.fixtures.filter(lgIsReal)){if(f.a!==id&&f.b!==id)continue;const side=f.a===id?'a':'b',m=lgReg(f);for(const p of m.live.rosters[side]||[])get(p.id).m++;for(const i of m.live.innings){if(i.team===side){for(const b of i.bat||[])if(b.entered){const x=get(b.id);x.batted=true;x.r+=b.runs;x.o+=Number(!!b.out);}}else for(const b of i.bowl||[])if(b.legal||b.runs||b.wickets||b.balls){const x=get(b.id);x.bowled=true;x.w+=b.wickets;x.c+=b.runs;x.l+=b.legal;}}}return map;}
+function squadTable463(s,t,profile=false){ const roster=lgE('div','s463-table'),stats=v440PlayerStats(s,t.id);
+ roster.setAttribute('role','table');if(profile)roster.classList.add('s463-profile');roster.setAttribute('aria-label',lgTeamName(t.id,s)+' squad');
+ roster.style.setProperty('--size',String(Math.max(1,t.players.length)));
+ const add=(values,head=false)=>{
+  const row=lgE('div',head?'s463-row s463-head':'s463-row');
+  row.setAttribute('role','row');
+  for(const v of values){
+   const cell=typeof v==='object'?v:lgE('span','',String(v));
+   cell.setAttribute('role',head?'columnheader':'cell');row.append(cell);
+  }
+  roster.append(row);
+ };
+ add(['PLAYER','M','RUNS','AVG','WKTS','ECON','PROFILE'],true);
+ for(const pl of t.players){
+  const x=stats.get(pl.id)||{m:0},badges=lgE('div','lg-profile-badges');
+  const badge=(v,k)=>{const b=lgE('span','lg-profile-badge',v);b.dataset.kind=k;badges.append(b)};
+  badge(pl.role,pl.role);if(pl.country!=='India')badge('OS','OS');
+  const c=(t.core||[]).findIndex(y=>y?.playerId===pl.id);
+  if(c>=0)badge(['C','VC','Elite I','Elite II'][c],c<2?['C','VC'][c]:'elite');
+  const player=lgE('span','s463-player',pl.name);
+  if(profile)player.append(lgE('span','s463-country',pl.country+' · Age '+pl.age));
+  add([player,x.m,x.batted?x.r:'—',x.batted&&x.o?(x.r/x.o).toFixed(1):'—',x.bowled?x.w:'—',x.bowled&&x.l?(6*x.c/x.l).toFixed(2):'—',badges]);
+ }
+ // Fit each cell to its available width without reserving absent profile badges.
+ function fit(){
+  if(!roster.isConnected||!roster.clientWidth)return;
+  const cells=Array.from(roster.querySelectorAll('.s463-row > *'));
+  for(const el of cells)el.style.removeProperty('font-size');
+  const sizes=cells.map(el=>{
+   const ratio=Math.min(1,el.clientWidth/Math.max(el.scrollWidth,1),el.clientHeight/Math.max(1,el.scrollHeight));
+   return ratio<1?Math.max(5,parseFloat(getComputedStyle(el).fontSize)*ratio*.96):0;
+  });
+  cells.forEach((el,i)=>{if(sizes[i])el.style.fontSize=sizes[i]+'px'});
+ }
+ requestAnimationFrame(fit);
+ if(window.ResizeObserver){
+  const observer=new ResizeObserver(()=>{if(!roster.isConnected)observer.disconnect();else fit()});
+  observer.observe(roster);
+ }
+return roster;}
 function lgHistorySquads(s){
  const p=lgE('section','v440-squads'),teams=s.squads||[],t=teams.find(x=>x.id===v440Squad)||teams[0];if(!t){p.append(lgSmall('No archived squads.'));return p;}const picker=lgE('div','v440-squad-picker');for(const x of teams){const b=lgBtn('',()=>{v440Squad=x.id;lgRender();},'v440-team-select'+(x.id===t.id?' active':''));b.style.setProperty('--accent',LG_PALETTE[x.id][0]);b.dataset.tint=String(x.id);b.append(lgLogo(x.id,true));b.setAttribute('aria-label',lgTeamName(x.id,s));b.setAttribute('aria-pressed',String(x.id===t.id));picker.append(b);}p.append(picker);const h=lgE('div','v440-roster-head');h.dataset.tint=String(t.id);h.style.setProperty('--accent',LG_PALETTE[t.id][0]);const title=lgE('div','lg-grow'),rank=lgStanding(s).findIndex(x=>x.id===t.id)+1;title.append(lgE('h2','',lgTeamName(t.id,s)),lgSmall('Season '+s.number+' · League standing '+rank));h.append(lgLogo(t.id),title,lgE('strong','',t.players.length+'/15'));p.append(h);
- const roster=lgE('section','lg-profile-roster v440-roster'),stats=v440PlayerStats(s,t.id);for(const pl of t.players){const x=stats.get(pl.id)||{m:0},row=lgE('div','lg-profile-player'),name=lgE('div','lg-profile-player-name'),badges=lgE('div','lg-profile-badges');const detail=[x.m+'M'];if(x.batted)detail.push(x.r+'R · Avg '+(x.o?(x.r/x.o).toFixed(1):'—'));if(x.bowled)detail.push(x.w+'W · Econ '+(x.l?(6*x.c/x.l).toFixed(2):'—'));name.append(lgE('strong','',pl.name),lgSmall(detail.join('  |  ')));const badge=(v,k)=>{const b=lgE('span','lg-profile-badge',v);b.dataset.kind=k;badges.append(b);};badge(pl.role,pl.role);if(pl.country!=='India')badge('OS','OS');const c=(t.core||[]).findIndex(y=>y?.playerId===pl.id);if(c>=0)badge(['C','VC','Elite I','Elite II'][c],c<2?['C','VC'][c]:'elite');row.append(name,badges);roster.append(row);}p.append(roster,lgBtn('Retention History ⌄',()=>{const d=lgPanel();for(const x of t.coreHistory||[])d.append(lgSmall((x.player?.name||'Player')+' · S'+x.start+'–S'+x.end+' · '+x.reason));if(!t.coreHistory?.length)d.append(lgSmall('No previous core contracts.'));lgModal(lgTeamName(t.id,s)+' · Retention History',d);},'lg-sapphire lg-full'));return p;
+ const roster=squadTable463(s,t);p.append(roster,lgBtn('Retention History ⌄',()=>{const d=lgPanel();for(const x of t.coreHistory||[])d.append(lgSmall((x.player?.name||'Player')+' · S'+x.start+'–S'+x.end+' · '+x.reason));if(!t.coreHistory?.length)d.append(lgSmall('No previous core contracts.'));lgModal(lgTeamName(t.id,s)+' · Retention History',d);},'lg-sapphire lg-full'));return p;
 }
 function v440AwardRecords(s){const records=Object.values(s.awards?.records||{}).flat().filter(([label])=>!['Most Runs','Most Wickets','Most Centuries'].includes(label));const over=new Map(),potm=new Map(),fifties=new Map();let tracked=0,full=0;for(const f of s.fixtures.filter(lgIsReal)){const m=lgReg(f);if(m.potm?.name)potm.set(m.potm.name,(potm.get(m.potm.name)||0)+1);for(const i of m.live.innings){for(const b of i.bat||[])if(b.entered&&b.runs>=50&&b.runs<100)fifties.set(b.name,(fifties.get(b.name)||0)+1);if(i.v440BestOverRuns){tracked++;if(i.v440TrackingFromStart)full++;for(const [name,n] of Object.entries(i.v440BestOverRuns))over.set(name,Math.max(n,over.get(name)||0));}}}const best=map=>{const max=Math.max(0,...map.values());return max?[...map].filter(([,n])=>n===max).map(([name])=>name).join(', ')+' · '+max:'—';};if(!records.some(([label])=>label==='Most Half-Centuries'))records.push(['Most Half-Centuries',best(fifties)]);return [...records,['Most Runs in an Over',tracked?best(over)+(full<s.fixtures.filter(lgIsReal).length*2?' (tracked only)':''):'— · Not recorded'],['Most Player of the Match',best(potm)]];}
-function lgHistoryAwards(s){const p=lgE('section','v440-awards'),a=s.awards||{},hero=lgE('div','v440-award-hero');hero.append(lgIcon(LG_TROPHY),lgSmall('SEASON '+s.number+' · '+s.format),lgE('h2','','Player of the Tournament'),lgE('strong','',a.pots?.name||'—'));p.append(hero);const leaders=lgE('div','v440-award-leaders');for(const [k,label] of [['runs','Most Runs'],['wickets','Most Wickets']]){const x=lgE('div');x.append(lgSmall(label),lgE('strong','',a[k]?.[0]?.name||'—'),lgE('strong','',String(a[k]?.[0]?.[k]??'—')));leaders.append(x);}p.append(leaders,lgPills([['runs','Run scorers'],['wickets','Wicket takers'],['records','Records']],v440AwardTab,v=>{v440AwardTab=v;lgRender();}));const rows=lgE('section','v440-award-rows');if(v440AwardTab==='records'){for(const [label,val] of v440AwardRecords(s)){const r=lgE('div','v440-award-record');r.append(lgSmall(label),lgE('strong','',val));r.title=String(val);r.tabIndex=0;r.setAttribute('role','button');const reveal=()=>{const content=lgPanel();content.append(lgE('strong','',String(val)));lgModal(label,content);};r.onclick=reveal;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal();}};rows.append(r);}}else {const list=a[v440AwardTab]||[],max=Math.max(1,...list.map(x=>Number(x[v440AwardTab])||0));rows.dataset.awardTab=v440AwardTab;for(const [i,x] of list.entries()){const row=lgE('div','v441-award-rank'+(i===0?' leader':'')),rank=lgE('strong','v441-rank-no',String(i+1).padStart(2,'0')),name=lgE('div','v441-rank-player'),track=lgE('div','v441-award-track'),fill=lgE('span');fill.style.width=Math.max(0,Math.min(100,100*(Number(x[v440AwardTab])||0)/max))+'%';track.append(fill);name.append(lgE('strong','',x.name),track);row.append(rank,name,lgE('strong','v441-rank-value',String(x[v440AwardTab])));rows.append(row);}if(!list.length)rows.append(lgSmall('No records yet.'));}p.append(rows,lgBtn('Starline · Season '+s.number,()=>{v440StarSeason=s.number;lgNavigate('starline');},'lg-sapphire lg-full v441-starline'));return p;}
+function lgHistoryAwards(s){const p=lgE('section','v440-awards'),a=s.awards||{},hero=lgE('div','v440-award-hero');hero.append(lgIcon(LG_TROPHY),lgSmall('SEASON '+s.number+' · '+s.format),lgE('h2','','Player of the Tournament'),lgE('strong','',a.pots?.name||'—'));p.append(hero);const leaders=lgE('div','v440-award-leaders');for(const [k,label] of [['runs','Most Runs'],['wickets','Most Wickets']]){const x=lgE('div');x.append(lgSmall(label),lgE('strong','',a[k]?.[0]?.name||'—'),lgE('strong','',String(a[k]?.[0]?.[k]??'—')));leaders.append(x);}p.append(leaders,lgPills([['runs','Run scorers'],['wickets','Wicket takers'],['records','Records']],v440AwardTab,v=>{v440AwardTab=v;lgRender();}));const rows=lgE('section','v440-award-rows');if(v440AwardTab==='records'){for(const [label,val] of v440AwardRecords(s)){const r=lgE('div','v440-award-record');r.append(lgSmall(label),lgE('strong','',val));rows.append(r);}}else {const list=a[v440AwardTab]||[],max=Math.max(1,...list.map(x=>Number(x[v440AwardTab])||0));rows.dataset.awardTab=v440AwardTab;for(const [i,x] of list.entries()){const row=lgE('div','v441-award-rank'+(i===0?' leader':'')),rank=lgE('strong','v441-rank-no',String(i+1).padStart(2,'0')),name=lgE('div','v441-rank-player'),track=lgE('div','v441-award-track'),fill=lgE('span');fill.style.width=Math.max(0,Math.min(100,100*(Number(x[v440AwardTab])||0)/max))+'%';track.append(fill);name.append(lgE('strong','',x.name),track);row.append(rank,name,lgE('strong','v441-rank-value',String(x[v440AwardTab])));rows.append(row);}if(!list.length)rows.append(lgSmall('No records yet.'));}p.append(rows,lgBtn('Starline · Season '+s.number,()=>{v440StarSeason=s.number;lgNavigate('starline');},'lg-sapphire lg-full v441-starline'));return p;}
 function v440Legacy(stats){const p=lgE('section','v440-legacy');p.append(lgRow(lgSmall('Franchise'),lgSmall('Titles'),lgSmall('Runner-up'),lgSmall('Playoffs')));for(const x of stats.slice().sort((a,b)=>b.champ-a.champ||b.runner-a.runner||b.playoffs-a.playoffs||a.team.name.localeCompare(b.team.name))){const r=lgE('div','v440-legacy-row'),name=lgE('div','v440-legacy-name');name.append(lgLogo(x.team.id,true),lgE('strong','',x.team.name));r.append(name,lgE('strong','',String(x.champ)),lgE('strong','',String(x.runner)),lgE('strong','',String(x.playoffs)));p.append(r);}return p;}
 
 function lgLegacyTest(s){return !!(s&&(s.testSetup||s.active?.test||s.stage==='test-end'||s.fixtures?.some(f=>f.status==='skipped')));}
@@ -9856,7 +9898,7 @@ async function vGuestData(){
  return {prefix,raw,incoming,rows:rows||[],l,counts,has:!!(counts.some(Boolean)||incoming.auctions.some(a=>!ath33Placeholder(a))||rows?.length||l?.current||l?.seasons.length||incoming.venueHistory?.length)};
 }
 async function vOffer(){
- const g=await vGuestData();const {btn,text}=vScreen('Bring guest progress',vAuth?.currentUser?.email+' · V46.2');
+ const g=await vGuestData();const {btn,text}=vScreen('Bring guest progress',vAuth?.currentUser?.email+' · V46.3');
  if(g.has){
  text(g.counts[0]+' auctions · '+g.counts[2]+' completed series · '+(g.l?.seasons.length||0)+' League seasons');
  text('Only transfer your own saves. Your guest progress will move after the cloud save is verified.','small');
@@ -9991,30 +10033,47 @@ async function vSync(manual=false,g=null){
  if(write||leagueWrite||g){render();syncHover();ddHomeApply()}
  }finally{vBusy=false}
 }
+function date463(n){return Number.isFinite(n)&&n>0&&Number.isFinite(new Date(n).getTime())?new Date(n).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'Date unavailable'}
+function size463(m){return (((m.bytes||0)+(m.liveBytes||0))/1024).toFixed(1)+' KiB'}
 async function vAdmin(after=''){
+ vDialog.classList.add('admin463');
  const list=await vCall('admin/users',{after});
- const {text,btn}=vScreen('Administration','Player profiles · compressed cloud snapshot size');
- btn('Activity log',async()=>{const rows=await vCall('admin/log');const ui=vScreen('Activity log','Latest 80 administrative events');ui.btn('Back',()=>vAdmin());for(const row of rows){ui.text(new Date(row.at).toLocaleString()+' · '+row.action+' '+row.kind+' '+(row.blocked===undefined?'':row.blocked?'suspended':'active'));ui.text(row.actor+' → '+row.target+' '+(row.item||''),'small')}});
+ const {text,btn}=vScreen('Administration','Player profiles · compressed cloud storage');
+ btn('Activity log',async()=>{const rows=await vCall('admin/log');const ui=vScreen('Activity log','Latest 80 administrative events');ui.btn('← Back to users',()=>vAdmin(after),'back463');for(const row of rows){ui.text(new Date(row.at).toLocaleString()+' · '+row.action+' '+row.kind+' '+(row.blocked===undefined?'':row.blocked?'suspended':'active'));ui.text(row.actor+' → '+row.target+' '+(row.item||''),'small')}});
  btn('Sign out',vLogout,'subtle');
  if(!list.length)text('No player profiles on this page.');
  for(const u of list){
- btn((u.blocked?'Suspended · ':'')+(u.email||u.uid),()=>vInspect(u.uid));
- text((u.bytes/1024).toFixed(1)+' KiB · '+(u.series||0)+' series · '+(u.seasons||0)+' seasons · '+new Date(u.lastActive).toLocaleDateString(),'small')
+ btn((u.blocked?'Suspended · ':'')+(u.email||u.uid),()=>vInspect(u.uid,after));
+ text(size463(u)+' · '+(u.series||0)+' series · '+(u.seasons||0)+' seasons · '+date463(u.lastActive),'small')
  }
  if(list.length===50)btn('Next page',()=>vAdmin(list.at(-1).uid));if(after)btn('First page',()=>vAdmin())
 }
-async function vInspect(uid){
+async function vInspect(uid,after='',expanded=false){
  const {m,results,seasons}=await vCall('admin/view',{uid});
- const {btn,text}=vScreen(m.email||uid,'Series deletion keeps permanent records. Completed League seasons are read-only.');
- btn('Back to users',()=>vAdmin());
- if(uid!==vWho.uid)btn(m.blocked?'Reactivate':'Suspend cloud access',async()=>{if(!confirm('Change cloud access for '+m.email+'?'))return;await vCall('admin/block',{uid,blocked:!m.blocked});await vInspect(uid)});
+ const {btn,text}=vScreen('Player details',m.email||uid);
+ const tiles=text('','div');tiles.className='tiles463';
+ for(const [label,val] of [['Storage',size463(m)],['Account status',m.blocked?'● Suspended':'● Active']]){
+  const item=lgE('div');item.append(lgE('small','',label),lgE('strong',label==='Storage'?'':m.blocked?'danger':'ok463',val));tiles.append(item)
+ }
+ text('Last active · '+date463(m.lastActive),'small');
+ btn('← Back to users',()=>vAdmin(after),'back463');
+ if(uid!==vWho.uid)btn(m.blocked?'Reactivate':'Suspend cloud access',async()=>{if(!confirm('Change cloud access for '+m.email+'?'))return;await vCall('admin/block',{uid,blocked:!m.blocked});await vInspect(uid,after,expanded)},m.blocked?"primary":"warn463");
  const del=async(kind,id,name)=>{
  if(!confirm('Remove '+name+' from '+m.email+'?'))return;
  if(kind==='clear'&&prompt('This permanently clears cloud data. Type the account email to confirm.')!==m.email)return;
- await vCall('admin/remove',{uid,kind,id,rev:m.rev,epoch:m.epoch});await vInspect(uid);
+ await vCall('admin/remove',{uid,kind,id,rev:m.rev,epoch:m.epoch});await vInspect(uid,after,true);
  };
- text('Series history');for(const [id,t] of results)btn('Delete · '+t,()=>del('series',id,t),'danger');
- text('League seasons · '+seasons.length);if(!m.leagueId&&!m.liveLeague&&!m.seasons)btn('Clear all cloud data',()=>del('clear','','all cloud data'),'danger');
+ const d=text('','details');d.className='history463';d.open=expanded;
+ const header=lgE('summary');header.append(lgE('span','','Series history'),lgE('span','num463',results.length));d.append(header);
+ if(!results.length)d.append(lgSmall('No completed series.'));
+ for(const [id,t,date] of results.slice().sort((a,b)=>(b[2]||0)-(a[2]||0))){
+  const row=lgE('article'),remove=btn('Delete',()=>del('series',id,t),'danger del463');
+  remove.setAttribute('aria-label','Delete '+t);
+  row.append(lgE('strong','',t),lgE('small','ok463','Completed'),lgE('small','',date463(date)),remove);
+  d.append(row);
+ }
+ const seasonsRow=text('League seasons','div');seasonsRow.className='count463';seasonsRow.append(lgE('strong','',seasons.length));
+ if(!m.leagueId&&!m.liveLeague&&!m.seasons){text('','hr');btn('Clear all cloud data',()=>del('clear','','all cloud data'),'danger')}
 }
 async function vBoot(){
  vDialog=document.createElement('dialog');vDialog.id='v45-panel';document.body.append(vDialog);
@@ -10186,7 +10245,7 @@ body.mobile-dark #lg-root .v440-result-hero,body.mobile-dark #lg-root .v440-awar
 body.mobile-dark #lg-root[data-page=dashboard] .lg-monaco.v440-playoff .lg-monaco-start{background:linear-gradient(145deg,#ffffff23,#ffffff04)!important;border-color:var(--stage)!important;color:var(--stage-ink)!important;}
 #lg-root .lg-v424-import-tabs button[aria-pressed=true]{outline-color:#c78845!important;background:linear-gradient(145deg,#ffd9a5,#e7a455)!important;color:#4c260d!important;}
 body.mobile-dark #lg-root .lg-v424-import-tabs button[aria-pressed=true]{background:linear-gradient(145deg,#7d491c,#4b2b17)!important;color:#ffd6a0!important;}
-#lg-root .v440-award-record{cursor:pointer;}#lg-root .v440-award-record strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+#lg-root .v440-award-record{cursor:default;}#lg-root .v440-award-record strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 @media(min-height:580px){#lg-root[data-v440-fit]{overflow:hidden;}#lg-root[data-v440-fit] .lg-shell{height:100%;min-height:0;display:flex;flex-direction:column;gap:5px;}#lg-root[data-v440-fit] .lg-head{flex:none;position:static;}#lg-root[data-v440-fit=squads] .v440-squads,#lg-root[data-v440-fit=awards] .v440-awards{flex:1 1 0;min-height:0;margin:auto;display:flex;flex-direction:column;}#lg-root[data-v440-fit=squads] .v440-roster{flex:1 1 0;min-height:0;grid-auto-rows:minmax(0,1fr);}#lg-root[data-v440-fit=awards] .v440-award-rows{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;}#lg-root[data-v440-fit=awards] .v440-award-rows .v440-award-record{flex:1 1 0;min-height:0;}#lg-root[data-v440-fit=legacy] .lg-records-v423{max-width:850px;width:100%;margin:auto;}}
 @media(max-width:760px){#lg-root .v440-playoff:not(.lg-monaco-upcoming) .lg-monaco-footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;}#lg-root .v440-playoff:not(.lg-monaco-upcoming) .lg-monaco-footer .lg-monaco-averages{grid-row:2;grid-column:1/-1;}#lg-root .v440-playoff:not(.lg-monaco-upcoming) .lg-monaco-footer .lg-monaco-resume{grid-column:2;grid-row:1;}#lg-root .v440-playoff .lg-monaco-average small{font-size:8px;}}
 
@@ -10591,6 +10650,80 @@ body.mobile-dark #lg-root#lg-root[data-page="compare"] [data-v446-compare-emblem
  #lg-root#lg-root#lg-root.v446-playoff-screen .v440-journey{gap:2px;padding:0}
  #lg-root#lg-root#lg-root.v446-playoff-screen .lg-fixtures-v423:has(.v440-journey){padding-block:5px;gap:3px}
 }
+</style>
+<style>
+body #v45-panel.admin463{--ink:#192f49;--secondary:#425c78;--wash:#e3eefbed;--edge:#a8bfd9;--back:#d4e7fa;--backink:#204d7b;--amber:#815109;--warnedge:#ba883b;--rose:#ba7586}
+body.mobile-dark #v45-panel.admin463{--ink:#f5f9ff;--secondary:#ccdbed;--wash:#30465ff5;--edge:#597594;--back:#244a75;--backink:#ebf5ff;--amber:#ffda94;--warnedge:#c99a50;--rose:#b96f85;--ok:#8ce7bc;background:linear-gradient(133deg,#24374df7,#142237f2)}
+body #v45-panel.admin463 section{gap:11px}
+body #v45-panel.admin463 section button.back463{background:linear-gradient(160deg,#ffffff1f,transparent),var(--back)!important;color:var(--backink)!important;border-color:#729bc6!important;box-shadow:inset 0 1px 1px #ffffff55,0 2px 5px #19284012!important}
+body #v45-panel.admin463 section button.warn463{background:transparent!important;border-color:var(--warnedge)!important;color:var(--amber)!important}
+body #v45-panel.admin463 section button.danger{background:transparent!important;border-color:var(--rose)!important}
+body #v45-panel.admin463 section .ok463{color:var(--ok)!important}
+.admin463 .tiles463{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.admin463 :is(.tiles463>div,summary,.count463){display:flex;gap:5px;background:var(--wash);border-radius:12px;padding:11px;align-items:center;justify-content:space-between}
+.admin463 .tiles463>div{flex-direction:column;align-items:flex-start}
+.admin463 strong{font-size:14px;overflow-wrap:anywhere}
+.admin463 summary{cursor:pointer;list-style:none;font-weight:650}
+.admin463 summary::-webkit-details-marker{display:none}
+.admin463 summary:after{content:'⌄';font-size:18px;line-height:1}
+.admin463 details[open] summary:after{transform:rotate(180deg)}
+.admin463 .num463{margin-left:auto;border-radius:20px;padding:1px 8px;background:#819cc432}
+.admin463 details article{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 8px;padding:10px;border:1px solid var(--edge);margin-top:8px;border-radius:12px}
+.admin463 article strong{grid-column:1/-1}
+body #v45-panel.admin463 section button.del463{min-height:34px;padding:4px 8px;font-size:12px}
+.admin463 details>small{display:block;margin:8px}
+body #v45-panel.admin463 section hr{margin:2px 0}
+#lg-root#lg-root#lg-root:is([data-v440-fit=squads],[data-page=team]){
+ --ice:#183653;--frost:#405d7c;--rim:#91afd1;--stripe:#659ce51c;--panel:linear-gradient(140deg,#ffffffde,#dfeefbb8);
+ background:radial-gradient(ellipse at top left,#fae7ce,transparent 65%),linear-gradient(145deg,#e5dff0,#bed9ed)!important;
+ height:100vh!important;height:100dvh!important;overflow:hidden!important;box-sizing:border-box;padding:clamp(3px,1vh,12px) clamp(4px,1vw,14px)!important;
+}
+body.mobile-dark #lg-root#lg-root#lg-root:is([data-v440-fit=squads],[data-page=team]){
+ --ice:#f0f6ff;--frost:#c4d8ec;--rim:#6183a9;--stripe:#7b9dc21f;--panel:linear-gradient(135deg,#314b69de,#152b45f0);
+ background:radial-gradient(ellipse at top left,#493b59,transparent 65%),linear-gradient(145deg,#24334e,#132b40)!important
+}
+#lg-root#lg-root:is([data-v440-fit=squads],[data-page=team]) .lg-shell,#lg-root#lg-root[data-v440-fit=squads] .v440-squads{
+ display:flex!important;flex-direction:column!important;gap:clamp(3px,.75vh,9px)!important;min-height:0!important;width:100%!important;max-width:920px!important;margin:0 auto!important
+}
+#lg-root#lg-root:is([data-v440-fit=squads],[data-page=team]) .lg-shell{height:100%!important}
+#lg-root#lg-root[data-v440-fit=squads] .v440-squads{flex:1 1 0!important}
+#lg-root#lg-root[data-v440-fit=squads] .v440-squad-picker{flex:none}
+#lg-root#lg-root#lg-root[data-v440-fit=squads] .v440-squads button{min-height:0!important;height:clamp(28px,5vh,43px)!important;padding:1px 3px!important;flex:none}
+#lg-root#lg-root#lg-root[data-v440-fit=squads] .v440-team-select.active{outline:2px solid var(--accent);outline-offset:-2px}
+#lg-root#lg-root .v440-team-select .lg-logo{height:clamp(20px,4vh,30px);width:auto}
+#lg-root#lg-root .v440-roster-head{padding:clamp(3px,.7vh,9px) 10px;background:linear-gradient(130deg,#416dad,#597fb8,#30598d)!important;background:linear-gradient(130deg,color-mix(in srgb,var(--accent) 60%,#122548),color-mix(in srgb,var(--accent) 50%,#475878),color-mix(in srgb,var(--accent) 50%,#142440))!important;box-shadow:inset 0 1px 1px #fff8,0 3px 7px #14274921}
+#lg-root#lg-root#lg-root .v440-roster-head :is(h2,strong,small){color:white!important;text-shadow:0 1px 3px #14294955}
+#lg-root#lg-root .v440-roster-head .lg-logo{height:clamp(26px,5vh,44px);width:auto}
+#lg-root#lg-root .s463-table{display:grid;grid-template-rows:clamp(21px,4vh,36px) repeat(var(--size),minmax(0,1fr));flex:1 1 0;min-height:0;min-width:0;width:100%;border-radius:13px;border:1px solid var(--rim);overflow:hidden;background:var(--panel);box-shadow:inset 0 1px 2px #ffffff80,0 5px 14px #223b5617;backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%);color:var(--ice)}
+#lg-root .s463-row{display:grid;grid-template-columns:29% 6% 10% 10% 9% 11% 25%;align-items:stretch;min-height:0;padding:0 clamp(3px,1vw,13px);border-bottom:1px solid #87a0bb40;font:550 clamp(10px,min(2.7vw,2vh),15px)/1.1 system-ui;font-variant-numeric:tabular-nums}
+#lg-root .s463-row:last-child{border:none}
+#lg-root .s463-row:nth-child(odd):not(.s463-head){background:var(--stripe)}
+#lg-root .s463-row>*{min-width:0;min-height:0;display:flex;justify-content:center;align-items:center;white-space:nowrap}
+#lg-root .s463-row>:first-child{justify-content:flex-start;font-weight:680}
+#lg-root .s463-row>:last-child{justify-content:flex-end}
+#lg-root .s463-row .s463-player{flex-direction:column;align-items:flex-start;justify-content:center;white-space:normal;overflow-wrap:anywhere}
+#lg-root .s463-country{font-size:.83em;font-weight:500;color:var(--frost)}
+#lg-root .s463-head{background:linear-gradient(125deg,#527bb3,#355987);color:white;font-size:clamp(8px,2.16vw,11px);letter-spacing:.02em;font-weight:750}
+#lg-root .s463-row .lg-profile-badges{font-size:clamp(7px,1.95vw,11px);gap:clamp(1px,.45vw,4px);flex-wrap:nowrap}
+#lg-root#lg-root .s463-table .lg-profile-badge{font-size:1em;padding:.24em .32em;border-radius:4px}
+@media(max-height:530px){
+ #lg-root#lg-root#lg-root:is([data-v440-fit=squads],[data-page=team]) .lg-shell{gap:2px!important}
+ #lg-root#lg-root#lg-root:is([data-v440-fit=squads],[data-page=team]) :is(.lg-head,.lg-team-profile,.lg-profile-composition,.v440-roster-head){padding:1px 4px!important;min-height:0!important}
+ #lg-root#lg-root#lg-root:is([data-v440-fit=squads],[data-page=team]) :is(.lg-head,.lg-team-profile,.v440-squads) button{height:22px!important;min-height:0!important;padding:1px 3px!important;font-size:10px!important}
+ #lg-root#lg-root .v440-roster-head h2{font-size:13px}
+ #lg-root#lg-root .s463-row{font-size:clamp(7px,2.4vh,11px)}
+ #lg-root .s463-country{display:inline;margin-left:4px}
+ #lg-root .s463-row .s463-player{flex-direction:row;justify-content:flex-start;align-items:center}
+}
+#lg-root#lg-root .s463-table .lg-profile-badge[data-kind=OS]{color:#683389}
+#lg-root#lg-root .s463-table .lg-profile-badge[data-kind=elite]{color:#6a4a12}
+body.mobile-dark #lg-root#lg-root .s463-table .lg-profile-badge[data-kind=OS]{color:#e8ccff}
+body.mobile-dark #lg-root#lg-root .s463-table .lg-profile-badge[data-kind=elite]{color:#f9dda9}
+#lg-root#lg-root .s463-row>.s463-player{line-height:1.04}
+#lg-root#lg-root .s463-row>*{overflow:hidden}
+#lg-root#lg-root .s463-row>.lg-profile-badges{justify-content:safe flex-end}
+#lg-root#lg-root#lg-root:is([data-v440-fit=squads],[data-page=team]){padding-top:max(3px,env(safe-area-inset-top))!important;padding-bottom:max(4px,env(safe-area-inset-bottom))!important}
+
 </style>
 </body>
 </html>
