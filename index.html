@@ -4871,6 +4871,60 @@ const vGet=(k,d)=>JSON.parse(vLocal(vScope+k,JSON.stringify(d))),vPut=(k,v)=>loc
 const vUnique=a=>[...new Set(a)];
 
 const KEY=vScope+'dream-draft-multiple-auctions-v1',LEGACY_KEY=vScope+'two-player-tracker-v1',FORMAT='dream-draft-v5',DEFAULT_BUDGET=100000;
+// V45.5.1. Keep guest and legacy JSON readable. Compress only large player snapshots.
+const vPackTag='ATH45:L1:';
+let vLastPack=null;
+function vPack(raw){
+ const bytes=new TextEncoder().encode(raw), codes=new Map(), chunks=[];
+ let w=bytes[0],chunk='';
+ for(let i=1;i<bytes.length;i++){
+  const c=bytes[i],key=w*256+c,match=codes.get(key);
+  if(match!==undefined){w=match;continue}
+  chunk+=String.fromCharCode(256+w);
+  if(chunk.length>=8192){chunks.push(chunk);chunk=''}
+  if(codes.size<52744)codes.set(key,codes.size+256);
+  w=c;
+ }
+ return vPackTag+bytes.length+':'+chunks.join('')+chunk+String.fromCharCode(256+w);
+}
+function vUnpack(s){
+ if(!s?.startsWith(vPackTag))return s;
+ const end=s.indexOf(':',vPackTag.length),n=Number(s.slice(vPackTag.length,end));
+ const bad=()=>{throw Error('Cannot read compressed account save. Keep your backups and site data.')};
+ if(end<0||!Number.isSafeInteger(n)||n<1||n>67108864)bad();
+ const bytes=new Uint8Array(n),starts=new Uint32Array(53000),lens=new Uint32Array(53000);
+ let p=0,next=256,last=-1;
+ for(let i=end+1;i<s.length;i++){
+  const k=s.charCodeAt(i)-256;
+  if(k<0||k>next||k>=53000||p>=n)bad();
+  const at=p;
+  if(k<256)bytes[p++]=k;
+  else{
+   const pos=k===next?last:starts[k],length=k===next?p-last+1:lens[k];
+   if(pos<0||p+length>n||!length)bad();
+   for(let j=0;j<length;j++)bytes[p++]=bytes[pos+j];
+  }
+  if(last>=0&&next<53000){starts[next]=last;lens[next++]=at-last+1}
+  last=at;
+ }
+ if(p!==n)bad();
+ return new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+}
+function vReadSave(){
+ const s=localStorage.getItem(KEY);
+ if(vLastPack&&s===vLastPack.s)return vLastPack.raw;
+ const raw=vUnpack(s);
+ vLastPack={s,raw};return raw;
+}
+function vWriteSave(raw){
+ let s=raw;
+ if(vPlayer&&raw.length>=16384){
+  const packed=vPack(raw);
+  if(packed.length<raw.length&&vUnpack(packed)===raw)s=packed;
+ }
+ localStorage.setItem(KEY,s);
+ vLastPack={s,raw};
+}
 const $=id=>document.getElementById(id);
 const usd=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:cents%100?2:0,maximumFractionDigits:2}).format(cents/100);
 const stamp=time=>Number.isFinite(time)?new Date(time).toLocaleString():'—';
@@ -4943,7 +4997,7 @@ function ath33Normalize(n){const placeholder=n.auctions.find(ath33Placeholder);n
 function ath33PlanAuction(s,id){const a=s.auctions.find(x=>x.id===id);if(!a||ath33Malformed(a)||ath33Conflicting(s,ath33Key(a)))return null;const n=JSON.parse(JSON.stringify(s));n.retained=n.retained||[];if(ath33Complete(a)&&!n.retained.some(x=>ath33Key(x)===ath33Key(a)))n.retained.push(ath33Snapshot(a));if(n.activeId===id){const ordered=n.auctions.filter(x=>!ath33Placeholder(x));const index=ordered.findIndex(x=>x.id===id);const neighbor=index>=0?(ordered[index-1]||ordered[index+1]):null;if(neighbor){n.activeId=neighbor.id;n.home=false;}}n.auctions=n.auctions.filter(x=>x.id!==id);return ath33Normalize(n);}
 function ath33PlanResult(s,k,ack){if(ack!==true||ath33Conflicting(s,k)||ath33Rows(s).some(a=>ath33Key(a)===k&&ath33Malformed(a))||!ath33Catalogue(s).some(a=>ath33Key(a)===k&&ath33Complete(a)))return null;const n=JSON.parse(JSON.stringify(s));n.auctions=n.auctions.filter(a=>ath33Key(a)!==k);n.retained=(n.retained||[]).filter(a=>ath33Key(a)!==k);return ath33Normalize(n);}
 function ath33ValidateStorage(raw){if(raw?.venueHistory!==undefined&&!Array.isArray(raw.venueHistory))throw Error("Invalid venue history.");if(!ath33Obj(raw)||!Array.isArray(raw.auctions)||!raw.auctions.length||(raw.retained!==undefined&&!Array.isArray(raw.retained)))throw Error('Invalid Results storage.');const ids=new Set();for(const a of raw.auctions){if(!ath33Obj(a)||typeof a.id!=='string'||!a.id||ids.has(a.id)||!Array.isArray(a.entries)||!a.entries.every(ath33Obj)||!Array.isArray(a.audit??[])||!(a.audit??[]).every(ath33Obj))throw Error('Invalid auction record.');ids.add(a.id);}for(const a of raw.retained||[]){if(!ath33Obj(a)||!ath33Complete(a)||ath33Malformed(a)||!Array.isArray(a.entries)||!a.entries.every(ath33Obj)||!Array.isArray(a.audit)||!a.audit.every(ath33Obj))throw Error('Invalid retained result.');}}
-async function ath33Commit(next){if(!next||ath30Browse||v41Busy)return false;if(ath33LoadBlocked){alert('Deletion cancelled. Saved data is invalid or unavailable; the original storage has not been overwritten.');return false;}try{const original=JSON.stringify({...store,recordsPending:undefined});await v41VerifyDeletion(next);if(JSON.stringify({...store,recordsPending:undefined})!==original)throw Error("Playable data changed during deletion. Retry.");next.recordsPending=store.recordsPending||[];ath33ValidateStorage(next);if(localStorage.getItem(KEY)!==simLastStored)throw Error('Storage changed in another tab. Reload first.');next.venueHistory=ath34Capture(store);next.v40VenueBest=v40CaptureBest(store);const snapshot=JSON.stringify(next);localStorage.setItem(KEY,snapshot);simLastStored=snapshot;vRemoved(next);}catch(e){alert('Deletion cancelled. Nothing was removed. '+e.message);return false;}ddLiveStop();athInsightStop();store=next;state=store.auctions.find(a=>a.id===store.activeId)||store.auctions[0];hoveredTeam=null;manageOn=false;ddLiveRestoreChecked=false;clearEntry();render();syncHover();return true;}
+async function ath33Commit(next){if(!next||ath30Browse||v41Busy)return false;if(ath33LoadBlocked){alert('Deletion cancelled. Saved data is invalid or unavailable; the original storage has not been overwritten.');return false;}try{const original=JSON.stringify({...store,recordsPending:undefined});await v41VerifyDeletion(next);if(JSON.stringify({...store,recordsPending:undefined})!==original)throw Error("Playable data changed during deletion. Retry.");next.recordsPending=store.recordsPending||[];ath33ValidateStorage(next);if(vReadSave()!==simLastStored)throw Error('Storage changed in another tab. Reload first.');next.venueHistory=ath34Capture(store);next.v40VenueBest=v40CaptureBest(store);const snapshot=JSON.stringify(next);vWriteSave(snapshot);simLastStored=snapshot;vRemoved(next);}catch(e){alert('Deletion cancelled. Nothing was removed. '+e.message);return false;}ddLiveStop();athInsightStop();store=next;state=store.auctions.find(a=>a.id===store.activeId)||store.auctions[0];hoveredTeam=null;manageOn=false;ddLiveRestoreChecked=false;clearEntry();render();syncHover();return true;}
 
 /* V41.0 — permanent, records-only archive. No old-series migration. */
 function v41Assert(ok,msg='Invalid records data.'){if(!ok)throw Error(msg);}
@@ -5081,11 +5135,11 @@ function v41WritePlan(rows,series,request,done){const add=[],updates=[];let dupl
 /* A staged full restore is durable before the synchronous live-state write. A second IDB transaction
    publishes the archive and removes the journal together. On browser restart the journal is replayed.
    No completed record is overwritten; a stale base or storage quota error cancels the staged restore. */
-async function v41Recover(){const outcome=await v41Tx('readwrite',(series,meta,request,finish)=>{request(meta.get('restore'),j=>{if(!j){finish({});return;}const rollback=msg=>{for(const id of j.ids)series.delete(id);for(const r of j.previous||[])series.put(r);meta.delete('restore');finish({error:msg});};let raw;try{raw=localStorage.getItem(KEY);let token=null;try{token=JSON.parse(raw||'null')?.recordsRestoreToken;}catch{}if(raw!==j.next&&token!==j.token){if(raw!==j.base){rollback('Restore cancelled because playable data changed in another tab.');return;}try{localStorage.setItem(KEY,j.next);}catch(e){rollback('Restore cancelled: browser storage is full or unavailable.');return;}}}catch(e){throw Error('Cannot access playable storage for restore recovery.');}meta.delete('restore');finish({restored:true,added:j.ids.length});});});if(outcome?.error)throw Error(outcome.error);return outcome;}
+async function v41Recover(){const outcome=await v41Tx('readwrite',(series,meta,request,finish)=>{request(meta.get('restore'),j=>{if(!j){finish({});return;}const rollback=msg=>{for(const id of j.ids)series.delete(id);for(const r of j.previous||[])series.put(r);meta.delete('restore');finish({error:msg});};let raw;try{raw=vReadSave();let token=null;try{token=JSON.parse(raw||'null')?.recordsRestoreToken;}catch{}if(raw!==j.next&&token!==j.token){if(raw!==j.base){rollback('Restore cancelled because playable data changed in another tab.');return;}try{vWriteSave(j.next);}catch(e){rollback('Restore paused. Keep your guest data and backups. Storage error · '+(e.name||'unknown'));return;}}}catch(e){throw Error('Cannot access playable storage for restore recovery.');}meta.delete('restore');finish({restored:true,added:j.ids.length});});});if(outcome?.error)throw Error(outcome.error);return outcome;}
 async function v41MergeDB(input){const rows=v41ValidateRows(input);await v41VerifyLeagueRows(rows);await v41Recover();return v41Tx('readwrite',(series,meta,request,finish)=>{request(meta.get('restore'),j=>{v41Assert(!j,'A full restore is pending. Reload and retry.');v41WritePlan(rows,series,request,(added,duplicates,updates)=>{request(series.count(),old=>{v41Assert(old+added.length<=50000,'Records archive exceeds the 50,000-series safety limit.');for(const r of added)series.add(r);for(const u of updates)series.put(u.next);finish({added:added.length,duplicates,updated:updates.length,total:old+added.length});});});});});}
 async function v41GetDB(id){await v41Recover();return v41Tx('readonly',(series,meta,request,finish)=>{request(meta.get('restore'),j=>{v41Assert(!j,'A full restore is pending. Reload and retry.');request(series.get(id),r=>finish(r));});});}
 async function v41ReadDB(){await v41Recover();return v41Tx('readonly',(series,meta,request,finish)=>{request(meta.get('restore'),j=>{v41Assert(!j,'A full restore is pending. Reload and retry.');request(series.getAll(),rows=>finish(rows.sort((a,b)=>v41Cmp(a.id,b.id))));});});}
-async function v41StageFull(next,rows,base=simLastStored){const incoming=v41ValidateRows(rows);await v41VerifyLeagueRows(incoming);await v41Recover();const token=v41UUID();v41Assert(simLastStored===base,'Playable data changed during restore preparation. Retry.');v41Assert(localStorage.getItem(KEY)===base,'Playable data changed in another tab. Reload first.');next.recordsRestoreToken=token;const snapshot=JSON.stringify(next);await v41Tx('readwrite',(series,meta,request,finish)=>{request(meta.get('restore'),j=>{v41Assert(!j,'Another full restore is pending. Reload first.');v41WritePlan(incoming,series,request,(added,duplicates,updates)=>{v41Assert(localStorage.getItem(KEY)===base,'Playable data changed in another tab. Reload first.');request(series.count(),old=>{v41Assert(old+added.length<=50000,'Records archive exceeds the 50,000-series safety limit.');for(const r of added)series.add(r);for(const u of updates)series.put(u.next);meta.put({token,base,next:snapshot,ids:added.map(r=>r.id),previous:updates.map(u=>u.old)},'restore');finish(true);});});});});const result=await v41Recover();v41Assert(result?.restored||localStorage.getItem(KEY)===snapshot,'Restore did not finish. Reload to recover the journal.');v41Assert(localStorage.getItem(KEY)===snapshot,'Playable data changed after restore. Reload first.');return snapshot;}
+async function v41StageFull(next,rows,base=simLastStored){const incoming=v41ValidateRows(rows);await v41VerifyLeagueRows(incoming);await v41Recover();const token=v41UUID();v41Assert(simLastStored===base,'Playable data changed during restore preparation. Retry.');v41Assert(vReadSave()===base,'Playable data changed in another tab. Reload first.');next.recordsRestoreToken=token;const snapshot=JSON.stringify(next);await v41Tx('readwrite',(series,meta,request,finish)=>{request(meta.get('restore'),j=>{v41Assert(!j,'Another full restore is pending. Reload first.');v41WritePlan(incoming,series,request,(added,duplicates,updates)=>{v41Assert(vReadSave()===base,'Playable data changed in another tab. Reload first.');request(series.count(),old=>{v41Assert(old+added.length<=50000,'Records archive exceeds the 50,000-series safety limit.');for(const r of added)series.add(r);for(const u of updates)series.put(u.next);meta.put({token,base,next:snapshot,ids:added.map(r=>r.id),previous:updates.map(u=>u.old)},'restore');finish(true);});});});});const result=await v41Recover();v41Assert(result?.restored||vReadSave()===snapshot,'Restore did not finish. Reload to recover the journal.');v41Assert(vReadSave()===snapshot,'Playable data changed after restore. Reload first.');return snapshot;}
 function v41Prepare(src){const pending=Array.isArray(src.recordsPending)?src.recordsPending:[];const map=new Map(pending.map(x=>[x.id,x]));for(const a of src.auctions){if(!v41Eligible(a)||a.cricket.series.v41Queued===true)continue;const r=v41Extract(a),old=map.get(r.id);v41Assert(!old||v41Same(old,r),'Conflicting pending series record.');if(!old){pending.push(r);map.set(r.id,r);}a.cricket.series.v41Queued=true;}src.recordsPending=pending;}
 function v41PendingFromRaw(raw){return raw?.recordsPending===undefined?[]:v41ValidateRows(raw.recordsPending);}
 function v41SetStatus(s){v41Status=s;const el=document.getElementById('v41-status');if(el)el.textContent=s;const hint=document.getElementById('v41-home-status');if(hint){hint.textContent=s;hint.hidden=!s;}}
@@ -5093,8 +5147,8 @@ function v41Schedule(){if(!v41DrainPromise)setTimeout(()=>v41Drain().catch(e=>v4
 var v411RecoveryNotice='';
 async function v411RecoverHistory(raw){const groups=new Map(),errors=[];for(const a of [...(raw?.auctions||[]),...(raw?.retained||[])]){if(!ath33Complete(a)||a.cricket.series.v41Records===1)continue;try{const id=v411LegacyId(a);if(!groups.has(id))groups.set(id,[]);groups.get(id).push(a);}catch(e){errors.push((a.title||'Series')+': '+e.message);}}
 let added=0,updated=0;for(const [id,group] of groups){try{let row=null;for(const a of group){const r=v41Extract(a,id);row=row?v411Resolve(row,r):r;}const result=await v41MergeDB([row]);added+=result.added;updated+=result.updated||0;}catch(e){errors.push((group[0].title||'Series')+': '+e.message);}}v411RecoveryNotice=(added||updated?'Recovered '+added+' historical series'+(updated?' · '+updated+' enriched':'')+'. ':'')+(errors.length?errors.length+' historical series could not be recovered safely: '+errors.join('; '):'');return {added,updated,errors};}
-function v41Drain(){if(v41DrainPromise)return v41DrainPromise;v41DrainPromise=(async()=>{await v41Recover();v41Assert(localStorage.getItem(KEY)===simLastStored,'Playable storage changed. Reload ATHLIX before continuing.');const raw=JSON.parse(simLastStored||'null'),pending=v41PendingFromRaw(raw);if(!pending.length){await v411RecoverHistory(raw);return {added:0,duplicates:0};}const result=await v41MergeDB(pending); // never clear outbox before committed transaction
- const current=localStorage.getItem(KEY);if(current!==simLastStored)throw Error('Playable storage changed. Reload to finish the archive.');const now=JSON.parse(current),committed=new Map(pending.map(x=>[x.id,x]));now.recordsPending=(now.recordsPending||[]).filter(x=>!committed.has(x.id)||!v41Same(x,committed.get(x.id)));const snapshot=JSON.stringify(now);localStorage.setItem(KEY,snapshot);simLastStored=snapshot;store.recordsPending=(store.recordsPending||[]).filter(x=>!committed.has(x.id)||!v41Same(x,committed.get(x.id)));await v411RecoverHistory(now);v41SetStatus(v411RecoveryNotice);if(store.recordsPending.length)setTimeout(()=>v41Schedule(),0);return result;})().finally(()=>{v41DrainPromise=null;});return v41DrainPromise;}
+function v41Drain(){if(v41DrainPromise)return v41DrainPromise;v41DrainPromise=(async()=>{await v41Recover();v41Assert(vReadSave()===simLastStored,'Playable storage changed. Reload ATHLIX before continuing.');const raw=JSON.parse(simLastStored||'null'),pending=v41PendingFromRaw(raw);if(!pending.length){await v411RecoverHistory(raw);return {added:0,duplicates:0};}const result=await v41MergeDB(pending); // never clear outbox before committed transaction
+ const current=vReadSave();if(current!==simLastStored)throw Error('Playable storage changed. Reload to finish the archive.');const now=JSON.parse(current),committed=new Map(pending.map(x=>[x.id,x]));now.recordsPending=(now.recordsPending||[]).filter(x=>!committed.has(x.id)||!v41Same(x,committed.get(x.id)));const snapshot=JSON.stringify(now);vWriteSave(snapshot);simLastStored=snapshot;store.recordsPending=(store.recordsPending||[]).filter(x=>!committed.has(x.id)||!v41Same(x,committed.get(x.id)));await v411RecoverHistory(now);v41SetStatus(v411RecoveryNotice);if(store.recordsPending.length)setTimeout(()=>v41Schedule(),0);return result;})().finally(()=>{v41DrainPromise=null;});return v41DrainPromise;}
 async function v41VerifyDeletion(next){const legacyRemoved=ath33Rows(store).filter(a=>ath33Complete(a)&&a.cricket.series.v41Records!==1&&!ath33Rows(next).some(x=>x.id===a.id&&x.entries.length===a.entries.length));if(legacyRemoved.length){await v41Drain();for(const a of legacyRemoved){const id=v411LegacyId(a),r=await v41GetDB(id);v41Assert(r,'Historical series archive missing. Deletion blocked.');v41Assert(v411Resolve(r,v41Extract(a,id))===r,'Historical archive incomplete. Deletion blocked.');}}const remaining=new Set(next.auctions.concat(next.retained||[]).map(a=>a?.cricket?.series?.persistentId));const removed=ath33Rows(store).filter(a=>v41Eligible(a)&&(!remaining.has(a.cricket.series.persistentId)||store.auctions.includes(a)&&!next.auctions.some(x=>x.id===a.id)));if(!removed.length)return;await v41Drain();const archive=new Map((await v41ReadDB()).map(r=>[r.id,r]));for(const a of removed){const id=a.cricket.series.persistentId;let r=archive.get(id);if((a.entries.length||a.cricket.directSquads)&&a.cricket.pool.length){const actual=v41Extract(a);if(!r){await v41MergeDB([actual]);r=actual;archive.set(id,r);}else {const enriched=v411Resolve(r,actual);if(enriched!==r)await v41MergeDB([enriched]);}}v41Assert(r,'Permanent series archive is missing. Restore its records backup before deleting.');}}
 async function v41Hash(rows){v41Assert(typeof crypto!=='undefined'&&crypto.subtle,'This browser does not support secure records checksums. Use a supported browser or secure local origin.');const text=JSON.stringify({schema:V41_SCHEMA,series:rows});const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');}
 async function v41Envelope(input){const series=v41ValidateRows(input);return {kind:'ATHLIX_RECORDS',schema:V41_SCHEMA,series,sha256:await v41Hash(series)};}
@@ -5103,8 +5157,8 @@ function v41Stamp(){return new Date().toISOString().replace(/[:.]/g,'-');}
 function v41ResetImported(a){if(a?.cricket?.series?.v41Records===1)delete a.cricket.series.v41Queued;return a;}
 async function v41CheckImported(a){const d=a?.cricket?.series;if(d?.v41Records!==1)return;v41SeriesId(d.persistentId);await v41Drain();const old=await v41GetDB(d.persistentId);if(old){v41Assert(v41Eligible(a),'This series already has a completed record. An unfinished copy cannot be restored.');if((a.entries.length||a.cricket.directSquads)&&a.cricket.pool.length)v41Assert(v41Same(old,v41Extract(a)),'Completed series conflicts with the permanent archive.');}}
 async function v41FullRows(raw,incoming){let records=raw.recordsArchive===undefined?[]:await v41Decode(raw.recordsArchive);const extra=v41PendingFromRaw(raw);const m=new Map(records.map(r=>[r.id,r]));for(const r of extra){v41Assert(!m.has(r.id)||v41Same(m.get(r.id),r),'Conflicting archive and pending series.');m.set(r.id,r);}for(const a of ath33Rows(incoming)){if(!v41Eligible(a))continue;const id=a.cricket.series.persistentId;if((a.entries.length||a.cricket.directSquads)&&a.cricket.pool.length){const r=v41Extract(a);v41Assert(!m.has(id)||v41Same(m.get(id),r),'Playable series and records archive conflict.');m.set(id,r);}else v41Assert(m.has(id),'Full backup is missing the permanent archive for a retained series.');a.cricket.series.v41Queued=true;}return [...m.values()].sort((a,b)=>v41Cmp(a.id,b.id));}
-async function v41FullExport(){if(v41Busy)return;v41Busy=true;v41ControlBusy(true);try{await v41Drain();v41Assert(!ath33LoadBlocked&&localStorage.getItem(KEY)===simLastStored,'Playable storage unavailable or changed. Reload first.');const rows=await v41ReadDB(),envelope=await v41Envelope(rows);v41Assert(localStorage.getItem(KEY)===simLastStored,'Playable storage changed during export. Retry.');const payload={format:FORMAT,fullAthlix:true,exportedAt:new Date().toISOString(),...store,venueHistory:ath34Capture(store),v40VenueBest:v40CaptureBest(store),recordsArchive:envelope,leagueBackup:await lgEnvelope(),ath45:{counts:vCount(store),deleted:vGet('deleted',[]),hidden:vGet('hidden',[])}};standardDownload(new Blob([JSON.stringify(payload)],{type:'application/json'}),'ATHLIX-FULL-'+v41Stamp()+'.json');}catch(e){alert('Full backup failed: '+e.message);}finally{v41Busy=false;v41ControlBusy(false);}}
-async function v41RestoreFull(raw,incoming){v41Assert(!v41Busy,'Another records operation is running.');v41Busy=true;v41ControlBusy(true);try{await v41Drain();v41Assert(!ath33LoadBlocked&&localStorage.getItem(KEY)===simLastStored,'Saved data unavailable or changed. Reload first.');v41Assert(raw.format===FORMAT,'Unsupported full backup format.');for(const a of incoming.auctions)await v41CheckImported(a);const rows=await v41FullRows(raw,incoming),base=simLastStored,next=v402MergeFull(incoming);next.recordsPending=[];ath33ValidateStorage(next);next.venueHistory=ath34Capture(next);next.v40VenueBest=v40CaptureBest(next);const snapshot=await v41StageFull(next,rows,base);simLastStored=snapshot;if(raw.ath45)vMetadata(raw.ath45);vQueue();ddLiveStop();athInsightStop();store=next;state=next.auctions.find(a=>a.id===next.activeId)||next.auctions[0];ddLiveRestoreChecked=false;manageOn=false;hoveredTeam=null;clearEntry();render();}catch(e){if(localStorage.getItem(KEY)!==simLastStored){simStorageConflict=true;throw Error(e.message+' If the restore journal was committed, reload to recover it.');}throw e;}finally{v41Busy=false;v41ControlBusy(false);}}
+async function v41FullExport(){if(v41Busy)return;v41Busy=true;v41ControlBusy(true);try{await v41Drain();v41Assert(!ath33LoadBlocked&&vReadSave()===simLastStored,'Playable storage unavailable or changed. Reload first.');const rows=await v41ReadDB(),envelope=await v41Envelope(rows);v41Assert(vReadSave()===simLastStored,'Playable storage changed during export. Retry.');const payload={format:FORMAT,fullAthlix:true,exportedAt:new Date().toISOString(),...store,venueHistory:ath34Capture(store),v40VenueBest:v40CaptureBest(store),recordsArchive:envelope,leagueBackup:await lgEnvelope(),ath45:{counts:vCount(store),deleted:vGet('deleted',[]),hidden:vGet('hidden',[])}};standardDownload(new Blob([JSON.stringify(payload)],{type:'application/json'}),'ATHLIX-FULL-'+v41Stamp()+'.json');}catch(e){alert('Full backup failed: '+e.message);}finally{v41Busy=false;v41ControlBusy(false);}}
+async function v41RestoreFull(raw,incoming){v41Assert(!v41Busy,'Another records operation is running.');v41Busy=true;v41ControlBusy(true);try{await v41Drain();v41Assert(!ath33LoadBlocked&&vReadSave()===simLastStored,'Saved data unavailable or changed. Reload first.');v41Assert(raw.format===FORMAT,'Unsupported full backup format.');for(const a of incoming.auctions)await v41CheckImported(a);const rows=await v41FullRows(raw,incoming),base=simLastStored,next=v402MergeFull(incoming);next.recordsPending=[];ath33ValidateStorage(next);next.venueHistory=ath34Capture(next);next.v40VenueBest=v40CaptureBest(next);const snapshot=await v41StageFull(next,rows,base);simLastStored=snapshot;if(raw.ath45)vMetadata(raw.ath45);vQueue();ddLiveStop();athInsightStop();store=next;state=next.auctions.find(a=>a.id===next.activeId)||next.auctions[0];ddLiveRestoreChecked=false;manageOn=false;hoveredTeam=null;clearEntry();render();}catch(e){if(vReadSave()!==simLastStored){simStorageConflict=true;throw Error(e.message+' If the restore journal was committed, reload to recover it.');}throw e;}finally{v41Busy=false;v41ControlBusy(false);}}
 
 var v41BoardCache=new Map();
 function v41ControlBusy(on){for(const id of ['v41-export','v41-merge','v41-back','v41-refresh','v402-full-export','v402-full-import','dd-create','dd-existing','dd-results','v41-open']){const el=$(id);if(el)el.disabled=on;}}
@@ -5125,7 +5179,7 @@ function v41Init(){ $('v41-open').onclick=v41Open;$('v41-back').onclick=v41Close
 
 
 let store,ath33LoadBlocked=false;
-try{const raw=JSON.parse(localStorage.getItem(KEY));if(raw){ath33ValidateStorage(raw);store=cleanStore(raw);}else throw Error('No saved store');}catch{
+try{const raw=JSON.parse(vReadSave());if(raw){ath33ValidateStorage(raw);store=cleanStore(raw);}else throw Error('No saved store');}catch{
   try{ath33LoadBlocked=localStorage.getItem(KEY)!==null;}catch{ath33LoadBlocked=true;}
 
   let old=null;try{old=JSON.parse(localStorage.getItem(LEGACY_KEY));}catch{}
@@ -5140,7 +5194,7 @@ const activeEntries=(auction=state)=>auction.entries.filter(e=>!e.deletedAt);
 const teamEntries=p=>activeEntries().filter(e=>e.player===p);
 const spent=p=>teamEntries(p).reduce((s,e)=>s+e.cents,0);
 const make=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e;};
-const save=()=>{try{if(ath33LoadBlocked)throw Error("Invalid saved data; writes blocked.");if(!store.home&&state?.id){store.homeActivity=store.homeActivity||{};store.homeActivity[state.id]=Date.now();}if(localStorage.getItem(KEY)!==simLastStored)throw Error("Storage changed in another tab.");v41Prepare(store);const history=ath34Capture(store);const best=v40CaptureBest(store);const snapshot=JSON.stringify({...store,venueHistory:history,v40VenueBest:best});localStorage.setItem(KEY,snapshot);store.venueHistory=history;store.v40VenueBest=best;simLastStored=snapshot;if(store.recordsPending?.length)v41Schedule();return true;}catch(e){if(state?.cricket?.series?.v41Records===1&&ath33Complete(state))v41SetStatus("Series save/records queue failed: "+e.message);toast('Browser storage is full or unavailable. Progress was NOT saved. Please export a backup.');return false;}};
+const save=()=>{try{if(ath33LoadBlocked)throw Error("Invalid saved data; writes blocked.");if(!store.home&&state?.id){store.homeActivity=store.homeActivity||{};store.homeActivity[state.id]=Date.now();}if(vReadSave()!==simLastStored)throw Error("Storage changed in another tab.");v41Prepare(store);const history=ath34Capture(store);const best=v40CaptureBest(store);const snapshot=JSON.stringify({...store,venueHistory:history,v40VenueBest:best});vWriteSave(snapshot);store.venueHistory=history;store.v40VenueBest=best;simLastStored=snapshot;if(store.recordsPending?.length)v41Schedule();return true;}catch(e){if(state?.cricket?.series?.v41Records===1&&ath33Complete(state))v41SetStatus("Series save/records queue failed: "+e.message);toast('Browser storage is full or unavailable. Progress was NOT saved. Please export a backup.');return false;}};
 function toast(message){$('auction-error').textContent=message;}
 function clearEntry(){ $('purchase').value='';$('amount').value='';toast('');}
 function syncHover(){for(const p of ['a','b']){const disabled=manageOn||(hoveredTeam!==null&&hoveredTeam!==p)||(isAdvanced()&&(!state.cricket.started||state.cricket.resolution!=='pending'||!!state.cricket.passed?.[p]||(state.cricket.complete||state.cricket.awaitingEnd)));$('sign-'+p).disabled=disabled;cards[p].classList.toggle('inactive-team',disabled&&!manageOn);}}
@@ -6194,15 +6248,15 @@ function simActive(){return isAdvanced()&&cr().complete&&!!simData().view;}
 function simPersist(){
  if(ath30Browse)return true; // Results navigation is read-only and never writes a clone to disk.
  if(simStorageConflict){alert('Another browser tab changed your auction. Reload the page before continuing to avoid overwriting its data.');return false;}
- try{const existing=localStorage.getItem(KEY);if(existing!==simLastStored){
+ try{const existing=vReadSave();if(existing!==simLastStored){
     simStorageConflict=true;alert('This auction changed in another tab. Reload before continuing.');return false;
   }}catch{}
  if(!save()){alert('Browser storage could not save your simulation progress. Export a backup or free browser storage, then retry.');return false;}
  return true;
 }
 let simLastStored=null;
-try{simLastStored=localStorage.getItem(KEY);}catch{}
-window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue!==simLastStored){simStorageConflict=true;if(simActive())simRender();}});
+try{simLastStored=vReadSave();}catch{}
+window.addEventListener('storage',e=>{if(e.key===KEY&&vUnpack(e.newValue)!==simLastStored){simStorageConflict=true;if(simActive())simRender();}});
 function simStart(){
  if(!isAdvanced()||!cr().complete)return;
  const s=simData();simReconcile();if(ddSeries().complete)s.page='series-completed';s.view=true;store.home=false;
@@ -7938,13 +7992,13 @@ function athSuspend(){
     if(swipeDrag){swipeDrag=null;const card=$('sw-card');if(card)card.style.transition='';swipeTint(null);}
     if(ath30Browse||ath33LoadBlocked||v41Busy||simStorageConflict||!isAdvanced())return;
     const series=state.cricket.series,m=series?.matches?.[series.current],l=m?.live;
-    if(l&&!l.completed&&!l.paused&&localStorage.getItem(KEY)===simLastStored){l.paused=true;save();}
+    if(l&&!l.completed&&!l.paused&&vReadSave()===simLastStored){l.paused=true;save();}
   }catch(e){console.warn('Background checkpoint unavailable',e);}
 }
 let athWasHidden=false;
 function athResume(){
   if(document.hidden||!athWasHidden)return;athWasHidden=false;
-  try{if(localStorage.getItem(KEY)!==simLastStored){simStorageConflict=true;ddLiveStop();if(simActive())simRender();else if(isAdvanced()&&cr()?.swipeDraft&&!store.home)swipeRender('Saved data changed in another tab. Reload before continuing.');return;}
+  try{if(vReadSave()!==simLastStored){simStorageConflict=true;ddLiveStop();if(simActive())simRender();else if(isAdvanced()&&cr()?.swipeDraft&&!store.home)swipeRender('Saved data changed in another tab. Reload before continuing.');return;}
     if(!ath30Browse&&!v41Busy&&!ath33LoadBlocked&&simActive()&&simData().page==='live-feed')simRender();
     if(store.recordsPending?.length&&!v41Busy&&!ath33LoadBlocked)v41Schedule();
   }catch(e){console.warn('Foreground restoration unavailable',e);}
@@ -9233,7 +9287,7 @@ async function vGuestData(){
  return {prefix,raw,incoming,rows:rows||[],l,counts,has:!!(counts.some(Boolean)||rows?.length||l?.current||l?.seasons.length||incoming.venueHistory?.length)};
 }
 async function vOffer(){
- const g=await vGuestData();const {btn,text}=vScreen('Bring guest progress',vAuth?.currentUser?.email);
+ const g=await vGuestData();const {btn,text}=vScreen('Bring guest progress',vAuth?.currentUser?.email+' · V45.5.1');
  if(g.has){
  text(g.counts[0]+' auctions · '+g.counts[2]+' completed series · '+(g.l?.seasons.length||0)+' League seasons');
  text('Only transfer your own saves. Export a guest backup first. Unfinished games will stay local to this account.','small');
@@ -9332,7 +9386,7 @@ async function vSync(manual=false,g=null){
  const rows=[...cloud.records,...(g?.rows||[]),...(g?.incoming.recordsPending||[])];
  const combined=new Map();for(const r of rows)combined.set(r.id,combined.has(r.id)?v411Resolve(combined.get(r.id),r):r);
  const recordRows=[...combined.values()];v41ValidateRows(recordRows);
- if(base!==localStorage.getItem(KEY)||lgRev!==oldRev)throw Error('Local save changed. Retry.');
+ if(base!==vReadSave()||lgRev!==oldRev)throw Error('Local save changed. Retry.');
  const write=JSON.stringify(v402Stable(next))!==JSON.stringify(v402Stable(old)),leagueWrite=JSON.stringify(lg)!==JSON.stringify(league);
  if(write||leagueWrite||g){
  if(!manual&&(!store.home||lgVisible)){vStatus='Cloud update waiting. Open My account to sync.';vLink.textContent='Sync pending';return}
