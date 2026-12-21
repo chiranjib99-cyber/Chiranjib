@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATHLIX V46.0 League · OWN YOUR GAME</title>
+<title>ATHLIX V46.1 League · OWN YOUR GAME</title>
 <style>
 :root{
   color-scheme: light;
@@ -4502,15 +4502,16 @@ body.mobile-dark #v45-open{background:#23405b;color:#f1f8ff;border-color:#6191ad
 
 <style>
 body #dd-home .v402-backup-actions,body #dd-home #v41-page .v41-actions{display:none!important}
-body #dd-home .v416-top{gap:2px!important;margin-bottom:8px!important;min-width:0}
-body #dd-home .v416-top>span:first-child{margin-right:auto;letter-spacing:.55px;font-size:clamp(8px,2.48vw,10px)}
-body #dd-home .v416-top #home-theme-toggle,body #dd-home #v45-open{width:auto!important;min-width:0!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;height:44px!important;min-height:44px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--h-ink,#203653)!important}
-body #dd-home .v416-top #home-theme-toggle{width:42px!important;flex:0 0 42px!important;max-height:44px!important;font-size:19px!important;color:var(--h-ink,#203653)!important;-webkit-text-fill-color:currentColor!important}
-body #dd-home #v45-open{display:flex!important;max-width:42%!important;position:relative}
-#v45-open .account-pill{display:flex;align-items:center;gap:6px;border:1px solid #b6c9daaa;border-radius:24px;box-sizing:border-box;height:28px;max-width:100%;padding:0 10px;background:#ffffff8a;box-shadow:inset 0 1px 1px #fff,0 2px 6px #1227470c;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-body #dd-home #v45-open .account-pill em{font:600 12px/1.25 system-ui;letter-spacing:0;text-transform:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#v45-open svg,#a46-menu svg{width:16px;height:16px;flex:none}
-body.mobile-dark #v45-open .account-pill{background:#37496587;border-color:#a1bdd451;box-shadow:inset 0 1px 1px #ffffff20;color:#f0f6fe}
+body #dd-home .v416-top{gap:0!important;justify-content:flex-end!important;min-width:0}
+body #dd-home .v416-top>span:first-child{margin-right:auto;letter-spacing:.4px;font-size:clamp(8px,2.5vw,10px);min-width:0}
+body #dd-home .v416-top #v45-open{position:relative;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;margin:0 0 0 6px!important;flex:0 1 auto!important;min-width:68px!important;max-width:min(32%,144px)!important;height:37px!important;min-height:37px!important;max-height:37px!important;padding:0 5px!important;line-height:1.1!important;letter-spacing:0!important;border-radius:999px!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important;transform:none!important}
+body #dd-home .v416-top #v45-open,body #dd-home .v416-top #home-theme-toggle{background:rgba(23,42,67,.14)!important;color:#403456!important;border:1px solid rgba(101,83,144,.25)!important;box-shadow:inset 0 1px rgba(255,255,255,.28)!important;-webkit-text-fill-color:currentColor!important}
+body.mobile-dark #dd-home .v416-top #v45-open,body.mobile-dark #dd-home .v416-top #home-theme-toggle{color:#bfdbfe!important;border-color:rgba(96,165,250,.5)!important;background:rgba(96,165,250,.12)!important;box-shadow:inset 0 1px #bfdbfe29!important}
+body #dd-home #v45-open .account-pill{display:flex;align-items:center;justify-content:center;min-width:0;gap:5px}
+body #dd-home #v45-open .account-pill em{font:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0}
+#v45-open svg{width:13px;height:13px;flex:none}
+#a46-menu svg{width:16px;height:16px;flex:none}
+@media(max-width:355px){body #dd-home .v416-top>span:first-child{font-size:8px;letter-spacing:0}body #dd-home .v416-top #v45-open{max-width:29%!important}}
 #v45-open[data-warning]::after{content:'';position:absolute;right:1px;top:8px;border:2px solid #fff;background:#cb650a;width:7px;height:7px;border-radius:50%}
 body #a46-menu,body #v45-panel{--ink:#1c3048;--secondary:#445c73;--edge:#a3b5ca66;--wash:#ffffff85;--ok:#176752;color:var(--ink)!important;background:#f8fbffed;border:1px solid #ffffffb3;box-shadow:inset 0 1px 1px #ffffff7a,0 12px 38px #17254427,0 0 0 1px var(--edge);border-radius:20px;font:500 14px/1.42 system-ui;box-sizing:border-box}
 body.mobile-dark #a46-menu,body.mobile-dark #v45-panel{--ink:#f3f7ff;--secondary:#c5d4e7;--edge:#95a6c43d;--wash:#748aac2b;--ok:#87e3c2;background:#18253af5;border-color:#aabdda44;box-shadow:inset 0 1px 1px #ffffff25,0 15px 40px #0004}
@@ -4572,7 +4573,7 @@ body #v45-panel section button:disabled{opacity:.65}
 
 <main class="wrap">
   <section id="dd-home" class="dd-home-panel" aria-label="ATHLIX Home">
-   <div class="v416-top"><span>ATHLIX · V46.0 LEAGUE</span><button id="home-theme-toggle" class="mobile-theme-switch" type="button" aria-pressed="false" aria-label="Enable mobile dark mode">☾ Dark</button></div>
+   <div class="v416-top"><span>ATHLIX · V46.1 LEAGUE</span><button id="home-theme-toggle" class="mobile-theme-switch" type="button" aria-pressed="false" aria-label="Enable mobile dark mode">☾ Dark</button></div>
    <div class="dd-home-hero ath3120-hero">
     <svg class="v416-orb" viewBox="0 0 180 180" aria-hidden="true"><defs><radialGradient id="v416-ball" cx=".3" cy=".25" r=".8"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".42" stop-color="#b9b4e7" stop-opacity=".6"/><stop offset=".8" stop-color="#70baa9" stop-opacity=".4"/><stop offset="1" stop-color="#7666b3" stop-opacity=".2"/></radialGradient></defs><circle cx="90" cy="90" r="77" fill="none" stroke="#fff" opacity=".4"/><circle cx="90" cy="90" r="66" fill="url(#v416-ball)" stroke="#fff" stroke-opacity=".7"/><g transform="rotate(-35 90 90)" fill="none" stroke="#fff" stroke-opacity=".7"><path d="M79 25Q48 90 79 155M86 24Q57 90 86 156M94 24Q65 90 94 156M101 25Q73 90 101 155" stroke-width="1.5" stroke-dasharray="5 3"/></g><ellipse cx="90" cy="90" rx="85" ry="30" transform="rotate(-35 90 90)" fill="none" stroke="#fff" opacity=".45"/></svg>
     <h1>ATHLIX</h1><div class="ath3120-kicker">OWN YOUR GAME</div>
@@ -4587,7 +4588,7 @@ body #v45-panel section button:disabled{opacity:.65}
    <h2 class="ath3120-label">YOUR ROAD TO GLORY</h2><div class="ath3120-road"><div>Auction</div><span>›</span><div>Squad</div><span>›</span><div>Playing XI</div><span>›</span><div>Match</div><span>›</span><div>Champion</div></div>
    <section id="ath30-results-page" hidden aria-label="Series Results"><div class="ath30-results-head"><button type="button" id="ath30-results-back" class="ath30-back v416-home-nav">← Home</button><h2>Series Results</h2></div><div id="ath30-results-filters" class="ath30-filters" role="group" aria-label="Filter series"></div><div id="ath30-results-list"></div><div id="ath30-results-detail" hidden></div></section>
    <section id="v41-page" hidden aria-label="ATHLIX Records"><header class="v41-hero"><div class="v41-top"><button id="v41-back" type="button" class="v416-home-nav">← Home</button><button id="v41-refresh" type="button" hidden>Retry</button></div><div class="v411-heading"><div><h1>ATHLIX Records</h1><p>All-time cricket achievements</p></div></div><div id="v41-count"></div></header><p id="v41-status" class="v41-status" role="status" aria-live="polite"></p><div id="v41-formats" class="v41-tabs" role="group" aria-label="Format"></div><div id="v41-categories" class="v41-tabs" role="group" aria-label="Record category"></div><p id="v41-note"></p><div id="v41-cards"></div><div hidden></div></section>
-   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V46.0 LEAGUE</small></footer>
+   <footer class="dd-home-footer"><span>An initiative of Chiranjib Mohapatra Foundation</span><span>In partnership with Warlord &amp; Gamelord Co.</span><small>ATHLIX · V46.1 LEAGUE</small></footer>
   </section>
   <section class="hero">
     <div class="hero-shell glass">
@@ -4916,7 +4917,7 @@ const vGet=(k,d)=>JSON.parse(vLocal(vScope+k,JSON.stringify(d))),vPut=(k,v)=>loc
 const vUnique=a=>[...new Set(a)];
 
 const KEY=vScope+'dream-draft-multiple-auctions-v1',LEGACY_KEY=vScope+'two-player-tracker-v1',FORMAT='dream-draft-v5',DEFAULT_BUDGET=100000;
-// V46.0. Keep guest and legacy JSON readable. Compress only large player snapshots.
+// V46.1. Keep guest and legacy JSON readable. Compress only large player snapshots.
 const vPackTag='ATH45:L1:';
 let vLastPack=null;
 function vPack(raw){
@@ -5234,7 +5235,7 @@ const activeEntries=(auction=state)=>auction.entries.filter(e=>!e.deletedAt);
 const teamEntries=p=>activeEntries().filter(e=>e.player===p);
 const spent=p=>teamEntries(p).reduce((s,e)=>s+e.cents,0);
 const make=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e;};
-const save=()=>{try{if(ath33LoadBlocked)throw Error("Invalid saved data; writes blocked.");if(!store.home&&state?.id){store.homeActivity=store.homeActivity||{};store.homeActivity[state.id]=Date.now();}if(vReadSave()!==simLastStored)throw Error("Storage changed in another tab.");v41Prepare(store);const history=ath34Capture(store);if(vPlayer&&history!==store.venueHistory)vQueue();const best=v40CaptureBest(store);const snapshot=JSON.stringify({...store,venueHistory:history,v40VenueBest:best});vWriteSave(snapshot);store.venueHistory=history;store.v40VenueBest=best;simLastStored=snapshot;if(store.recordsPending?.length)v41Schedule();return true;}catch(e){if(state?.cricket?.series?.v41Records===1&&ath33Complete(state))v41SetStatus("Series save/records queue failed: "+e.message);toast('Browser storage is full or unavailable. Progress was NOT saved. Please export a backup.');return false;}};
+const save=()=>{try{if(ath33LoadBlocked)throw Error("Invalid saved data; writes blocked.");if(!store.home&&state?.id){store.homeActivity=store.homeActivity||{};store.homeActivity[state.id]=Date.now();}if(vReadSave()!==simLastStored)throw Error("Storage changed in another tab.");v41Prepare(store);const history=ath34Capture(store);if(vPlayer&&history!==store.venueHistory){vPut('history461',true);vQueue()}const best=v40CaptureBest(store);const snapshot=JSON.stringify({...store,venueHistory:history,v40VenueBest:best});vWriteSave(snapshot);store.venueHistory=history;store.v40VenueBest=best;simLastStored=snapshot;if(store.recordsPending?.length)v41Schedule();return true;}catch(e){if(state?.cricket?.series?.v41Records===1&&ath33Complete(state))v41SetStatus("Series save/records queue failed: "+e.message);toast('Browser storage is full or unavailable. Progress was NOT saved. Please export a backup.');return false;}};
 function toast(message){$('auction-error').textContent=message;}
 function clearEntry(){ $('purchase').value='';$('amount').value='';toast('');}
 function syncHover(){for(const p of ['a','b']){const disabled=manageOn||(hoveredTeam!==null&&hoveredTeam!==p)||(isAdvanced()&&(!state.cricket.started||state.cricket.resolution!=='pending'||!!state.cricket.passed?.[p]||(state.cricket.complete||state.cricket.awaitingEnd)));$('sign-'+p).disabled=disabled;cards[p].classList.toggle('inactive-team',disabled&&!manageOn);}}
@@ -7319,7 +7320,7 @@ function ddFinishMatch(){
  m.demoInnings=l.innings.map((x)=>({...x,overs:ddOvers(x.legal),fow:x.fow.map(f=>({...f})),bat:x.bat.map(b=>({...b,runs:b.entered?b.runs:null,balls:b.entered?b.balls:null})),extras:x.extras}));
  v40Awards(l,m,d.format);
  m.liveResultAt=Date.now();m.v402SeriesAward=true;vQueue();
- if(ath33Complete(state)){d.complete=true;d.locked=true;if(vPlayer&&live46.ready)live46.awaitArchive=true;}
+ if(ath33Complete(state)){d.complete=true;d.locked=true;if(vPlayer&&live46.ready)v461Finishing('a:'+state.id);}
  if(l.ath31FinalPlayers?.innings!==l.active){const inn=l.innings[l.active];l.ath31FinalPlayers={innings:l.active,striker:inn.striker,nonStriker:inn.nonStriker};}
  l.lastEvent={type:winner?'MATCH WON':'MATCH DRAWN',headline:winner?'MATCH WON!':/\btied\b/i.test(m.result)?'MATCH TIED':'MATCH DRAWN',detail:m.result};
  l.ath31FinishComment=ath31FinishComment(l,m,d);l.lastComment=l.ath31FinishComment.label+' '+l.ath31FinishComment.text;
@@ -8865,7 +8866,7 @@ function lgFresh(){return {schema:1,id:v41UUID(),teams:lgAllIds().map(i=>({id:i,
 function lgDb(){if(!lgDbPromise)lgDbPromise=new Promise((resolve,reject)=>{const r=indexedDB.open(LG_DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('league');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error||Error('League storage is unavailable.'));}).catch(e=>{lgDbPromise=null;throw e;});return lgDbPromise;}
 async function lgRead(){const db=await lgDb();return new Promise((resolve,reject)=>{const tx=db.transaction('league','readonly'),r=tx.objectStore('league').get('main');r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error);});}
 async function lgLoad(){if(lgLoadPromise)return lgLoadPromise;lgLoadPromise=(async()=>{try{const raw=await lgRead();if(raw){lgValidate(raw.data);lg=raw.data;lgRev=raw.rev;}else{lg=lgFresh();lgRev=null;}lgStorageBlocked=false;return lg;}catch(e){lgStorageBlocked=true;lgError='League data could not be loaded. Existing data was not overwritten: '+e.message;throw e;}})();return lgLoadPromise;}
-async function lgWrite(next){lgValidate(next);lgAssert(!lgStorageBlocked,'League storage is blocked. Reload or restore a verified backup.');const db=await lgDb(),rev=v41UUID(),expected=lgRev;await new Promise((resolve,reject)=>{const tx=db.transaction('league','readwrite'),os=tx.objectStore('league'),r=os.get('main');let reason=null;r.onsuccess=()=>{try{lgAssert((r.result?.rev??null)===expected,'League changed in another tab. Reload before continuing.');os.put({rev,data:next},'main');}catch(e){reason=e;tx.abort();}};tx.oncomplete=resolve;tx.onabort=()=>reject(reason||tx.error||Error('League save failed. Previous data preserved.'));tx.onerror=()=>{};});if(vPlayer&&live46.ready&&next.seasons.length>(lg?.seasons.length||0))live46.awaitArchive=true;lg=next;lgRev=rev;a46Changed();vQueue();return next;}
+async function lgWrite(next){lgValidate(next);lgAssert(!lgStorageBlocked,'League storage is blocked. Reload or restore a verified backup.');const db=await lgDb(),rev=v41UUID(),expected=lgRev;await new Promise((resolve,reject)=>{const tx=db.transaction('league','readwrite'),os=tx.objectStore('league'),r=os.get('main');let reason=null;r.onsuccess=()=>{try{lgAssert((r.result?.rev??null)===expected,'League changed in another tab. Reload before continuing.');os.put({rev,data:next},'main');}catch(e){reason=e;tx.abort();}};tx.oncomplete=resolve;tx.onabort=()=>reject(reason||tx.error||Error('League save failed. Previous data preserved.'));tx.onerror=()=>{};});if(vPlayer&&live46.ready&&!live46.applying&&next.seasons.length>(lg?.seasons.length||0)&&lg?.current&&next.seasons.length===lg.current.number)v461Finishing('league');lg=next;lgRev=rev;a46Changed();vQueue();return next;}
 async function lgChange(fn,refresh=true,onError=null){if(lgBusy||lgStorageBlocked)return false;lgBusy=true;lgError='';try{const next=lgClone(lg);await fn(next);await lgWrite(next);return true;}catch(e){lgError=e.message;if(onError)onError(e);else alert('ATHLIX League: '+e.message);return false;}finally{lgBusy=false;if(refresh&&lgVisible&&!lgFrame)lgRender();}}
 function lgPlayersValid(list,expected=null){lgAssert(Array.isArray(list)&&(expected===null||list.length===expected),'Expected '+(expected??'a valid list of')+' players, found '+(Array.isArray(list)?list.length:0)+'.');const names=new Set(),ids=new Set();for(const p of list){lgAssert(p&&typeof p.id==='string'&&p.id&&typeof p.name==='string'&&p.name.trim()&&p.name.length<=80&&Number.isSafeInteger(p.age)&&p.age>=1&&p.age<=10000&&LG_COUNTRIES.includes(p.country)&&['BAT','WK','AR','BOWL'].includes(p.role)&&typeof p.type==='string'&&p.type.trim(),'Invalid player data.');lgAssert(!names.has(normName(p.name))&&!ids.has(p.id),'Duplicate player name or identity.');names.add(normName(p.name));ids.add(p.id);}return true;}
 function lgIsReal(f){return !!f?.summary||f?.status==='completed'&&!!f.auction&&!f.auction.cricket?.series?.matches?.[0]?.devSample&&ath33Complete(f.auction);}
@@ -9238,11 +9239,14 @@ function vCount(data){
  return [...entries.values()];
 }
 function vRemoved(next){
+ if(vPlayer){const remaining=new Set(next.auctions.map(a=>a.id));
+ vPut('removed461',vUnique([...vGet('removed461',[]),...store.auctions.filter(a=>!remaining.has(a.id)&&!ath33Placeholder(a)).map(a=>a.id)]))}
+
  try{const ids=new Set(ath33Rows(next).filter(ath33Complete).map(v411LegacyId)),gone=ath33Rows(store).filter(ath33Complete).map(v411LegacyId).filter(id=>!ids.has(id));
- if(gone.length){vPut('deleted',vUnique([...vGet('deleted',[]),...gone]));vPut('counts',vCount(store));vQueue()}}catch(e){alert('Local deletion saved. Cloud deletion needs attention: '+e.message)}
+ if(gone.length){vPut('history461',true);vPut('deleted',vUnique([...vGet('deleted',[]),...gone]));vPut('counts',vCount(store));vQueue()}}catch(e){alert('Local deletion saved. Cloud deletion needs attention: '+e.message)}
 }
-function vQueue(){if(!vPlayer||!vReady||live46.blocked)return;clearTimeout(vTimer);vStatus='Sync pending';if(vLink)a46Paint();vTimer=setTimeout(()=>vSync(false).catch(vFail),650)}
-function vFail(e){if(e.code===409&&/device is playing/.test(e.message))return a46Warn(e);vStatus=e.message||String(e);if(vLink&&vPlayer)a46Paint();const o=vDialog?.querySelector('output');if(o)o.textContent=vStatus}
+function vQueue(){if(!vPlayer||!vReady||live46.blocked||live46.applying||live46.starting)return;clearTimeout(vTimer);vStatus='Sync pending';if(vLink)a46Paint();vTimer=setTimeout(()=>vSync(false).catch(vFail),650)}
+function vFail(e){if(live46.blocked)return a46Warn(e);if(v461Conflict(e)&&live46.ready){live46.problem='Refreshing saved games';setTimeout(v461Refresh,400);return}vStatus=e.message||String(e);if(vLink&&vPlayer)a46Paint();const o=vDialog?.querySelector('output');if(o)o.textContent=vStatus}
 function vScreen(title,desc=''){
  const box=document.createElement('section');vDialog.replaceChildren(box);
  const text=(t,tag='p')=>{const el=document.createElement(tag);el.textContent=t;box.append(el);return el};
@@ -9301,47 +9305,149 @@ function a46Snapshot(){
  }
  return {schema:1,auctions,league};
 }
-function a46Warn(error){
- live46.problem=error.message||String(error);
- if(error.code===409){
-  live46.blocked=true;live46.held=false;ddLiveStop();
-  try{lgFrame?.contentWindow.__athLeaguePause?.()}catch{}
-  a46Required=true;const ui=vScreen('Live save paused',live46.problem+' Your last local save is still on this device.');
-  ui.btn('Review on reload',()=>location.reload(),'primary');
-  for(const a of a46Snapshot().auctions)ui.btn('Export auction · '+a.title,()=>downloadBackup(a));
- }else if(!live46.blocked&&live46.ready){
-  clearTimeout(live46.timer);live46.timer=setTimeout(()=>a46Flush().catch(a46Warn),12000);
+// One device can commit a particular revision. Reading never claims a session.
+const v461Empty=()=>({schema:1,auctions:[],league:null});
+const v461Conflict=e=>e?.code===409||e?.status===409;
+function v461Parts(data){
+ const result=new Map(data.auctions.map(a=>['a:'+a.id,a]));
+ if(data.league)result.set('league',data.league);
+ return result;
+}
+async function v461Hashes(data){
+ return new Map(await Promise.all([...v461Parts(data)].map(async([key,value])=>[key,await lgDigest(value)])));
+}
+async function v461Remember(rev,data){
+ const index=await v461Hashes(data),hash=await lgDigest(data);
+ live46.rev=rev;live46.base=index;live46.fingerprint=hash;
+ vPut('index461',[...index]);vPut('liveFingerprint',hash);vPut('liveRevision',rev);
+}
+function v461Removed(){
+ const deleted=new Set(vGet('removed461',[]));
+ for(const a of ath33Rows(store))if(ath33Complete(a))deleted.add(a.id);
+ return [...deleted];
+}
+async function v461Merge(local,r,mode){
+ const remote=r.data||v461Empty(),left=v461Parts(local),right=v461Parts(remote);
+ const base=live46.base||new Map(vGet('index461',[]));
+ const [lhs,rhs]=await Promise.all([v461Hashes(local),v461Hashes(remote)]);
+ const removed=new Set(v461Removed()),dirty=vGet('dirty46',false);
+ const old=live46.ready?live46.rev:vGet('liveRevision',-1);
+ const known=live46.fingerprint||vGet('liveFingerprint','');
+ const clean=!dirty&&known===await lgDigest(local);
+ const conflicts=[];
+ for(const k of new Set([...base.keys(),...left.keys(),...right.keys()])){
+  const l=lhs.get(k),c=rhs.get(k),b=base.get(k);
+  if(l===c)continue;
+  const explicit=k.startsWith('a:')&&removed.has(k.slice(2));
+  if(!l&&!explicit)continue; // Missing local storage is never permission to delete.
+  if(clean||l===b&&!explicit)continue;
+  if(old>=0&&!dirty&&mode==='open'&&!explicit&&r.data)continue;
+  const unchanged=old===r.rev||c===b&&base.size>0||!c&&!b;
+  if(!unchanged&&r.data){
+   if(mode==='race'&&!live46.offline&&!vGet('offline461',false))continue;
+   conflicts.push(k);
+   continue;
+  }
+  if(l)right.set(k,left.get(k));else right.delete(k);
+ }
+ if(conflicts.length){
+  const names=conflicts.map(k=>k==='league'?'ATHLIX League':(left.get(k)||right.get(k))?.title||'Auction').join(', ');
+  if(!confirm('Unsynced changes on this device conflict with newer cloud progress for '+names+'. Use the cloud version and discard only the conflicting local changes? Cancel keeps your local copy and pauses sync.')){
+   live46.blocked=true;
+   throw Error('Local changes preserved. Sync is paused on this device.');
+  }
+ }
+ return {schema:1,auctions:[...right].filter(([k])=>k!=='league').map(([,a])=>a),league:right.get('league')||null};
+}
+async function v461Apply(r,mode){
+ const local=JSON.parse(JSON.stringify(a46Snapshot())),merged=await v461Merge(local,r,mode);
+ const incoming=r.data||v461Empty();
+ if(await lgDigest(merged)!==await lgDigest(local)){
+  ddLiveStop();athInsightStop();
+  if(lgFrame){
+   try{lgFrame.contentWindow.__athLeaguePause?.()}catch{}
+   lgFrame.remove();lgFrame=null;lgEngineInfo=null;
+   window.__athLeagueOuterTheme?.(null);
+  }
+  live46.applying=true;
+  try{await a46Restore(merged)}finally{live46.applying=false}
+  if(lgVisible){lgPage='dashboard';lgRender()}
+ }
+ await v461Remember(r.rev,incoming);
+ // An imported checkpoint may have local-only normalisation (for example a new journal token).
+ if(await lgDigest(merged)===await lgDigest(incoming)){
+  const normalized=a46Snapshot();
+  if(normalized.auctions.length===incoming.auctions.length&&!!normalized.league===!!incoming.league)
+   await v461Remember(r.rev,normalized);
+ }
+}
+async function v461Guard(fn){
+ const body=document.body,previous=body.inert;
+ body.inert=true;
+ try{return await fn()}finally{body.inert=previous}
+}
+async function v461Pull(mode){
+ return v461Guard(async()=>{
+  ddLiveStop();try{lgFrame?.contentWindow.__athLeaguePause?.()}catch{}
+  const r=await vCall('live-read',{epoch:vWho.epoch});
+  await v461Apply(r,mode);
+ });
+}
+function a46Warn(e){
+ if(live46.blocked){
+  ddLiveStop();a46Required=true;
+  const ui=vScreen('Local progress kept',e.message);
+  ui.btn('Review changes',()=>location.reload(),'primary');
+  for(const a of store.auctions.filter(x=>!ath33Placeholder(x)))ui.btn('Export auction · '+a.title,()=>downloadBackup(a));
+ }else if(live46.ready){
+  live46.problem='Your last changes are saved on this device. Sync will retry.';
+  clearTimeout(live46.timer);
+  live46.timer=setTimeout(()=>a46Flush().catch(a46Warn),10000);
  }
  a46Paint();
 }
 function a46Changed(){
- if(!vPlayer||!live46.ready||live46.blocked)return;
+ if(!vPlayer||!live46.ready||live46.blocked||live46.applying||live46.starting)return;
  live46.serial++;
- try{vPut('dirty46',true)}catch{}
+ try{vPut('dirty46',true);if(!navigator.onLine){live46.offline=true;vPut('offline461',true)}}catch{}
  clearTimeout(live46.timer);
  live46.timer=setTimeout(()=>a46Flush().catch(a46Warn),0);
  a46Paint();
 }
 async function a46Flush(){
- if(!live46.ready||live46.blocked||!live46.held)throw Error('Reconnect before saving live progress.');
+ if(!live46.ready||live46.blocked)throw Error('Reconnect before saving live progress.');
  if(live46.task)return live46.task;
  clearTimeout(live46.timer);
  live46.task=(async()=>{
-  let seq;
+  let seq,attempts=0;
   do{
    seq=live46.serial;
    if(ath33LoadBlocked||lgStorageBlocked||simStorageConflict||simLastStored!==vReadSave())throw Error('Local save changed. Reload ATHLIX.');
-   // Keep the last live checkpoint until newly finished games are archived.
-   if(live46.awaitArchive){if(!vBusy)vQueue();return;}
+   if(live46.awaitArchive){if(!vBusy)vQueue();return}
    const data=JSON.parse(JSON.stringify(a46Snapshot()));
    const fingerprint=await lgDigest(data);
-   if(fingerprint!==vGet('liveFingerprint','')){
-    const r=await vCall('live-save',{epoch:vWho.epoch,writer:live46.writer,rev:live46.rev,data});
-    live46.rev=r.rev;
-    vPut('liveRevision',r.rev);vPut('liveFingerprint',fingerprint);
+   if(fingerprint!==live46.fingerprint){
+    const removed=v461Removed();
+    try{
+     const r=await vCall('live-save',{protocol:461,epoch:vWho.epoch,writer:live46.writer,rev:live46.rev,data,removed});
+     await v461Remember(r.rev,data);
+     live46.held=true;
+    }catch(e){
+     if(v461Conflict(e)&&++attempts<=3){
+      await v461Pull('race');seq=-1;continue;
+     }
+     if(!v461Conflict(e)){
+      live46.offline=true;vPut('offline461',true);
+      // If only the acknowledgement was lost, verify before resending anything.
+      const r=await vCall('live-read',{epoch:vWho.epoch}).catch(()=>null);
+      if(!r?.data||await lgDigest(r.data)!==fingerprint)throw e;
+      await v461Remember(r.rev,data);
+     }else throw e;
+    }
    }
   }while(seq!==live46.serial);
-  vPut('dirty46',false);live46.problem='';
+  vPut('dirty46',false);vPut('offline461',false);vPut('removed461',[]);
+  live46.problem='';live46.offline=false;
  })().finally(()=>{live46.task=null;a46Paint()});
  return live46.task;
 }
@@ -9349,8 +9455,9 @@ async function a46Restore(data){
  if(data.schema!==1||!Array.isArray(data.auctions)||data.auctions.length>500)throw Error('Invalid live save.');
  const completed=store.auctions.filter(ath33Complete);
  const finished=new Set(ath33Catalogue(store).filter(ath33Complete).map(ath33Key));
- const active=data.auctions.map(cleanAuction).filter(a=>!ath33Complete(a)&&!finished.has(ath33Key(a))&&!vGet('deleted',[]).includes(a.cricket?.series?.persistentId));
- const next=ath33Normalize({...store,auctions:[...completed,...active],home:true});
+ const active=data.auctions.map(cleanAuction).filter(a=>!ath33Complete(a)&&!completed.some(x=>x.id===a.id)&&!finished.has(ath33Key(a))&&!vGet('deleted',[]).includes(a.cricket?.series?.persistentId));
+ const keepPage=!store.home&&active.some(a=>a.id===store.activeId);
+ const next=ath33Normalize({...store,auctions:[...completed,...active],home:!keepPage});
  ath33ValidateStorage(next);
  let nextLeague=null;
  if(data.league){
@@ -9367,43 +9474,100 @@ async function a46Restore(data){
  const raw=JSON.stringify(next),oldActive=lg.current?.active;
  if(nextLeague){await lgWrite(nextLeague);lgRemoveJournal(oldActive)}
  vWriteSave(raw);simLastStored=raw;store=next;state=next.auctions.find(a=>a.id===next.activeId);
- render();syncHover();ddHomeApply();
+ ddLiveRestoreChecked=false;render();syncHover();ddHomeApply();if(lgVisible)lgRender();
+}
+function v461Finishing(key){
+ live46.awaitArchive=true;
+ try{vPut('finishing461',{key,rev:live46.rev})}catch{}
+}
+async function v461FinishCheck(m){
+ if(!live46.enabled||!live46.awaitArchive)return;
+ const pending=vGet('finishing461',null);
+ const prior=pending?.rev??live46.rev;
+ if((m.liveRev||0)===prior)return;
+ const remote=await vCall('live-read',{epoch:vWho.epoch}),parts=v461Parts(remote.data||v461Empty());
+ const base=live46.base||new Map(vGet('index461',[]));
+ const keys=pending?[pending.key]:[...base.keys()].filter(k=>!v461Parts(a46Snapshot()).has(k));
+ for(const k of keys){
+  const row=parts.get(k);
+  if(row&&await lgDigest(row)!==base.get(k)){
+   if(!confirm('A newer live score exists for the game you finished here. Save this completed result instead? Cancel keeps the result on this device and pauses sync.')){
+    live46.blocked=true;throw Error('Completed result kept on this device. No cloud data was replaced.');
+   }
+  }
+ }
+ // Keep unrelated games as saved on the other device while closing the finished game.
+ const data=remote.data||v461Empty();
+ data.auctions=data.auctions.filter(a=>!keys.includes('a:'+a.id));
+ if(keys.includes('league')&&data.league?.current?.number<=lg.seasons.length)data.league=null;
+ await v461Guard(()=>v461Apply(remote,'race'));live46.fingerprint=null;
+ if(pending)vPut('finishing461',{...pending,rev:remote.rev});
 }
 async function a46Start(){
+ live46.ready=false;live46.held=false;live46.blocked=false;live46.base=null;live46.fingerprint=null;
  const status=await vCall('status');
- live46.enabled=status.liveVersion===46;
- if(!live46.enabled){await vSync(true);a46Paint();return}
- const r=await vCall('live-read',{epoch:vWho.epoch});
- if(r.alias)vPut('alias',r.alias);else if(vGet('alias',''))await vCall('profile',{epoch:vWho.epoch,name:vGet('alias','')});
- const old=vGet('liveRevision',-1);
- const local=a46Snapshot();
- const other=r.writer&&r.writer!==sessionStorage.getItem(vScope+'tab46');
- if(other&&Date.now()-r.at<60000&&!confirm('ATHLIX is open on another device. Continue here and stop the other device from saving?'))throw Error('Your other device remains active.');
- const differs=r.data&&r.rev!==old&&await lgDigest(local)!==await lgDigest(r.data);
- if(differs&&(vGet('dirty46',false)||old<0&&(local.auctions.length||local.league))){
-  if(!confirm('This device and the cloud have different games. OK loads the cloud copy and replaces local unfinished games. Cancel keeps your local copy and pauses sync.'))throw Error('Local games preserved. Cloud sync paused.');
+ live46.enabled=status.liveVersion===46&&status.silentSwitch===1;
+ if(!live46.enabled){
+  if(status.liveVersion===46)throw Error('The V46.1 server update is pending. Reconnect after the update.');
+  await vSync(true);a46Paint();return
  }
- live46.writer=v41UUID();
- await vCall('live-claim',{epoch:vWho.epoch,rev:r.rev,writer:live46.writer,previous:r.writer});
- sessionStorage.setItem(vScope+'tab46',live46.writer);
- live46.held=true;live46.rev=r.rev;
- await vSync(true);
- if(differs)await a46Restore(r.data);
- vPut('liveRevision',r.rev);vPut('liveFingerprint',r.data?await lgDigest(r.data):'');
+ const r=await vCall('live-read',{epoch:vWho.epoch});
+ live46.writer=v41UUID();live46.rev=r.rev;
+ const marker=vGet('finishing461',null);
+ live46.awaitArchive=!!marker&&(marker.key==='league'?!!lg.seasons.length:ath33Rows(store).some(a=>'a:'+a.id===marker.key&&ath33Complete(a)));
+ if(!live46.awaitArchive&&marker)vPut('finishing461',null);
+ if(r.alias)vPut('alias',r.alias);
+ else if(vGet('alias',''))await vCall('profile',{epoch:vWho.epoch,name:vGet('alias','')});
+ // Validate both stores before sending any pending local work.
+ if(ath33LoadBlocked||lgStorageBlocked)throw Error('Local storage unavailable. Nothing was overwritten.');
+ if(r.data&&(!Array.isArray(r.data.auctions)||r.data.schema!==1))throw Error('Cloud recovery failed.');
+ live46.starting=true;
+ try{
+  await vSync(true);
+  const after=live46.rev===r.rev?r:await vCall('live-read',{epoch:vWho.epoch});
+  await v461Apply(after,'open');
+ }finally{live46.starting=false}
  live46.ready=true;
  await a46Flush();a46Paint();
 }
+async function v461Refresh(){
+ if(!vPlayer||!vReady||!live46.ready||live46.blocked||live46.checking||live46.ending||document.hidden||!navigator.onLine||a46Required)return;
+ if(live46.task||vBusy||lgBusy||lgCreditBusy||v41Busy||live46.blocked)return;
+ live46.checking=true;
+ try{
+  if(vGet('dirty46',false))await a46Flush();
+  if(live46.awaitArchive){await vSync(true);return}
+  const m=await vCall('status');
+  if(live46.task||vBusy||live46.ending||!live46.ready||vGet('dirty46',false))return;
+  if(m.epoch!==vWho.epoch){location.reload();return}
+  if(m.alias&&m.alias!==vGet('alias','')){vPut('alias',m.alias);a46Paint()}
+  if((m.liveRev||0)!==live46.rev){
+   live46.task=v461Pull('refresh').finally(()=>{live46.task=null});
+   await live46.task;
+   await a46Flush();
+  }
+  if(m.rev!==vGet('rev',-1)||vStatus!=='Up to date')vQueue();
+ }catch(e){if(live46.blocked)a46Warn(e);else{live46.problem='Waiting for connection';a46Paint()}}
+ finally{live46.checking=false}
+}
 async function a46Finish(){
  if(!vPlayer||!vReady)return;
- clearTimeout(vTimer);
- for(let i=0;i<100&&vBusy;i++)await new Promise(done=>setTimeout(done,100));if(vBusy)throw Error('Saving results. Please try again in a moment.');
- await vSync(true);
- if(live46.enabled){
+ live46.ending=true;
+ try{
+  clearTimeout(vTimer);
+  for(let i=0;i<100&&(vBusy||live46.checking);i++)await new Promise(done=>setTimeout(done,100));
+  if(vBusy||live46.checking)throw Error('Saving results. Please try again in a moment.');
+  if(live46.task)await live46.task;
+  if(live46.enabled&&live46.ready&&!live46.awaitArchive&&vGet('dirty46',false))await a46Flush();
+  if(live46.awaitArchive||vStatus!=='Up to date'||vGet('history461',false))await vSync(true);
   if(live46.awaitArchive)throw Error('Your results are still saving. Retry shortly.');
-  await a46Flush();
-  clearTimeout(live46.timer);await vCall('live-release',{epoch:vWho.epoch,writer:live46.writer,rev:live46.rev});
-  live46.held=false;live46.ready=false;
- }
+  if(live46.enabled){
+   if(vGet('dirty46',false))await a46Flush();
+   clearTimeout(live46.timer);
+   // A clean logout is local. There is no lock to release on another device.
+   live46.ready=false;live46.held=false;
+  }
+ }finally{live46.ending=false}
 }
 let a46Menu,a46Message,a46Name,a46Required=false;
 const a46Icon=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
@@ -9460,7 +9624,7 @@ function a46Signout(){
 async function vLogout(skip=false){
  if(!skip&&vPlayer&&vReady){
   try{await a46Finish()}catch(e){
-   const ui=vScreen('Sign-out paused',e.message);
+   if(live46.blocked){a46Warn(e);return}const ui=vScreen('Sign-out paused',e.message);
    ui.btn('Retry',()=>vLogout(),'primary');ui.btn('Cancel',()=>vDialog.close());
    return;
   }
@@ -9521,7 +9685,7 @@ async function vGuestData(){
  return {prefix,raw,incoming,rows:rows||[],l,counts,has:!!(counts.some(Boolean)||incoming.auctions.some(a=>!ath33Placeholder(a))||rows?.length||l?.current||l?.seasons.length||incoming.venueHistory?.length)};
 }
 async function vOffer(){
- const g=await vGuestData();const {btn,text}=vScreen('Bring guest progress',vAuth?.currentUser?.email+' · V46.0');
+ const g=await vGuestData();const {btn,text}=vScreen('Bring guest progress',vAuth?.currentUser?.email+' · V46.1');
  if(g.has){
  text(g.counts[0]+' auctions · '+g.counts[2]+' completed series · '+(g.l?.seasons.length||0)+' League seasons');
  text('Only transfer your own saves. Your guest progress will move after the cloud save is verified.','small');
@@ -9561,7 +9725,7 @@ function vResolveLeague(local,incoming,guest,allow){
  if(b.archivedOnly)result.seasons[i]=b;
  }
  if(incoming.seasons.length>local.seasons.length||guest&&incoming.current&&!local.current&&incoming.seasons.length===local.seasons.length){
- if(local.current&&(!allow||!confirm('A newer completed season conflicts with unfinished local play. Replace the local League with the incoming one?')))throw Error('League sync paused to preserve local play.');
+ if(local.current&&(guest||vGet('offline461',false))&&(!allow||!confirm('A newer completed season conflicts with unfinished local play. Replace the local League with the incoming one?')))throw Error('League sync paused to preserve local play.');
  return incoming;
  }
  if(guest&&incoming.current&&local.current&&JSON.stringify(incoming.current)!==JSON.stringify(local.current)){
@@ -9590,7 +9754,7 @@ async function vSync(manual=false,g=null){
  if(m.epoch!==vWho.epoch){
  // Old scope is retired. Never replay an old snapshot into the replacement account.
  localStorage.setItem(vSession,JSON.stringify({...vWho,epoch:m.epoch}));location.reload();throw Error('Refreshing account')}
- const changed=vGet('rev',-1)!==m.rev;
+ await v461FinishCheck(m);const changed=vGet('rev',-1)!==m.rev;
  if(!manual&&!changed&&!g&&!live46.awaitArchive&&vGet('hash','')===await lgDigest(vProject(await v41ReadDB()))){vStatus='Up to date';a46Paint();return}
  const pull=await vCall('pull');if(pull.m.epoch!==vWho.epoch)throw Error('Account reset detected. Reload to refresh.');
  const cloud=pull.data;
@@ -9633,7 +9797,10 @@ async function vSync(manual=false,g=null){
  vPut('counts',[...new Map(allCounts.map(c=>[c[0],c])).values()]);
  await v41Drain();await lgCreditPending();const finalRows=await v41ReadDB();
  const data=vProject(finalRows);const hash=await lgDigest(data);
- const saved=hash===await lgDigest(cloud)?pull.m:await vCall('push',{data,writer:live46.writer,rev:pull.m.rev,epoch:pull.m.epoch});
+ const identical=hash===await lgDigest(cloud);
+ const saved=identical?pull.m:await vCall('push',{data,writer:live46.writer,rev:pull.m.rev,epoch:pull.m.epoch,...(live46.enabled?{protocol:461,liveRev:live46.rev,finishing:!!live46.awaitArchive}:{})});
+ if(!identical&&live46.enabled&&live46.awaitArchive&&saved.liveRev!=null)live46.rev=saved.liveRev;
+ vPut('history461',false);
  if(g){
  const verify=await vCall('pull');if(await lgDigest(verify.data)!==hash||verify.m.rev!==saved.rev||verify.m.epoch!==saved.epoch||data.results.some(a=>!verify.data.results.some(b=>b.id===a.id))||data.records.some(a=>!verify.data.records.some(b=>a.id===b.id)))throw Error('Transfer verification pending. Guest data retained.');
  if(vLocal(vGuestKey)!==g.prefix||g.raw!==vLocal(g.prefix+vBase))throw Error('Guest progress changed during verification.');
@@ -9643,7 +9810,7 @@ async function vSync(manual=false,g=null){
  await new Promise((ok,no)=>{const t=db.transaction('league','readwrite');t.objectStore('league').put({rev:v41UUID(),data:g.l},'main');t.oncomplete=ok;t.onabort=()=>no(t.error)});db.close()}
  localStorage.setItem(vGuestKey,freshGuest);
  }
- if(live46.awaitArchive&&(!lg||lg.seasons.length===(data.league?.seasons.length||0))&&ath33Catalogue(store).filter(ath33Complete).every(a=>data.results.some(x=>x.id===v411LegacyId(a))||data.deleted.includes(v411LegacyId(a)))){live46.awaitArchive=false;a46Changed()}
+ if(live46.awaitArchive&&(!lg||lg.seasons.length===(data.league?.seasons.length||0))&&ath33Catalogue(store).filter(ath33Complete).every(a=>data.results.some(x=>x.id===v411LegacyId(a))||data.deleted.includes(v411LegacyId(a)))){live46.awaitArchive=false;vPut('finishing461',null);a46Changed()}
  if(data.league)vPut('teamHash',JSON.stringify(data.league.teams));vPut('hash',hash);vPut('rev',saved.rev);localStorage.setItem(vScope+'last',String(Date.now()));vStatus='Up to date';a46Paint();
  if(write||leagueWrite||g){render();syncHover();ddHomeApply()}
  }finally{vBusy=false}
@@ -9676,7 +9843,7 @@ async function vInspect(uid){
 async function vBoot(){
  vDialog=document.createElement('dialog');vDialog.id='v45-panel';document.body.append(vDialog);
  vDialog.oncancel=e=>{if(!vReady||a46Required||live46.blocked||vWho?.role==='admin')e.preventDefault();else if(!vWho)localStorage.setItem('ath46.guestChosen','1')};
- vLink=make('button','','');vLink.type='button';vLink.id='v45-open';vLink.textContent=vPlayer?'My account':'Sign in';
+ vLink=make('button','mobile-theme-switch','');vLink.type='button';vLink.id='v45-open';vLink.textContent=vPlayer?'My account':'Sign in';
  document.querySelector('.v416-top').append(vLink);vLink.onclick=vWelcome;a46Mount();
  window.addEventListener('storage',e=>{if(e.key===vSession||e.key===vGuestKey&&!vWho)location.reload()});
  if(!vWho){vReady=true;if(!vLocal('ath46.guestChosen')&&!sessionStorage.getItem('ath45.play')&&!vLocal(KEY))vWelcome();return}
@@ -9691,18 +9858,21 @@ async function vBoot(){
  }catch(e){
  const panel=vScreen('Connection paused',e.message);panel.btn('Retry',()=>location.reload(),'primary');
  if(vPlayer&&vAuth?.currentUser?.uid===vWho.uid){
-  if(!navigator.onLine)panel.btn('Continue offline',()=>{vReady=true;a46Required=false;vPut('dirty46',true);vDialog.close()});
+  if(!navigator.onLine)panel.btn('Continue offline',()=>{vReady=true;a46Required=false;vPut('dirty46',true);vPut('offline461',true);vDialog.close()});
   for(const a of store.auctions.filter(x=>!ath33Placeholder(x)&&!ath33Complete(x)))panel.btn('Export auction · '+a.title,()=>downloadBackup(a));
  }
  if(!vReady||!vGet('dirty46',false))panel.btn('Sign out',()=>vLogout(true));vFail(e)
  }
  if(vPlayer){
- window.addEventListener('online',()=>{if(!live46.ready){location.reload();return}vQueue();a46Changed()});
+ window.addEventListener('online',()=>{if(!live46.ready){location.reload();return}v461Refresh()});
+ window.addEventListener('focus',v461Refresh);
+ window.addEventListener('pageshow',v461Refresh);
+ setInterval(()=>{if(!document.hidden&&(lgVisible||!store.home))v461Refresh()},12000);
  window.addEventListener('offline',a46Paint);
  window.addEventListener('storage',e=>{if(e.key&&lg?.current?.active&&e.key===lgJournalKey(lg.current.active)&&e.newValue)a46Changed()});
  window.addEventListener('pagehide',()=>{if(live46.ready&&vGet('dirty46',false))a46Flush().catch(()=>{})});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){vQueue();if(live46.ready&&vGet('dirty46',false))a46Changed()}});
- setInterval(()=>{if(navigator.onLine&&vReady&&!document.hidden&&!vBusy&&store.home&&!lgVisible)vSync(false).catch(vFail)},180000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)v461Refresh();else if(live46.ready&&vGet('dirty46',false))a46Flush().catch(a46Warn)});
+ setInterval(()=>{if(store.home&&!lgVisible)v461Refresh()},30000);
  }
 }
 
@@ -9726,7 +9896,7 @@ if(ath33LoadBlocked)alert('Saved ATHLIX data is invalid or unavailable. The orig
    const active=leagueRibbonTheme!==null?leagueRibbonTheme:(mobile.matches?mobileDark:inSwipe()&&desktopSwipeDark);
    if(document.body.classList.contains('mobile-dark')!==active)document.body.classList.toggle('mobile-dark',active);
    for(const button of [header,home]){
-     if(button===home){button.textContent=mobileDark?'☀':'☾'}else if(mobileDark){button.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg><span>Light</span>';}else{button.textContent='☾ Dark';}
+     if(mobileDark){button.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg><span>Light</span>';}else{button.textContent='☾ Dark';}
      button.setAttribute('aria-pressed',String(mobileDark));
      button.setAttribute('aria-label',mobileDark?'Enable mobile light mode':'Enable mobile dark mode');
    }
